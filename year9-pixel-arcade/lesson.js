@@ -1,6 +1,6 @@
 const stages=[
 ['watch','Do Now','看一看','Catch the blink','抓住眨眼的一刻',4,'Watch the eyes. Point to what moves.','观察眼睛，指出哪里动了。'],
-['notice','Learning goal','学习目标','Two pictures. One blink.','两幅图，一次眨眼。',4,'Find the two lights that change. What stays the same?','找出改变的两盏灯。什么保持不变？'],
+['notice','Types of Learning','学习类型','WAGBA','学习目标',4,'We are getting better at making a three-frame animation that a player can start and clear with buttons.','我们正在学习制作三帧动画，让玩家用按钮播放动画或清空屏幕。'],
 ['make','Main Task 1','主任务一','Make your move','做出你的动画',20,'Make a blink, choose a motion and build a three-frame loop.','先做眨眼，再选择动作，制作三帧循环动画。'],
 ['pit','Learning Pit Stop','学习检查站','The silent playtest','无声试玩',3,'Show your move without speaking. Let your partner guess.','不说话，展示动画，让搭档猜。'],
 ['swap','Main Task 2','主任务二','Give the player control','让玩家控制动画',13,'Keep your animation. Program A to play it once and B to clear the display.','保留自己的动画。让 A 播放一次，B 清屏。'],
@@ -12,3 +12,9 @@ const img=(n,alt)=>'<img class="media" src="Visuals/'+pics[n-1]+'.png" alt="'+al
 const clip=(n,aut=false)=>'<video class="media" muted playsinline controls '+(aut?'autoplay loop':'')+' preload="metadata" aria-label="'+(n===1?'Finished blinking face':'Two clicks in the lower grid')+'" src="Recordings/'+(n===1?'01-Watch-the-blink':'02-Make-the-blink')+'.mp4"></video>';
 const t=(en,cn)=>en+'<span class="zh" lang="zh-Hans">'+cn+'</span>';
 const cohort=['9E','9T'].includes(new URLSearchParams(location.search).get('class'))?new URLSearchParams(location.search).get('class'):'Year 9';
+
+const learningFocus={
+ K:['Knowledge','知识','I want to read a row of pixels: which lights are on or off?','我想读懂一行像素：哪些灯亮，哪些灯灭？','Point to one row of your frame. Read it to a partner using 1 for on and 0 for off.','指出一帧中的一行，用 1（亮）和 0（灭）读给搭档听。'],
+ S:['Skills','技能','I want to make my three frames look like one movement.','我想把三帧连起来，做出一个动作。','Play your animation. Point out one pixel you moved and show how that changed the movement.','播放动画，指出你移动的一个像素，展示动作有了什么变化。'],
+ U:['Understanding','理解','I want to explain why my animation waits for button A.','我想解释为什么动画要等按下 A 才播放。','Show what happens before and after pressing A. Why did moving the frames out of forever change that?','展示按 A 前后的区别。为什么把三帧移出 forever 后会这样？']
+};
