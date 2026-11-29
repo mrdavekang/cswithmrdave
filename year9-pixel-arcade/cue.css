@@ -7,3 +7,5 @@
 .cue-film figure{display:grid;gap:.3cqw;justify-items:center}.cue-film figcaption{font:650 1.3cqw/1.2 system-ui}
 .cue-film .matrix{display:grid;width:6.8cqw;aspect-ratio:1;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:4%;padding:.4cqw;background:#172641;border-radius:.4cqw}
 .cue-film .matrix i{background:#384662;border-radius:15%}.cue-film .matrix .lit{background:#ffc078}
+
+#status .board-demos{display:inline-block;color:#fff;padding:5px 9px;border:1px solid #9ab2a3;border-radius:7px;font:600 .9rem/1.25 system-ui;text-decoration:none}#status .board-demos:hover,#status .board-demos:focus-visible{background:#304c3d;text-decoration:underline}#status .board-demos .zh{color:inherit}

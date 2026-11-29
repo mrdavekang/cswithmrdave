@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Countdown board demos · Year 9 Computing</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .demo-intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .demo-intro h1{font-size:clamp(2rem,4vw,3.5rem);margin:0}
+    .demo-intro p{margin:.8rem 0 0;max-width:55ch}
+    .numbers{display:flex;align-items:center;gap:.4rem}
+    .numbers .matrix{width:3.2rem;padding:4px}
+    .numbers .arrow{color:#465a82}
+    .demo-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:1rem}
+    .demo-cards .panel{margin:0;display:flex;flex-direction:column}
+    .demo-cards h2{font-size:clamp(1.35rem,2.5vw,1.8rem);margin:0}
+    .demo-actions{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem}
+    .demo-actions a{font-weight:650}.demo-actions .btn{margin:0}
+    .transfer p{margin:.4rem 0}.transfer h2{font-size:1.35rem}
+  </style>
+</head>
+<body>
+  <header class="bar"><strong>CS with Mr Dave · Year 9 Computing</strong></header>
+  <main class="shell">
+    <header class="hero demo-intro"><div>
+      <h1>Countdown board demos</h1>
+      <p>Connect your micro:bit with a <strong>USB data cable</strong>. Download Task 1 and copy its <strong>.hex</strong> file onto the <strong>MICROBIT</strong> drive. Wait for the light on the back to finish flashing. When you reach Task 2, copy its file onto the same board.</p>
+    </div><div class="numbers" role="img" aria-label="The three LED frames show 3, then 2, then 1"><span class="matrix"><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span> <span class="arrow">→</span> <span class="matrix"><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i></i><i></i><i></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span> <span class="arrow">→</span> <span class="matrix"><i></i><i></i><i class="lit"></i><i></i><i></i><i></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span></div></header>
+    <div class="demo-cards">
+      <section class="panel" id="task-1" aria-labelledby="title-1">
+        <h2 id="title-1">Main Task 1 · Play on start</h2>
+        <p>Hold the board facing the class. Press the <strong>reset button on the back</strong>. The lights show 3, then 2, then 1. The 1 stays lit. Press reset to show it again.</p>
+        <div class="demo-actions">
+          <a class="btn" href="Projects/demo/01-Countdown-on-start.hex" download>Download Task 1 (.hex)</a>
+          <a href="https://makecode.microbit.org/#project:XQAAQAD//////////wA9iImmlGSt1R7pQNaK1LPJzxCX/DZJMZXn3hlnOdqYu5wFxkK/xyqjMYmFKTQYq4IiKCqkL2g+P0F2uxHdjKRrUfbhDuv0UEMBTdoqgQXTV00NvK4lJoJEvqeL2kU0YPSivUL9I8oez9yJ+ghn4ra+6buiCZhct3PJTM7a1iSl6zhjSWK/+z+FOQae1/DP2Lt8mK/phmFMX2e4mcASEOGlTpKuIMlF00ytZD5xjXz3i0FV34C7jlv/N17ZCMmqpg1XjCofc+x9xj1o7m5k4l7MeqPZdQyCRzQwYVGV7NgegjIbvvGqN9VjuKqyNGz4kvfIn//aVRBUwm/44kYq4PlerKcxgvWN9Ty3sRYTiPjWdqpNML+4Nwdq3k+ZUKd0V0CgwASPVvR56IHCWWj9aISvfLg8BElkmz4bqPEHMy5yUXTpEbIwaaUREjL+Xc+9VVSQX6Sq0kPbANAZa8/GssEawUZKF2UoNYTIAVz/bbJ1CZ8EawWta0gPFyHLyjBJ4TnsYO0LQKBHWIuhgejp4bX623iJhKzcH5chYBjZbwYU/OPkh1y7Oo60IWR7LoqWSv/1o/En" target="_blank" rel="noopener">Open Task 1 in MakeCode ↗</a>
+        </div>
+      </section>
+      <section class="panel" id="task-2" aria-labelledby="title-2">
+        <h2 id="title-2">Main Task 2 · Watch, hide and replay</h2>
+        <p>The board starts blank. Press <strong>A</strong> to show the countdown. Wait for 1, then press <strong>B</strong> to hide it. Ask “Which number did the film end on?” Press <strong>A</strong> again to reveal the answer.</p>
+        <div class="demo-actions">
+          <a class="btn" href="Projects/demo/02-Countdown-memory-game.hex" download>Download Task 2 (.hex)</a>
+          <a href="https://makecode.microbit.org/#project:XQAAQAD//////////wA9iImmlGSt1R7pQNaK1LPJzxCX/DZJMZXn3hlnOdqYu5wFxkK/xyqjMYmFKTQYq4IiKCqkL2g+P0F2uxHdjKRrUfbhDuv0UEMM12IqgQXTV00NvK4lkB0EIvnCi4JXTq+jtllKUo1JSpZg5of8IPC0BfRok/NiBJeeqxy6Z8zYBouUkmoCx+XoCpM2/WcgcySry7AErwY5qP6SQG3r2jnaXgJTFc890Q4dyOnyii1tqqnHxeVpPdgZk5tYOzclm5VUH4qGG9uxTT6abiazNWZMI2U87HmuBTl47OWhNyM+wTziXkXs7M79zmKeSCRyLoLrJqlg7/v8UCT4BHuGXocKsfdvrPzKdeQbNJis4Mtlk169z382obEePtIsmFHbwYJXPC+EUNBOd/gaLKPhPCGR/0z8z0xDUsW00KHsNtpy4mfYyknlfE+XEY096gylFqtxLLhWG0nsgqsGTUMKbpD7HcvMQsHzu1+iL2YMJ/Elg10xJtwTfPbvGsdT++5pTXS+NFoKqQ56vwmanvnI1wbmYti33Exi1fUK4LCpZdeQ4bNa3cvOlkkgxY70xGxNW921j1GLJzjWXcS8YIbzQANNTedcHtjNsp3s8L7jGi3qIXL/AyzcQjK/hViKRNA7cXGQaGfUVL8EuJDN94D53MiOPa8cpa+YFuOQoGRlLrDk2EkwEe26uaNN00O3YixfqP78x24=" target="_blank" rel="noopener">Open Task 2 in MakeCode ↗</a>
+        </div>
+      </section>
+    </div>
+    <section class="panel transfer"><h2>Pair through MakeCode</h2>
+      <p>In Chrome or Edge, open the task in MakeCode and click <strong>Download</strong>. Follow the pairing prompt, select your micro:bit and click <strong>Connect</strong>. Click <strong>Download</strong> again if prompted.</p>
+      <p><a href="https://microbit.org/get-started/user-guide/transfer-code-to-the-microbit/" target="_blank" rel="noopener">See the official USB transfer pictures ↗</a></p>
+      <details lang="zh-Hans"><summary>中文操作提示</summary>
+        <p>用 USB 数据线连接 micro:bit。下载任务一的 .hex 文件，把它复制到 MICROBIT 磁盘。等背面的指示灯停止闪烁，再按背面的重置键，屏幕会依次显示 3、2、1，最后停在 1。</p>
+        <p>到任务二时，把第二个 .hex 文件复制到同一块板上。开始时屏幕是暗的。按 A 播放，等数字 1 出现后按 B 隐藏，再按 A 重播。</p>
+        <p>也可以用 Chrome 或 Edge 打开对应的 MakeCode 项目，点 Download，按提示选择 micro:bit，再点 Connect。需要时再点一次 Download。</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
