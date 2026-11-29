@@ -50,3 +50,13 @@
 .guide-goal .soft{font-size:.9rem;padding:.55rem .65rem}.guide-goal .board button{width:40px;height:40px}
 .guide-shot:has(.enlarge-shot) img{max-height:470px}.enlarge-shot{display:block;margin-top:.3rem}
 @media(max-width:680px){.route-header{grid-template-columns:1fr}.guide-goal{max-width:100%}.guide-recipe header{gap:.75rem}}
+.sample-list{padding:.8rem 0 1rem;border-top:1px solid #dce0ec}.sample-list h3,.ending-picker legend{font-size:1.03rem;font-weight:700;margin:0 0 .55rem}
+.pace-plan{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .9rem;margin:1rem 0 .65rem;color:#314669;font-size:.96rem}
+.guide-shortcuts{margin-bottom:1rem}.guide-recipe>details{margin-top:.2rem}
+#project-entry .existing-project{font-size:.88rem;margin-top:.15rem}.text-link{font-weight:650}
+.ending-picker{margin:.8rem 0;padding:0;border:0;min-width:0}.ending-picker>div{display:flex;flex-wrap:wrap;gap:.5rem}
+.ending-picker button{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;background:white;color:#253657;border:2px solid #b7c3db;border-radius:10px;text-align:left;font-size:1rem}
+.ending-picker button[aria-pressed=true]{border-color:#344c91;background:#e9efff;font-weight:700}
+.ending-picker button[aria-pressed=true]>span:last-child::after{content:" ✓"}.ending-picker .matrix{width:3.1rem;flex:none;padding:3px}
+.memory-question{font-weight:700;background:#f3f0fb;border-left:4px solid #785e9b;border-radius:4px;padding:.75rem 1rem}
+.drag-demo{display:block;max-width:100%;max-height:420px;margin:.5rem 0;width:auto;border:1px solid #cad3e5;border-radius:8px;background:#edf0f2}

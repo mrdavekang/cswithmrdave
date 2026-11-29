@@ -1,7 +1,7 @@
 const $=q=>document.querySelector(q), key='pixel-arcade-cue-v2:'+cohort;
 let v={i:0,left:240000,until:0,bi:false,finished:false};try{Object.assign(v,JSON.parse(localStorage.getItem(key))||{})}catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(v))}catch{}},time=()=>v.until?Math.max(0,v.until-Date.now()):v.left;
-const challenge=[['Guess before the replay.','重播前先猜。'],['Explain why the mouth stays still.','说说嘴为什么不动。'],['Restart and name the middle frame. Which picture stays on?','重新启动，说出中间那一帧。最后屏幕停在哪幅图？'],['Change one light using your partner’s feedback.','根据搭档的意见改一盏灯。'],['Play once, clear, replay.','播放、清屏、重播。'],['Compare the real board with the simulator.','比较实体板和模拟器。'],['Can someone recognise the difference without a hint?','没有提示，别人能看出变化吗？'],['Revisit your K, S or U focus. Show your partner one example from your work.','回顾你选择的学习重点，用自己的作品举例给搭档看。']];
+const challenge=[['Guess before the replay.','重播前先猜。'],['Explain why the mouth stays still.','说说嘴为什么不动。'],['Choose an ending. Restart your board and check that the last picture stays lit.','选一个结尾。重新启动板子，检查最后一幅图是否保持亮着。'],['Point out the light that gave you a clue.','指出给你提示的那盏灯。'],['A to watch. B to hide. Guess the ending, then press A to reveal it.','按 A 观看，按 B 隐藏。猜结尾，再按 A 验证。'],['Compare the real board with the simulator.','比较实体板和模拟器。'],['Can someone recognise the difference without a hint?','没有提示，别人能看出变化吗？'],['Revisit your K, S or U focus. Show your partner one example from your work.','回顾你选择的学习重点，用自己的作品举例给搭档看。']];
 function projectorBuild(buttons) {
   const frames=moves[1][4];
   const grid=(rows,en,zh)=>'<figure>'+pixel(rows)+'<figcaption>'+t(en,zh)+'</figcaption></figure>';
