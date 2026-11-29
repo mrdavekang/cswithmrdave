@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code a grass block · Year 8E Pixel Relay</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f1f6f4;color:#183650;font:1.04rem/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}header{background:#153550;color:white;padding:.8rem max(5vw,1rem);font-weight:720}header span{color:#ffd462;margin-right:.5rem}main{max-width:62rem;margin:auto;padding:clamp(1rem,4vw,3rem)}section{background:white;border:1px solid #c3d5cf;border-radius:1rem;margin:1rem 0;padding:clamp(1rem,3vw,2rem)}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1;letter-spacing:-.055em;margin:.5rem 0 .9rem}h2{line-height:1.15;letter-spacing:-.03em;margin:.25rem 0 .65rem}h3{font-size:1.1rem}p+p,li+li{margin-top:.5rem}ol{padding-left:1.4rem}li{padding-left:.2rem}.kicker{color:#076553;font-size:.84rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em}.zh{color:#49676b;font-size:.94em}a{color:#075d68;font-weight:700;text-underline-offset:.17em}a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b7530d;outline-offset:3px}.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);align-items:center;gap:1.4rem}.art{justify-self:center;max-width:100%;text-align:center}.matrix{display:grid;grid-template-columns:repeat(5,1fr);width:min(11rem,100%);margin:.2rem auto .5rem;border:2px solid #263c33;line-height:1;color:white;font:bold .9rem/1 monospace}.matrix span{display:grid;place-items:center;aspect-ratio:1;border:1px solid #ffffff50}.on{background:#447815}.off{background:#714326}.bits{font-family:ui-monospace,monospace;letter-spacing:.09em}figcaption{font-size:.9rem;color:#42605f}.key,.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:1rem 0 .5rem}.key span{padding:.2rem .65rem;border-radius:.45rem;color:white;font-weight:700}.note{border-left:4px solid #d8a21c;background:#fff5d5;padding:.75rem 1rem;margin:1rem 0 0}.panel{padding:1rem;background:#f1f6f2;border-radius:.75rem}textarea{display:block;border:1px solid #79928a;border-radius:.45rem;padding:.6rem;width:100%;color:#14354b;background:white;font:1.05rem/1.55 ui-monospace,monospace}#rows{max-width:17rem;font-size:1.15rem;letter-spacing:.12em}#program{min-height:17rem;white-space:pre;tab-size:2}label{font-weight:750;display:block;margin-bottom:.3rem}button{border:1px solid #7e9b91;border-radius:.5rem;padding:.5rem .85rem;min-height:44px;font:inherit;font-weight:700;color:#12433b;background:white;cursor:pointer}button.primary{color:white;background:#096154}button:disabled{opacity:.55;cursor:default}[hidden]{display:none!important}.status{min-height:1.55em;font-size:.95rem}.error{color:#97230b;font-weight:700}code,kbd{background:#edf2ee;border-radius:.25rem;padding:.05em .3em;font-family:ui-monospace,monospace}details{margin-top:1rem}summary{cursor:pointer;font-weight:700}footer{margin:1.3rem 0;color:#49676b;font-size:.9rem}
+@media(max-width:610px){.split{grid-template-columns:1fr}.art{justify-self:start;text-align:left}.matrix{margin-left:0}.key{margin-top:.7rem}}
+</style>
+</head>
+<body><header><span aria-hidden="true">▦</span> Pixel Relay · Year 8E Computing</header>
+<main>
+<section class="split" aria-labelledby="title"><div><p class="kicker">After the plenary · Minecraft Education</p>
+<h1 id="title">Code a grass block</h1><p>These five rows describe the side of a grass block. Can one chat command turn them into a wall of 25 blocks?</p>
+<div class="key"><span class="on">1 · lime wool</span><span class="off">0 · brown wool</span></div>
+<p>Read across, starting at the top left. The second row, <code>11011</code>, puts one brown block between two pairs of green blocks. A zero is a colour here, not an empty space.</p>
+<p class="zh" lang="zh-Hans">从左上角开始，逐行向右读。1 是绿色，0 是棕色。0 也要放方块。</p></div>
+<figure class="art"><div class="matrix" id="sample" aria-label="Grass example, rows 11111, 11011, 01010, 00000, 00000" role="img"></div><figcaption>Grass block · front view<br><span class="bits">5 rows × 5 columns</span></figcaption></figure></section>
+
+<section><p class="kicker">Build the example</p><h2>1. Open a space to code</h2>
+<ol><li><a id="worldDownload" href="https://education.minecraft.net/content/dam/education-edition/learning-experiences/coding-tutorials/ForLoops.mcworld">Download the Minecraft world (.mcworld)</a>. Open the downloaded file with Minecraft Education. Once it imports, choose <strong>Play → My Worlds → OWT: For Loops</strong>. If you have already imported the world, go straight to My Worlds. <span class="zh" lang="zh-Hans">下载后，用 Minecraft Education 打开；导入完成后，在“我的世界”里找到 OWT: For Loops。</span></li>
+<li>Ask your teacher where you can build freely. The <a id="worldLesson" target="_blank" rel="noopener" href="https://education.minecraft.net/en-us/lessons/for-loops-nested-loops">official For Loops &amp; Nested Loops lesson</a> has the guided activities. If the build area is locked, use a new flat Creative world with coding enabled.</li>
+<li>On a computer press <kbd>C</kbd>. On an iPad tap the <strong>Agent face</strong> beside the chat icon. In Code Builder, choose <strong>Microsoft MakeCode</strong> if asked. Open <strong>New Project</strong>, name it <em>Pixel Wall</em>, then switch to <strong>JavaScript</strong>.</li></ol>
+<p class="zh" lang="zh-Hans">电脑按 C；iPad 点屏幕上方的机器人图标。新建项目，选择 JavaScript。</p></section>
+
+<section><p class="kicker">From data to blocks</p><h2>2. Run the grass example first</h2><p>The five lines below are the picture data. Start with the grass pattern. The preview shows what the program should build.</p>
+<div class="split panel"><div><label for="rows">Five rows · top to bottom</label><textarea id="rows" rows="5" spellcheck="false" autocapitalize="off" aria-describedby="rowStatus">11111
+11011
+01010
+00000
+00000</textarea><div class="actions"><button id="grass" type="button">Use grass example</button><button id="mine" type="button" hidden>Use my plenary sprite</button></div><p id="rowStatus" class="status" role="status"></p></div>
+<figure class="art"><div class="matrix" id="preview" role="img"></div><figcaption>Your current preview</figcaption></figure></div>
+<p class="note"><strong>What does the loop do?</strong> The outer loop picks a row. The inner loop reads each of its five bits. For <code>1</code> it places green wool; for <code>0</code> it places brown wool. Row 1 is drawn at the top of the wall.</p>
+<div class="actions"><button type="button" class="primary" id="copy">Copy MakeCode JavaScript</button></div><p class="status" id="copyStatus" role="status"></p>
+<label for="program">Full program · copy into MakeCode</label><textarea id="program" readonly wrap="off" spellcheck="false" rows="10"></textarea>
+<ol><li>Copy the full program above. In your new project's JavaScript editor, select all starter text and paste. On iPad, touch and hold in the editor to select and paste; allow paste if asked.</li>
+<li>Choose the green <strong>Play</strong> button. Stand on a spot you can find again, on flat ground. Make sure there is clear space four blocks north of you. Keep this starting spot for your second run.</li>
+<li>Open <strong>Minecraft chat</strong> (<kbd>T</kbd> or the chat bubble). Send <code>sprite</code> with <strong>no slash</strong>. Turn to face north: the wall stands four blocks away. Step back if needed. Check the middle of the second row is brown.</li></ol>
+<p class="zh" lang="zh-Hans">复制整段代码并粘贴，点绿色运行键。在游戏聊天框输入 sprite，不加斜杠。让程序自动放好 25 个方块。</p></section>
+
+<section><p class="kicker">Make it yours</p><h2>3. Build the sprite you designed</h2><p>Replace the five grass rows with the five binary rows from your plenary sprite. If you see <strong>Use my plenary sprite</strong>, it can fill them in for you. Keep any zeros at the start of a row. Compare the preview with your original design.</p><p>Copy the updated program, replace the previous code, and press <strong>Play</strong> again. Return to the same starting spot and send <code>sprite</code>. The program redraws the same wall: there is no need to place blocks by hand.</p>
+<p class="zh" lang="zh-Hans">把五行数据换成自己的图案。重新复制、运行，回到原来的位置输入 sprite。</p></section>
+
+<section><p class="kicker">Test a prediction</p><h2>4. Change just one bit</h2>
+<p>Pick one square and name its row and column, counting from 1. Before touching the rows, tell a partner: <em>“Row __, column __ will change from __ to __.”</em> Flip only that bit. Copy, paste, press Play, then send <code>sprite</code> from the same starting spot.</p>
+<p><strong>Success in Minecraft:</strong> point out a wall five blocks wide and five high, show which square changed colour, and explain why the other 24 squares stayed the same. Show the wall and its five code rows to your teacher.</p>
+<p class="zh" lang="zh-Hans">先预测：“第 __ 行，第 __ 列会从 __ 色变成 __ 色。”只改一位，检查其余 24 格是否不变。</p>
+<details><summary>Nothing appeared, or the wall looks backwards?</summary><p>Make sure you used the in-game JavaScript editor, pressed Play, and sent the word in Minecraft chat. Turn around to find the wall, or ask your teacher for a build-enabled area. From the other side the picture looks mirrored; view it from your starting side, facing north. A new wall elsewhere means you ran the command from a different starting block.</p></details></section>
+<footer><a href="index.html">Return to Pixel Relay</a> · Reference: <a href="https://minecraft.makecode.com/reference/blocks/place" target="_blank" rel="noopener">placing a block</a> · <a href="https://minecraft.makecode.com/reference/positions/add" target="_blank" rel="noopener">adding a position offset</a></footer>
+</main>
+<script>
+const grassRows=["11111","11011","01010","00000","00000"];
+const field=document.querySelector("#rows"),program=document.querySelector("#program"),copy=document.querySelector("#copy"),statusBox=document.querySelector("#rowStatus");
+function draw(id,rows){const el=document.querySelector(id);el.replaceChildren();el.setAttribute("aria-label","Rows from top to bottom: "+rows.join(", "));for(const bit of rows.join("")){const cell=document.createElement("span");cell.className=bit==="1"?"on":"off";cell.textContent=bit;cell.setAttribute("aria-hidden","true");el.append(cell);}}
+function makeProgram(rows){
+return 'player.onChat("sprite", function () {\n'+
+'    let rows = ['+rows.map(row=>'"'+row+'"').join(', ')+']\n'+
+'    let origin = player.position()\n'+
+'    for (let row = 0; row < 5; row++) {\n'+
+'        for (let col = 0; col < 5; col++) {\n'+
+'            let wool = BROWN_WOOL\n'+
+'            if (rows[row].charAt(col) == "1") {\n'+
+'                wool = LIME_WOOL\n'+
+'            }\n'+
+'            let cell = positions.add(origin, pos(col - 2, 4 - row, -4))\n'+
+'            blocks.place(wool, cell)\n'+
+'        }\n'+
+'    }\n'+
+'})';}
+function update(){const rows=field.value.replace(/\r/g,"").split("\n");const invalid=rows.length!==5?"Enter exactly five rows.":rows.findIndex(r=>!/^[01]{5}$/.test(r));const valid=invalid===-1;
+field.setAttribute("aria-invalid",String(!valid));copy.disabled=!valid;document.querySelector("#copyStatus").textContent="";
+if(!valid){statusBox.className="status error";statusBox.textContent=(typeof invalid==="string"?invalid:"Check row "+(invalid+1)+": enter five digits, using only 0 and 1.")+" / 每行五位，共五行。";program.value="";const preview=document.querySelector("#preview");preview.replaceChildren();preview.setAttribute("aria-label","Preview unavailable until rows are valid.");return;}
+statusBox.className="status";statusBox.textContent="5 valid rows · 25 pixels";draw("#preview",rows);program.value=makeProgram(rows);}
+function use(rows){field.value=rows.join("\n");update();}
+field.addEventListener("input",update);document.querySelector("#grass").onclick=()=>use(grassRows);
+const pupil=new URLSearchParams(location.search).get("rows");if(pupil&&/^[01]{25}$/.test(pupil)){const b=document.querySelector("#mine");b.hidden=false;b.onclick=()=>use(pupil.match(/.{5}/g));}
+copy.onclick=async()=>{const status=document.querySelector("#copyStatus");try{await navigator.clipboard.writeText(program.value);status.textContent="Copied. Paste into the MakeCode JavaScript editor.";}catch{program.focus();program.select();program.setSelectionRange(0,program.value.length);status.textContent="Code selected. Choose Copy or press Ctrl+C / ⌘C.";}};draw("#sample",grassRows);update();
+</script></body></html>
