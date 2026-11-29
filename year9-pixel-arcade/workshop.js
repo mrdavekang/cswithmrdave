@@ -10,8 +10,27 @@ const moves=[
  ['Scanning eye','扫描眼','Keep the eyelids still. Sweep the pupil from left to right.','眼皮不动，让瞳孔从左向右移动。',[[0,14,25,14,0],[0,14,21,14,0],[0,14,19,14,0]]]
 ];
 function pixel(rows){return '<span class="matrix" aria-hidden="true">'+rows.flatMap(n=>[16,8,4,2,1].map(b=>'<i class="'+(n&b?'lit':'')+'"></i>')).join('')+'</span>'}
-const strip=m=>'<div class="strip">'+m[4].map((r,i)=>'<figure>'+pixel(r)+'<figcaption>'+t('Frame '+(i+1),'第 '+(i+1)+' 帧')+'</figcaption></figure>').join('')+'</div>';
-function pad(i){let m=moves[i]||moves[0];return '<div class="toy" data-move="'+i+'"><div class="board"><button class="pad-a" aria-label="A: play">A</button><div class="display" role="img" aria-label="LED display">'+pixel([0,0,0,0,0])+'</div><button class="pad-b" aria-label="B: clear">B</button></div><p class="state" aria-live="polite">'+t('Ready · A plays. B clears.','就绪：A 播放，B 清屏。')+'</p></div>'}
-let playSeq=0;document.addEventListener('click',e=>{const btn=e.target.closest('.pad-a,.pad-b');if(!btn)return;const box=btn.closest('.toy'),seq=++playSeq,move=moves[+box.dataset.move]||moves[0];const show=(f)=>{box.querySelector('.display').innerHTML=pixel(f<0?[0,0,0,0,0]:move[4][f]);box.querySelector('.state').innerHTML=f<0?t('Clear · press A to replay.','已清屏，按 A 重播。'):t('Frame '+(f+1)+' of 3','第 '+(f+1)+' 帧，共 3 帧')};if(btn.classList.contains('pad-b'))show(-1);else{show(0);[1,2].forEach(f=>setTimeout(()=>{if(seq===playSeq&&box.isConnected)show(f)},500*f))}});
-function recipe(i){const m=moves[i];return '<h3>'+t(m[0],m[1])+'</h3><p>'+t(m[2],m[3])+'</p>'+strip(m)+pad(i)}
-function gallery(i){return '<div class="gallery">'+moves.map((m,j)=>'<button class="sample" data-sample="'+j+'" aria-pressed="'+(j===i)+'">'+pixel(m[4][1])+t(m[0],m[1])+'</button>').join('')+'</div><div id="recipe">'+recipe(i)+'</div>'}
+function pad(i) {
+  return '<div class="toy" data-move="'+i+'"><div class="board"><button type="button" class="pad-a" aria-label="A: play / 播放">A</button><div class="display" role="img" aria-label="Example LED display">'+pixel([0,0,0,0,0])+'</div><button type="button" class="pad-b" aria-label="B: clear / 清屏">B</button></div><p class="state" aria-live="polite">'+t('Ready · A plays. B clears.','就绪：A 播放，B 清屏。')+'</p></div>';
+}
+const pendingFrames = new WeakMap();
+document.addEventListener('click', event => {
+  const control=event.target.closest('.pad-a, .pad-b, .restart-demo');
+  if(!control)return;
+  const preview=control.closest('.toy'), move=moves[Number(preview.dataset.move)];
+  for(const timer of pendingFrames.get(preview)||[]) clearTimeout(timer);
+  const display=preview.querySelector('.display'), status=preview.querySelector('.state');
+  if(control.classList.contains('pad-b')) {
+    display.innerHTML=pixel([0,0,0,0,0]);
+    status.innerHTML=t('Clear · press A to replay.','已清屏，按 A 重播。');
+    pendingFrames.delete(preview);
+    return;
+  }
+  function show(frame) {
+    if(!preview.isConnected)return;
+    display.innerHTML=pixel(move[4][frame]);
+    status.innerHTML=frame===2?t('Frame 3 of 3 · stopped on the last picture.','第 3 帧，共 3 帧。停在最后一幅。'):t('Frame '+(frame+1)+' of 3','第 '+(frame+1)+' 帧，共 3 帧');
+  }
+  show(0);
+  pendingFrames.set(preview,[1,2].map(frame=>setTimeout(()=>show(frame),400*frame)));
+});
