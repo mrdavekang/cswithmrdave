@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-bilingual="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f5fb">
+  <title>Find my club · HTML editor</title>
+  <link rel="stylesheet" href="club-lab.css">
+  <script src="club-project.js" defer></script>
+  <script src="club-lab.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <span class="brand"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span> Coding Jam <span class="brand-type">HTML</span></span>
+    <button type="button" class="language" id="language" aria-pressed="false">English + 中文</button>
+  </div></header>
+  <main class="page">
+    <div class="intro">
+      <h1>Find my club <span class="zh" lang="zh-Hans">查找我的社团</span></h1>
+      <p>Change the first club. Run your website and try it. <span class="zh" lang="zh-Hans">修改第一个社团。运行网页并亲自试用。</span></p>
+    </div>
+    <div class="desk">
+      <article class="editor" aria-labelledby="edit-title">
+        <header class="panel-header"><h2 id="edit-title">Edit the club <span class="zh" lang="zh-Hans">编辑社团</span></h2></header>
+        <form id="club-form">
+          <div class="fields" id="club-fields">
+            <label for="club-name">Club name <span class="zh" lang="zh-Hans">社团名称</span>
+              <input id="club-name" type="text" required maxlength="48" autocomplete="off">
+            </label>
+            <label for="club-when">Meeting day and time <span class="zh" lang="zh-Hans">活动日期和时间</span>
+              <input id="club-when" type="text" required maxlength="80" autocomplete="off">
+            </label>
+            <label for="club-where">Meeting place <span class="zh" lang="zh-Hans">活动地点</span>
+              <input id="club-where" type="text" required maxlength="80" autocomplete="off">
+            </label>
+          </div>
+          <details class="html-code" id="html-code"><summary>See these lines of HTML <span class="zh" lang="zh-Hans">查看这些 HTML 代码行</span></summary>
+            <p>The words you edit go between the opening and closing tags. <span class="zh" lang="zh-Hans">你修改的文字放在开始与结束标签之间。</span></p>
+            <pre tabindex="0"><code id="source-snippet"></code></pre>
+          </details>
+          <section class="extra" id="add-back" aria-labelledby="improve-title">
+            <h3 id="improve-title">Improve this version <span class="zh" lang="zh-Hans">改进这个版本</span></h3>
+            <label class="check" for="add-back-input"><input type="checkbox" id="add-back-input">
+              <span>Add a Back button <span class="zh" lang="zh-Hans">添加返回按钮</span></span>
+            </label>
+            <label for="back-label" id="back-name-field" hidden>Back button words <span class="zh" lang="zh-Hans">返回按钮文字</span>
+              <input id="back-label" type="text" required maxlength="40" autocomplete="off">
+            </label>
+          </section>
+          <div class="actions">
+            <button type="submit" id="run" class="primary"><span aria-hidden="true">▶</span> Run my website <span class="zh" lang="zh-Hans">运行我的网页</span></button>
+            <button type="button" id="save" class="secondary">Download my HTML <span class="zh" lang="zh-Hans">下载我的 HTML</span></button>
+          </div>
+          <p class="status" id="save-status" role="status"></p>
+        </form>
+      </article>
+      <article class="viewer" id="preview-area" aria-labelledby="preview-title">
+        <header class="panel-header"><h2 id="preview-title">Your running website <span class="zh" lang="zh-Hans">正在运行的网页</span></h2><span class="preview-mark" aria-hidden="true"></span></header>
+        <iframe id="live-site" sandbox="allow-scripts" title="Your club website · 你的社团网页"></iframe>
+        <button id="return-editor" type="button" class="return">Return to the editor <span class="zh" lang="zh-Hans">回到编辑区</span></button>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

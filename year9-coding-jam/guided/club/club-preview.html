@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Find my club</title>
+<style>*{box-sizing:border-box}html,body,iframe{width:100%;height:100%;margin:0;background:#edf1f8}iframe{display:block;border:0}</style>
+</head><body>
+<iframe id="club-preview" sandbox="allow-scripts" title="Play Find my club · 试玩查找我的社团"></iframe>
+<script src="club-project.js"></script>
+<script>
+const query = new URLSearchParams(location.search);
+const improved = query.get("version") !== "first";
+document.getElementById("club-preview").srcdoc = ClubProject.documentFor(
+  {...ClubProject.defaults, canGoBack: improved}, query.get("lang") === "zh");
+</script></body></html>

@@ -1,0 +1,110 @@
+.launch {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(1rem, 3.6vw, 3.2rem);
+  align-items: start;
+}
+.launch h1 {
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+  letter-spacing: -.055em;
+  margin: .35em 0 .25em;
+}
+.launch h1 .zh {font-size: .43em}
+.launch-demo {margin-top: .4rem}
+.launch-demo h2 {font-size: clamp(1.55rem, 2.6vw, 2.45rem)}
+.watch-next {margin-top:1rem}
+.focus-inline {margin-top:1.2rem}
+.focus-inline h3 {font-size:1.1rem; margin-bottom:.5rem}
+.team-form, .team-return, .task-project, .steps-panel, .quick-start {
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: #fff;
+  padding: clamp(1rem, 2.25vw, 1.65rem);
+}
+.team-form {max-width: 49rem; border-top: .32rem solid var(--plum)}
+.team-form fieldset {margin:0; padding:0; border:0; min-width:0}
+.team-form legend, .team-return h2 {font-size:1.45rem; font-weight:800; line-height:1.17; margin-bottom:.7rem}
+.team-choices {display:flex; flex-wrap:wrap; gap:.45rem}
+.team-option {position:relative; display:flex; align-items:center; gap:.42rem; background:#faf9fc; border:1px solid #b8b5c6; cursor:pointer; border-radius:.6rem; padding:.5rem .7rem; min-height:44px; font-weight:650}
+.team-option:has(:checked) {background:#eae6fb; border:2px solid var(--plum); padding:calc(.5rem - 1px) calc(.7rem - 1px)}
+.team-option input {margin:0; accent-color:var(--plum); width:1rem; height:1rem}
+.team-form button[type=submit] {margin-top:1rem}
+.team-form .tiny {margin:.5rem 0 0}
+.role-help {margin:.8rem 0; font-size:1rem; line-height:1.45}
+.member-fields {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap:.6rem}
+.member-fields label {font-size:.95rem}
+.member-fields input {font-size:1rem}
+.new-group {margin-top:1rem; color:var(--muted); font-size:.95rem}
+.new-group summary {cursor:pointer}
+.new-group[open] p {margin:.45rem 0}
+.quick-start {display:flex; align-items:center; justify-content:space-between; gap:1.3rem; background:#e4f0e9; border-color:#b0cbbd}
+.quick-start h2,.own-choice h3 {font-size:clamp(1.22rem,2vw,1.6rem); margin:0 0 .35rem}
+.quick-start p,.own-choice p {margin:0; max-width:55ch}
+.quick-start .button {flex-shrink:0}
+.own-choice {display:flex; align-items:center; justify-content:space-between; gap:1rem; background:#f0edf9; border:1px solid #d7cde8; padding:1rem 1.2rem; border-radius:var(--round); margin:.9rem 0}
+.extras {margin-top:.8rem}
+.task-project {margin-bottom:1rem}
+.task-goal,.steps-head {display:flex; align-items:flex-start; justify-content:space-between; gap:1rem}
+.task-goal h2 {margin:.25em 0}
+.task-goal p {max-width:62ch; margin:0}
+.task-preview {flex-shrink:0}
+.role-strip,.tester-note,.step-check {padding:.72rem .9rem; border-radius:.55rem; line-height:1.45}
+.role-strip {margin:.8rem 0; background:#f1eef8; font-size:.98rem}
+.tester-note,.step-check {background:#e6f1e9; color:#213e33}
+.tool-choice,.tool-row {max-width:34rem}
+.task-project .tool-choice {margin-top:.6rem; padding:.45rem .7rem; border:0; background:#f6f5f8}
+.tool-choice summary {font-weight:600; font-size:.92rem}
+.tool-row,.own-plan {margin:.6rem 0}
+.resource-anchor {display:inline-flex; align-items:center; text-decoration:none}
+.editor-return {margin:.65rem 0 .2rem; font-weight:650}
+.steps-panel {margin:1rem 0; overflow:hidden}
+.steps-head {align-items:center}
+.steps-head h2,.jam-journal h2 {font-size:clamp(1.45rem,2.5vw,2rem); margin:0 0 .2rem}
+.steps-progress {display:block; appearance:none; width:100%; height:.38rem; border:0; border-radius:1rem; background:#ece9f5; color:var(--plum); accent-color:var(--plum); margin:.7rem 0}
+.steps-progress::-webkit-progress-bar {background:#ece9f5; border-radius:1rem}
+.steps-progress::-webkit-progress-value {background:var(--plum); border-radius:1rem}
+.steps-progress::-moz-progress-bar {background:var(--plum); border-radius:1rem}
+.work-step {border-bottom:1px solid var(--line)}
+.work-step:last-child {border-bottom:0}
+.work-step>summary {display:flex; align-items:center; gap:.75rem; list-style:none; padding:.65rem .23rem; min-height:48px; cursor:pointer; font-weight:760}
+.work-step summary::-webkit-details-marker {display:none}
+.work-step>summary::after {content:"+"; margin-left:auto; font:1.45rem system-ui; color:var(--plum)}
+.work-step[open]>summary::after {content:"−"}
+.work-step .step-number {color:#49388c; background:#ece8f9; border-radius:.5rem; display:grid; place-items:center; flex:none; width:1.9rem; height:1.9rem}
+.work-step.complete .step-number {color:#175238; background:#dceee3}
+.work-step[open] .step-title {color:#3b2e79}
+.step-content {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:start; gap:clamp(1rem,2vw,2rem); padding:.35rem 0 1.1rem}
+.step-content:not(:has(figure)) {display:block; max-width:64ch}
+.step-action {font-size:1.12rem; line-height:1.5}
+.step-check b,.note-entry b,.file-kind b,.tester-note b {display:block}
+.step-check b {font-size:.91rem; margin-bottom:.22rem}
+.step-content figure {margin:0; min-width:0}
+.step-content figure img {display:block; max-height:370px; object-fit:contain; background:#f8f8f8}
+.step-content figcaption {color:var(--muted); font-size:.88rem; margin-top:.2rem}
+.jam-journal {margin:1rem 0}
+.stage-body .jam-journal {margin:0}
+.jam-journal p {max-width:66ch}
+.jam-journal label.form {margin:.7rem 0}
+.jam-journal .checkline {margin-top:.2rem}
+.desk-card {margin:1rem 0; padding:1.15rem; border-radius:.8rem; background:#eae9f1; color:#333649}
+.desk-card strong {display:block; font-size:clamp(1.5rem,3.2vw,2.55rem); line-height:1.08; margin:.45rem 0}
+.desk-card[data-ready=true] {background:#d0ead8; color:#173f29; border:2px solid #528267}
+.desk-card p {margin:0}
+.note-entry {margin:.6rem 0; padding-left:.8rem; border-left:3px solid #c8bfe2; overflow-wrap:anywhere}
+.guided-frame {height:min(480px,64svh)}
+.panel .file-kind {background:#efedf8; border-radius:.55rem; padding:.75rem}
+.task-project,.steps-panel,.team-form,.team-return,.jam-journal {overflow-wrap:anywhere}
+@media(max-width:760px){
+  .launch {grid-template-columns:1fr}
+  .launch-demo {max-width:36rem}
+  .step-content {grid-template-columns:1fr}
+  .quick-start,.own-choice {align-items:start; flex-direction:column}
+  .task-goal {display:block}
+  .task-preview {margin-top:.6rem}
+  .task-project,.steps-panel {padding:1rem}
+}
+@media(max-width:440px){
+  .steps-head {align-items:start}
+  .steps-head .link-btn {max-width:7rem}
+  .member-fields {grid-template-columns:1fr}
+}

@@ -1,5 +1,7 @@
 import { wagba, stages, projects, ids, toolsList } from "./content.js";
 import { mount as mountPicker } from "./picker.js";
+import { guided, projectOrder, toolGuides, cardText, teamSizes, roleNames, roleInstructions,
+  teamReady, freeGuide, recordedSteps, stepKey, journalText } from "./workshop.js";
 const STORE = "tenby.year9.coding-jam.projects.v1";
 const $ = (id) => document.getElementById(id),
   el = $("workspace"),
@@ -12,7 +14,7 @@ try {
 }
 if (typeof saved !== "object" || Array.isArray(saved)) saved = {};
 if (!saved.routes || typeof saved.routes !== "object") saved.routes = {};
-if (![...ids, "own"].includes(saved.choice)) saved.choice = "";
+if (![...ids, ...projectOrder, "own"].includes(saved.choice)) saved.choice = "";
 const requestedLang = new URLSearchParams(location.search).get("lang");
 if (requestedLang === "zh" || requestedLang === "en")
   saved.lang = requestedLang;
@@ -53,6 +55,7 @@ let cleanup = null,
   openLinks = {},
   transcripts = {},
   savedOk = true;
+let editTeam = false;
 function persist() {
   try {
     localStorage.setItem(STORE, JSON.stringify(saved));
@@ -85,7 +88,24 @@ function chosenTool() {
   const r = route();
   return Object.hasOwn(toolsList, r.tool)
     ? r.tool
-    : selected()?.tool || "Other";
+    : guided[saved.choice]?.platform || selected()?.tool || (saved.choice === "own" ? "HTML" : "Other");
+}
+function activeGuide() {
+  const native = guided[saved.choice];
+  const tool = chosenTool();
+  if (native && native.platform === tool) return native;
+  if (selected()?.tool === tool && !native) return null;
+  return toolGuides[tool] || freeGuide;
+}
+function sampleTitle(id) {
+  return guided[id]?.title || projects[id]?.name;
+}
+function editorUrl(guide, phase) {
+  const url = new URL(guide.editor, document.baseURI);
+  url.searchParams.set("phase", phase === "build" ? "first" : "improved");
+  url.searchParams.set("lang", bi() ? "zh" : "en");
+  url.searchParams.set("group", saved.team.id + "-" + saved.choice);
+  return url.href;
 }
 function stageLine(s) {
   return (
@@ -187,6 +207,12 @@ function nextFoot(prev, next, n, z) {
   );
 }
 function standalone(id, version) {
+  if (guided[id]?.preview) {
+    const url = new URL(guided[id].preview, document.baseURI);
+    url.searchParams.set("version", version);
+    url.searchParams.set("lang", bi() ? "zh" : "en");
+    return url.href;
+  }
   return (
     "demo.html?sample=" +
     id +
@@ -196,59 +222,26 @@ function standalone(id, version) {
     (bi() ? "zh" : "en")
   );
 }
-const ownArt =
-  '<svg viewBox="0 0 320 135" aria-hidden="true"><g fill="none" stroke="#4a3b70" stroke-width="3"><rect x="42" y="23" width="96" height="88" rx="11" fill="#fff5d3" transform="rotate(-8 90 65)"/><path d="m58 77 15-19 12 12 14-25 21 35" stroke-linecap="round" stroke-linejoin="round"/><rect x="149" y="28" width="116" height="83" rx="11" fill="#fff9f3" transform="rotate(8 195 65)"/><path d="m177 82 23-37 9 5-21 38-15 9z" fill="#ecc47c"/><path d="m177 82 11 6M203 43l6 3M241 18v-8m9 14 8-4M225 15l-4-6" stroke-linecap="round"/></g></svg>';
-function gallery() {
-  return (
-    '<div class="project-grid">' +
-    ids
-      .map((id) => {
-        const a = projects[id];
-        return (
-          '<article class="card"><img class="cover" src="media/guides/' +
-          id +
-          '-cover.jpg" alt="' +
-          esc(a.name[0]) +
-          '" loading="lazy"><div class="card-main"><span class="platform">' +
-          esc(toolsList[a.tool].name) +
-          "</span><h3>" +
-          pair(a.name) +
-          "</h3><p>" +
-          pair(a.short) +
-          '</p></div><div class="card-actions">' +
-          previewBtn(id, "Try the app", "试玩") +
-          actionBtn(id, "Choose idea", "选择创意") +
-          "</div></article>"
-        );
-      })
-      .join("") +
-    '<article class="card own"><div class="own-art">' +
-    ownArt +
-    '</div><div class="card-main"><span class="platform">' +
-    t("Any tool", "任意工具") +
-    "</span><h3>" +
-    t("My own idea", "我自己的创意") +
-    "</h3><p>" +
-    t(
-      "What would make life a little better for someone you know?",
-      "什么能让你认识的人的一天更美好？",
-    ) +
-    '</p></div><div class="card-actions">' +
-    actionBtn("own", "Use my idea", "用我的创意") +
-    "</div></article></div>"
-  );
+function sampleCard(id) {
+  const guide = guided[id];
+  const old = projects[id];
+  const name = sampleTitle(id);
+  const cover = guide?.cover || `media/guides/${id}-cover.jpg`;
+  const tool = guide?.platform || old.tool;
+  return `<article class="card" data-card="${id}">
+    <img class="cover" src="${esc(cover)}" alt="${esc(tx(...name))}" loading="lazy">
+    <div class="card-main"><span class="platform">${esc(toolsList[tool].name)}</span>
+    <h3>${pair(name)}</h3><p>${pair(cardText[id] || old.short)}</p></div>
+    <div class="card-actions">${previewBtn(id, "Try the app", "试玩")}
+    ${actionBtn(id, "Choose idea", "选择创意")}</div></article>`;
 }
-function galleryHeader() {
-  return (
-    '<div class="section-top"><div><h2>' +
-    t("Find an idea to make your own", "找一个可以自己改造的创意") +
-    "</h2><p>" +
-    t(
-      "Try a sample, sketch your own idea, or ask Canva AI or Microsoft Copilot for ideas. Pick one you can build in a tool you know.",
-      "试玩示例、画出自己的创意，或请 Canva AI、微软 Copilot 帮你想点子。选一个能用熟悉的工具做出来的。",
-    ) +
-    "</p></div></div>"
-  );
+function gallery() {
+  return `<div class="project-grid">${projectOrder.map(sampleCard).join("")}</div>
+    <div class="own-choice"><div><h3>${t("Bring your own idea", "带上自己的创意")}</h3>
+    <p>${t("Choose a tool. Borrow its steps and change the audience, words or pictures.", "先选工具，再借用它的步骤，改成自己的使用者、文字或图片。")}</p></div>
+    ${actionBtn("own", "Use my idea", "用我的创意")}</div>
+    <details class="details"><summary>${t("Looking for Five-dot face or Find the hall?", "寻找“五点画脸”或“找到礼堂”？")}</summary>
+    <div class="project-grid extras">${["dots","tour"].map(sampleCard).join("")}</div></details>`;
 }
 const ideaPrompt = {
   en: "I want to help [who] with [a small problem]. I know how to use [tool]. Give me three app ideas I could build in 18 minutes. For each idea, tell me one thing the user does and what happens next.",
@@ -353,40 +346,60 @@ function picture(path, alt) {
     '" loading="lazy"></button>'
   );
 }
+function teamDisplay() {
+  return saved.team.members.map(esc).join(" · ");
+}
+function teamForm() {
+  const draft = saved.teamDraft || {size: saved.team?.members?.length || 0, members: saved.team?.members || []};
+  const size = Number(draft.size);
+  const names = Array.isArray(draft.members) ? draft.members : [];
+  return `<form id="team-form" class="team-form">
+    <fieldset><legend>${t("Who are you working with?", "你和谁一起做？")}</legend>
+    <div class="team-choices">${teamSizes.map((label, i) => `<label class="team-option"><input type="radio" name="team-size" value="${i+1}" ${size===i+1?"checked":""} required><span>${pair(label)}</span></label>`).join("")}</div></fieldset>
+    ${size ? `<p class="role-help">${pair(roleInstructions[size])}</p>
+    <div class="member-fields">${roleNames.slice(0,size).map((role,i) => `<label class="form">
+      ${size === 1 ? t("Your first name or initials", "你的名字或姓名缩写") : pair(role)}
+      <input data-member="${i}" maxlength="30" value="${esc(names[i]||"")}" placeholder="${esc(tx("First name or initials","名字或缩写"))}" autocomplete="off" required></label>`).join("")}</div>` : ""}
+    <button class="button" type="submit">${saved.team && editTeam ? t("Save group", "保存分组") : t("Save group and continue", "保存分组并继续")}</button>
+    <p class="tiny">${t("Use one device for your group notes. They save in this browser.", "用一台设备记录小组过程。记录保存在这个浏览器中。")}</p></form>`;
+}
+function roleNote(phase) {
+  const names = saved.team.members;
+  let words;
+  if (names.length===1) {
+    words = phase === "build"
+      ? ["You are building solo. At the Pit stop, ask someone nearby to try your first version.", "你独立制作。到试用环节，请旁边的同学试用你的初版。"]
+      : ["Keep the controls while you edit. Hand the updated project back to the person who tested it.", "改进时由你操作，完成后让刚才的测试者再试一次。"];
+  } else if (phase === "build") {
+    words = [`${names[0]} controls the device. ${names[1]} reads the step and checks the result.`,
+             `${names[0]} 操作设备，${names[1]} 读当前步骤并检查结果。`];
+  } else {
+    words = [`Swap roles. ${names[1]} edits the improvement. ${names[0]} checks the guide.`,
+             `交换分工：${names[1]} 动手改进，${names[0]} 核对指南。`];
+  }
+  if (names.length===3) {
+    words[0] += ` ${names[2]} tests and writes down what happens.`;
+    words[1] += ` ${names[2]} 试用并记录结果。`;
+  }
+  return `<div class="role-strip">${pair(words)}</div>`;
+}
 function hero() {
-  return (
-    '<section class="hero"><div class="hero-intro"><div class="stage-line"><span class="kicker">' +
-    t("Year 9 · Coding Jam", "九年级 · 编程挑战") +
-    '</span><span class="meta timer-pill">' +
-    clock +
-    " 60 min</span></div><h1>" +
-    t("Make someone’s day a little better.", "让别人的一天更美好。") +
-    '</h1><p class="objective"><b>WAGBA</b> · ' +
-    pair(wagba) +
-    '</p><div class="btn-row">' +
-    go("choose", "Choose an idea", "挑选创意") +
-    go("watch", "See the change", "看改进过程", true) +
-    '</div><p class="get-ready">' +
-    t(
-      "Get ready · Open Teams and work solo or with a partner.",
-      "准备 · 打开 Teams，自己做或与搭档合作。",
-    ) +
-    '</p></div><article class="hero-work"><div class="hero-work-top"><span class="kicker">' +
-    t("Working example · WAGOLL", "可操作的作品示范") +
-    '</span><span class="live-tag"><i></i>' +
-    t("Try it", "动手试试") +
-    "</span></div><h2>" +
-    pair(projects.draw.name) +
-    '</h2><div id="hero-picker"></div><a class="hero-bottom" href="#watch">' +
-    t(
-      "Watch the first build, the playtest and the improvement.",
-      "观看初版、同学试用和改进后的效果。",
-    ) +
-    '</a></article></section><section class="section">' +
-    galleryHeader() +
-    gallery() +
-    "</section>"
-  );
+  const ready = teamReady(saved.team);
+  const returnTo = stages.some(s => s.id===saved.lastStage && s.id!=="start") ? saved.lastStage : "watch";
+  return `<section class="launch"><div class="launch-intro">
+    <div class="stage-line"><span class="kicker">${t("Year 9 · 60-minute Coding Jam", "九年级 · 60分钟编程挑战")}</span></div>
+    <h1>${t("Make someone’s day a little better.", "让别人的一天更美好。")}</h1>
+    <p class="objective"><b>WAGBA</b> · ${pair(wagba)}</p>
+    ${ready&&!editTeam ? `<section class="team-return"><h2>${teamDisplay()}</h2>
+      <p>${pair(roleInstructions[saved.team.members.length])}</p>
+      <div class="btn-row">${go(returnTo,"Continue the jam","继续挑战")}
+      <button type="button" class="mini" data-team-edit>${t("Edit our group","修改分组")}</button></div>
+      <details class="new-group"><summary>${t("A new group is using this device", "另一个小组要使用这台设备")}</summary>
+      <p>${t("Download the previous group’s notes first if needed. Starting fresh clears the current lesson notes on this device.", "如有需要，请先下载上一组的记录。重新开始会清除这台设备目前的课堂记录。")}</p>
+      ${saved.choice ? notesButton() : ""} <button type="button" class="mini" data-fresh-team>${t("Start a fresh group","开始新的小组")}</button></details></section>` : teamForm()}
+    </div><article class="hero-work launch-demo"><div class="hero-work-top"><span class="kicker">${t("Try the working example · WAGOLL", "试试这个可操作的示范")}</span></div>
+    <h2>${pair(projects.draw.name)}</h2><div id="hero-picker"></div>
+    <a class="hero-bottom" href="#watch">${t("See how a tester changed this app", "看看同学试用后，作品有了什么改进")}</a></article></section>`;
 }
 function clipStory() {
   const entries = [
@@ -438,7 +451,8 @@ function watch() {
     ]) +
     '<div class="stage-body"><section class="hero-work"><h2>' +
     pair(projects.draw.name) +
-    '</h2><div id="hero-picker"></div></section><div class="stack"><section class="panel"><h3>' +
+    '</h2><div id="hero-picker"></div><div class="watch-next">' +
+    go("choose","Choose our project","选择我们的项目") + '</div></section><div class="stack"><section class="panel"><h3>' +
     t("What makes this a working app?", "为什么它是一个能用的应用？") +
     "</h3>" +
     steps([
@@ -464,41 +478,23 @@ function watch() {
   );
 }
 function choose() {
-  const ksu = [
-    ["K", ["Spot the action and result", "找出操作与结果"]],
-    ["S", ["Build a working interaction", "制作可操作的功能"]],
-    ["U", ["Explain how a change helps", "解释改动怎样帮助使用者"]],
+  const focus = [
+    ["K", ["Spot the action and result", "看懂操作和结果"]],
+    ["S", ["Build a feature that runs", "做出能运行的功能"]],
+    ["U", ["Explain why a change helps", "解释改进的作用"]],
   ];
-  return (
-    top("choose", [
-      "Try one model or bring an idea of your own. Your tool can be different from the sample’s.",
-      "试玩一个示范，也可以用自己的创意。可以选择与示范不同的工具。",
-    ]) +
-    ideaHelp() +
-    gallery() +
-    '<section class="panel section"><h3>' +
-    t("Which skill will you focus on today?", "今天你想重点练习什么？") +
-    '</h3><div class="focus-picks">' +
-    ksu
-      .map(
-        ([key, label]) =>
-          '<button type="button" class="mini" data-focus="' +
-          key +
-          '" aria-pressed="' +
-          (saved.focus === key) +
-          '">' +
-          key +
-          " · " +
-          pair(label) +
-          "</button>",
-      )
-      .join("") +
-    "</div></section>"
-  );
+  return top("choose", ["Try one project. Pick it if you would enjoy changing it for someone you know.", "试玩一个项目。选一个你愿意为身边的人改造的项目。"]) +
+    `<section class="quick-start"><div><h2>${t("No idea yet? Start with Find my club.", "还没想法？可以从“找社团”开始。")}</h2>
+    <p>${t("You’ll change a club name and meeting place, then open your own working website. Everything opens in this browser.", "改一个社团名称和活动地点，运行自己的网站。全程使用这个浏览器。")}</p></div>
+    ${actionBtn("club","Start the club website","开始做社团网站","button")}</section>
+    <section class="focus-inline"><h3>${t("Which part would you like to practise?", "你想重点练习哪一部分？")}</h3>
+    <div class="focus-picks">${focus.map(([k,l]) => `<button type="button" class="mini" data-focus="${k}" aria-pressed="${saved.focus===k}">${k} · ${pair(l)}</button>`).join("")}</div></section>
+    <section class="section"><h2>${t("Five projects you can build", "五个可以动手做的项目")}</h2>${gallery()}</section>
+    ${ideaHelp()}`;
 }
 function projectLabel() {
-  return selected()
-    ? pair(selected().name)
+  return sampleTitle(saved.choice)
+    ? pair(sampleTitle(saved.choice))
     : esc(route().title || tx("My own idea", "我自己的创意"));
 }
 function routeBox() {
@@ -649,7 +645,9 @@ function toolFilm(id) {
     esc(tx(...action)) +
     '"><source src="' +
     path +
-    '" type="video/mp4"></video><figcaption>' +
+    '" type="video/mp4"><track kind="captions" label="English + 中文" srclang="en" src="' +
+    path.replace(/\.mp4$/, ".vtt") +
+    '" default></video><figcaption>' +
     pair(action) +
     '</figcaption><div class="clip-tools"><button type="button" class="link-btn" data-zoom="' +
     posters[id] +
@@ -728,318 +726,210 @@ function noIdea(id) {
     top(id, [
       "Choose the project you want to work on. Your choice follows you into both Main Tasks.",
       "选择你想制作的作品。这一选择会延续到两个主任务。",
-    ]) + gallery()
+    ]) + actionBtn("club","Start the club website","开始做社团网站","button") + gallery()
   );
 }
-function task(phase) {
-  const first = phase === "first",
-    id = first ? "build" : "improve";
-  if (!saved.choice) return noIdea(id);
-  const a = selected(),
-    tool = chosenTool(),
-    native = a?.tool === tool;
-  const builtFromEmpty = saved.choice !== "draw" && saved.choice !== "game";
-  const core = first
-    ? a?.first || [
-        "Choose one person, one action they can take, and one result your app will show.",
-        "选一位使用者、一种操作和一个可见的结果。",
-      ]
-    : a?.improvement || [
-        "Make one change to the feature your partner just tried.",
-        "改进搭档刚刚试用的同一个功能。",
-      ];
-  const generic = first
-    ? [
-        [
-          "Choose a control in your tool, such as a clickable character, a button or typed input.",
-          "在工具中选择一种操作，例如点击角色、按钮或输入文字。",
-        ],
-        [
-          "Connect that action to one result that someone can see, hear or read.",
-          "把动作连接到别人能看见、听到或读到的一个结果。",
-        ],
-        [
-          "Run it from the beginning. Try it once yourself, then hand it to someone else.",
-          "从头运行，自己试一次，再请别人试用。",
-        ],
-      ]
-    : [
-        [
-          "Use your tester’s observation to choose one change.",
-          "根据测试者的反馈选择一个改动。",
-        ],
-        [
-          "Edit the same control or result in the project you already built.",
-          "在原来的项目里修改同一操作或结果。",
-        ],
-        [
-          "Try the original action again and show what is different.",
-          "再次尝试原来的操作，展示不同之处。",
-        ],
-      ];
-  let left =
-    '<div class="stack"><section class="form-panel">' +
-    routeBox() +
-    (!a && first
-      ? field(["Name your idea", "给创意起名"], "title", "") +
-        field(["What will the user do?", "使用者会做什么？"], "action", "")
-      : "") +
-    '</section><section class="panel"><h3>' +
-    t(
-      first ? "Your first working feature" : "One useful change",
-      first ? "你的第一个可用功能" : "一处有用的改动",
-    ) +
-    "</h3><p>" +
-    pair(core) +
-    "</p>" +
-    (!first && route().feedback
-      ? '<p class="route-box"><b>' +
-        t("Your tester noticed", "测试者发现") +
-        "</b>" +
-        esc(route().feedback) +
-        "</p>"
-      : "") +
-    (native
-      ? first
-        ? ""
-        : '<p class="subtle">' +
-          t(
-            "Keep editing your first build. Use the improved model to compare how the feature works.",
-            "继续编辑自己的初版。需要比较时再查看改进版模型。",
-          ) +
-          "</p>"
-      : "") +
-    resourceLinks(a, tool, phase) +
-    (native && first
-      ? '<div class="starter-tip"><b>' +
-        t("Using the downloaded first build?", "已经打开下载的初版？") +
-        "</b><p>" +
-        pair(firstEdits[saved.choice]) +
-        "</p></div>" +
-        toolFilm(saved.choice) +
-        '<details class="details"><summary>' +
-        t(
-          builtFromEmpty
-            ? "Building from a blank project?"
-            : "Look at each step",
-          builtFromEmpty ? "从空白项目开始？" : "查看每个步骤",
-        ) +
-        "</summary>" +
-        steps(a.buildSteps) +
-        "</details>"
-      : steps(native ? a.upgradeSteps : generic)) +
-    setup(a, tool, phase) +
-    "</section>";
-  if (a === projects.draw && native)
-    left +=
-      '<details class="details"><summary>' +
-      t("Find these exact blocks in MakeCode", "在 MakeCode 中找到这些积木") +
-      "</summary>" +
-      picture(
-        "media/drawing-illustrations/makecode-" +
-          (first ? "first" : "improved") +
-          "-guide.jpg",
-        [
-          "Annotated drawing prompt project in the MakeCode editor",
-          "绘画题目项目在 MakeCode 中的积木标注图",
-        ],
-      ) +
-      "</details>";
-  if (!native && a)
-    left +=
-      '<details class="details"><summary>' +
-      t(
-        "How the sample works in " + toolsList[a.tool].name,
-        "示范在 " + toolsList[a.tool].name + " 中的做法",
-      ) +
-      "</summary>" +
-      steps(first ? a.buildSteps : a.upgradeSteps) +
-      "</details>";
-  if (!first)
-    left +=
-      '<section class="panel extension"><h3>' +
-      t("Extension · A fresh pair of eyes", "拓展 · 再请一人试用") +
-      "</h3><p>" +
-      t(
-        "Finished the change? Give the same version to someone new. Can they use it without a hint? Fix the first thing that slows them down.",
-        "改完了吗？请一位新同学独立试用，改进第一个让对方停下来的地方。",
-      ) +
-      "</p></section>";
-  left +=
-    '<section class="form-panel">' +
-    (first
-      ? check(
-          "built",
-          "I can run my version and show one action and result.",
-          "我能运行自己的初版并展示一个操作和结果。",
-        )
-      : field(["What did you change?", "你改进了什么？"], "change", "", true) +
-        check(
-          "retested",
-          "My tester tried the changed feature again.",
-          "测试者已再次试用改进后的功能。",
-        )) +
-    "</section></div>";
-  const right = a
-    ? sampleMedia(saved.choice, phase)
-    : '<aside class="panel highlight"><h3>' +
-      t("A working idea in one sentence", "用一句话说明可用的创意") +
-      "</h3><p>" +
-      t(
-        "When my user ___, my app ___. Give your own project one clear result.",
-        "当使用者___，我的应用就___。给作品设定一个明确的结果。",
-      ) +
-      "</p>" +
-      previewBtn("draw", "Try the WAGOLL", "体验作品示范", phase) +
-      "</aside>";
-  return (
-    top(
-      id,
-      first
-        ? [
-            "Make your own first version in your chosen tool. Use the example below if you want a starting point.",
-            "用选定的工具制作自己的初版。需要起点时，参考下面的示范。",
-          ]
-        : [
-            "Reopen the same project. Use what your tester noticed to improve your original feature.",
-            "继续用同一个项目，根据测试者的观察改进原来的功能。",
-          ],
-    ) +
-    '<div class="stage-body">' +
-    left +
-    right +
-    "</div>" +
-    nextFoot(
-      first ? "choose" : "test",
-      first ? "test" : "present",
-      first ? "Hand it to a tester" : "Prepare your demo",
-      first ? "交给测试者" : "准备展示",
-    )
-  );
+function notesButton() {
+  return `<button type="button" class="mini" data-notes>${t("Download our project notes (.txt)", "下载项目记录（.txt）")}</button>`;
 }
+function downloadJournal() {
+  if (!teamReady(saved.team) || !saved.choice) return;
+  const title = sampleTitle(saved.choice)?.[0] || route().title || tx("My own idea","自己的创意");
+  const tool = chosenTool();
+  const text = journalText(saved.team, title, tool==="Other" ? route().otherTool || "Other" : toolsList[tool].name, route(), activeGuide(), bi());
+  const clean = saved.team.members.join("-").replace(/[^\p{L}\p{N}_-]+/gu, "-").slice(0,80) || "Team";
+  const url = URL.createObjectURL(new Blob(["\uFEFF",text],{type:"text/plain;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = clean + "-Coding-Jam-notes.txt";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function resourceAnchor(href, label, download=false, primary=false) {
+  const attrs = download ? "download" : 'target="_blank" rel="noopener"';
+  return `<a class="${primary?"button":"mini resource-anchor"}" href="${esc(href)}" ${attrs}>${pair(label)}</a>`;
+}
+function ownFileTester(g) {
+  if (!g?.tester) return "";
+  const url = new URL(g.tester, document.baseURI);
+  url.searchParams.set("lang", bi() ? "zh" : "en");
+  return resourceAnchor(url.href, ["Test my exported quote project","测试我导出的语录项目"]);
+}
+function workTools(g, phase) {
+  const first = phase==="build";
+  const links = [];
+  const platform = toolsList[g.platform];
+  if (g.editor) {
+    const name = g.platform === "HTML" ? ["Open the club website editor","打开社团网站编辑器"] : ["Open the Python editor","打开 Python 编辑器"];
+    links.push(resourceAnchor(editorUrl(g,phase), name, false, true));
+    if (first) links.push(resourceAnchor(g.starter, ["Download the starter","下载初版"], true));
+  } else if (first && g.id==="draw" && openLinks.first) {
+    links.push(resourceAnchor(openLinks.first, ["Open this model in MakeCode","在 MakeCode 打开此模型"],false,true));
+    links.push(resourceAnchor(g.starter,["Download the starter (.mkcd)","下载初版（.mkcd）"],true));
+  } else if (platform) {
+    if (first && g.starter) {
+      const suffix = g.starter.split(".").pop();
+      links.push(resourceAnchor(g.starter,[`Download starter (.${suffix})`,`下载初版（.${suffix}）`],true,true));
+    }
+    if (platform.url) links.push(resourceAnchor(platform.url,[`Open ${platform.name}`,`打开 ${platform.name}`]));
+  }
+  if (g.tester) links.push(ownFileTester(g));
+  if (g.film || ids.includes(g.id)) {
+    links.push(`<button class="mini" type="button" data-guide-film="${esc(g.id)}">${t("Watch a short demonstration","看操作短片")}</button>`);
+  }
+  const help = first ? "" : `<p class="editor-return">${t("Continue in the editor tab with your own first build. If you closed it, reopen your saved file or project.", "回到有自己初版的编辑器标签页。如果已关闭，请重新打开自己保存的文件或项目。")}</p>`;
+  return help + `<div class="resource-links">${links.join("")}</div>`;
+}
+function stepGuide(g, phase) {
+  const list = g[phase], done = recordedSteps(route(),g,phase);
+  const next = list.findIndex((_,i) => !done.includes(i));
+  const count = list.reduce((n,_,i) => n + Number(done.includes(i)), 0);
+  const items = list.map((step,i) => {
+    const complete = done.includes(i);
+    return `<details class="work-step${complete?" complete":""}" data-step="${i}" ${i===next?"open":""}>
+      <summary><span class="step-number" aria-hidden="true">${complete?"✓":i+1}</span>
+      <span class="step-title"><span class="sr">${t("Step","步骤")} ${i+1}. </span>${pair(step.title)}</span></summary>
+      <div class="step-content"><div><p class="step-action">${pair(step.action)}</p>
+      <p class="step-check"><b>${t("Check your screen","核对画面")}</b>${pair(step.check)}</p>
+      <button type="button" class="${complete?"mini":"button"}" data-step-done="${i}" aria-pressed="${complete}">
+      ${complete?t("Mark as unfinished","标为未完成"):t("I’ve done this step","这一步做好了")}</button></div>
+      ${step.image ? `<figure>${picture(step.image,step.alt || step.title)}<figcaption>${t("Tap the picture to enlarge it.","点图可放大。")}</figcaption></figure>` : ""}
+      </div></details>`;
+  });
+  return `<section class="steps-panel" data-phase="${phase}"><div class="steps-head"><div>
+    <h2>${firstTitle(phase)}</h2><span class="tiny" role="status">${t(`${count} of ${list.length} steps done`,`已完成 ${count}/${list.length} 步`)}</span>
+    </div><button class="link-btn" data-all-steps type="button" aria-expanded="false">${t("Show all steps","展开所有步骤")}</button></div>
+    <progress class="steps-progress" max="${list.length}" value="${count}" aria-label="${esc(tx("Steps completed","已完成步骤"))}"></progress>
+    ${items.join("")}</section>`;
+}
+function firstTitle(phase) {
+  return phase==="build" ? t("Follow the first build","跟着做出初版") : t("Improve your own version","改进你自己的初版");
+}
+function taskGuide(phase) {
+  if (!saved.choice) return noIdea(phase==="build"?"build":"improve");
+  const g = activeGuide();
+  if (!g) return legacyTask(phase==="build"?"first":"improved");
+  const first = phase==="build", own = saved.choice==="own";
+  const meta = guided[saved.choice] || projects[saved.choice];
+  const customTool = !own && g.id !== saved.choice;
+  const summary = g===freeGuide || own || customTool
+    ? t("Use the steps for your chosen tool. Change the words, picture or action to suit your own user.", "跟着所选工具的步骤操作，再把文字、图片或动作改成适合自己使用者的内容。")
+    : pair(first ? g.first : g.upgrade);
+  const toolName = toolsList[chosenTool()].name;
+  const title = own ? esc(route().title || tx("My own idea","我的创意")) : pair(meta.title || meta.name);
+  const tools = `<div class="tool-row"><label class="form">${t("My build tool","我的制作工具")}
+    <select data-field="tool">${Object.entries(toolsList).map(([k,v])=>opt(k,v.name,k==="Other"?"其他工具":"",chosenTool())).join("")}</select></label>
+    ${chosenTool()==="Other"?field(["Tool name","工具名称"],"otherTool"):""}</div>`;
+  const options = own ? tools : `<details class="details tool-choice"><summary>${t("Use a different tool","改用其他工具")}</summary>${tools}</details>`;
+  const ownFields = own && first ? `<div class="form-grid own-plan">${field(["What will you call it?","给项目起个名字"],"title")}
+    ${field(["What will your user do?","使用者会怎样操作？"],"action",tx("Tap a club to find its room","点社团来查活动室"))}</div>` : "";
+  const example = g===freeGuide ? "" : `<div class="task-preview">${previewBtn(g.id, "Try the finished example", "试玩完成版")}</div>`;
+  const compare = !first && g.improved ? `<details class="details"><summary>${t("Compare with a finished model","对照完成版")}</summary>
+    <p>${t("Use this file to compare. Make your change in your group’s own project.", "这个文件用于对照。请在你们自己的项目里完成改进。")}</p>
+    ${resourceAnchor(g.improved,["Download comparison model","下载对照模型"],true)}</details>` : "";
+  const tester = !first && route().feedback ? `<p class="tester-note"><b>${t("Your tester noticed","同学的反馈")}</b> ${esc(route().feedback)}</p>` : "";
+  const rescue = g===freeGuide ? "" : `<details class="details"><summary>${t("Stuck or the editor won’t open?","卡住了，或者编辑器打不开？")}</summary>
+    <p>${t("Open a step picture to match your screen. Tell your guide or Mr Dave, “I’m on step __. I tried __. I expected __.” Keep this project open while you ask.", "点开步骤图片，对照自己的画面。告诉组员或老师：“我在第__步。我试了__。我原来以为会__。” 求助时先保留这个项目。")}</p>
+    ${g.id!=="club"?`<p>${t("If your device still cannot open the editor, you can make the club website in this browser. Your notes for this project stay here if you return.", "如设备仍无法打开编辑器，可以直接用本浏览器制作“找社团”。回来时此项目的记录还在。")}</p>${actionBtn("club","Use the club website guide","使用社团网站指南")}`:""}</details>`;
+  return top(first?"build":"improve", first ? ["Make one change of your own and run it. Keep this guide beside your editor.", "做一处自己的改动并运行。将指南和编辑器放在一起。"] : ["Open the project you just tested. Make one improvement and hand it back.", "打开刚才试用的同一个项目，改进一处，再交给同学试。"]) +
+    `<article class="task-project"><div class="task-goal"><div><span class="platform">${esc(toolName)}</span><h2>${title}</h2>
+    <p>${summary}</p></div>${example}</div>${roleNote(phase)}${tester}
+    ${own?options:""}${ownFields}${workTools(g,phase)}${own?"":options}</article>
+    ${stepGuide(g,phase)}
+    <section class="form-panel jam-journal" id="stage-evidence"><h2>${t("Your project notes","你们的项目记录")}</h2>
+    <p>${t("A short phrase in English or Mandarin is enough. You can use these notes when Mr Dave visits.", "用中文或英文写短语即可。老师到你们桌边时，可以看这些记录。")}</p>
+    ${first ? field(["What did you change, and what happened when you ran it?","你改了什么？运行时发生了什么？"],"result",tx("We changed ___. When we tried it, ___.","我们改了___。运行时，___。"),true)+check("built","Our own first version runs.","我们自己的初版能运行。")
+      : field(["What did you change after the test?","试用后你改了什么？"],"change","",true)+field(["What happened when the tester tried again?","同学再试一次时发生了什么？"],"retestResult","",true)+check("retested","Our tester tried the changed feature.","同学已经试了改进的功能。")}
+    </section>${first?"":`<details class="details extension"><summary>${t("Finished early? Try a fresh tester","提前完成了？请另一人试试")}</summary>
+    <p>${t("Let a new person use your improved version without a hint. Does the change help them too?", "请另一位同学不看提示试用改进版。这处改动也能帮助对方吗？")}</p></details>`}
+    ${rescue}${compare}${nextFoot(first?"choose":"test",first?"test":"present",first?"Hand it to a tester":"Prepare our desk demo",first?"交给同学试用":"准备桌边展示")}`;
+}
+function guideFilm(f) {
+  return `<figure class="film"><video controls playsinline preload="none" poster="${esc(f.poster)}" aria-label="${esc(tx(...f.caption))}">
+    <source src="${esc(f.src)}" type="video/mp4">${f.track?`<track kind="captions" label="English + 中文" srclang="en" src="${esc(f.track)}" default>`:""}</video>
+    <figcaption>${pair(f.caption)}</figcaption></figure>`;
+}
+
+function legacyTask(phase) {
+  const first = phase === "first", a = selected(), stage = first ? "build" : "improve";
+  const firstEdit = firstEdits[saved.choice];
+  const main = first ? `<p class="starter-tip">${pair(firstEdit)}</p>${toolFilm(saved.choice)}
+    <details class="details"><summary>${t("Building from a blank project?","从空白项目开始？")}</summary>${steps(a.buildSteps)}</details>`
+    : `<p>${t("Open your existing first build and make the change there. Use the downloadable finished model to compare.","打开已有初版，并在其中进行改进。完成版文件可用来对照。")}</p>${steps(a.upgradeSteps)}`;
+  return top(stage, first ? a.first : a.improvement) + `<div class="stage-body"><div class="stack">
+    <section class="form-panel">${routeBox()}${roleNote(stage)}</section>
+    <section class="panel"><h3>${t("In your editor","在编辑器中")}</h3>
+    ${!first&&route().feedback?`<p class="tester-note">${t("Your tester noticed","同学的反馈")} · ${esc(route().feedback)}</p>`:""}
+    ${resourceLinks(a,a.tool,phase)}${main}${setup(a,a.tool,phase)}</section>
+    <section class="form-panel jam-journal"><h3>${t("Your project notes","你们的项目记录")}</h3>
+    ${first?field(["What happened when you ran your version?","运行自己的版本时发生了什么？"],"result","",true)+check("built","Our first build runs.","我们的初版能运行。"):
+      field(["What did you change?","你改进了什么？"],"change","",true)+field(["What happened on the second try?","再次试用的结果是什么？"],"retestResult","",true)+check("retested","Our tester tried the change.","同学已经试了改进的功能。")}
+    </section></div>${sampleMedia(saved.choice,phase)}</div>`+
+    nextFoot(first?"choose":"test",first?"test":"present",first?"Hand it to a tester":"Prepare our desk demo",first?"交给同学试用":"准备桌边展示");
+}
+
 function test() {
   if (!saved.choice) return noIdea("test");
-  const a = selected();
-  return (
-    top("test", [
-      "Let a partner try your first build while you watch. Working solo? Ask a nearby student.",
-      "请搭档试用你的初版，你来观察。独自制作也可以请旁边的同学试用。",
-    ]) +
-    '<div class="stage-body"><section class="panel"><h2>' +
-    projectLabel() +
-    "</h2>" +
-    steps([
-      [
-        "Run your own project and hand over the controls. Let your partner try it before you explain.",
-        "运行自己的项目，把设备交给搭档，让对方先试。",
-      ],
-      a?.test || [
-        "Where did your partner pause or need a hint?",
-        "搭档在哪里停了下来或需要提示？",
-      ],
-      [
-        "Ask “What would make that easier?” Remember their words for Main Task 2.",
-        "问“怎样能更容易使用？”记下这句话，在主任务二用。",
-      ],
-    ]) +
-    field(
-      ["One thing my tester noticed", "测试者发现的一件事"],
-      "feedback",
-      tx("A few words are enough", "写几个词就可以"),
-      true,
-    ) +
-    '</section><div class="media-panel"><h3>' +
-    t("Playtest example · Drawing Prompt Picker", "试用示范 · 绘画题目抽选器") +
-    "</h3>" +
-    film("draw-test", [
-      "The drawing prompt disappears before the tester has finished reading it.",
-      "测试者还没读完，绘画题目就消失了。",
-    ]) +
-    "</div></div>" +
-    nextFoot("build", "improve", "Improve this project", "改进这个作品")
-  );
+  const g = activeGuide();
+  const prompt = g?.test || selected()?.test || freeGuide.test;
+  const testPicture = g?.build?.slice().reverse().find(step => step.image);
+  const model = g && g !== freeGuide ? previewBtn(g.id,"Try the comparison example","试玩对照示例") : "";
+  const visual = testPicture ? picture(testPicture.image, testPicture.alt || testPicture.title) :
+    (selected() ? picture("media/guides/"+saved.choice+".jpg",selected().short) : "");
+  return top("test",["When the teacher reveals the tester’s message, run your own first build and pass the controls to someone else.", "老师揭晓测试者留言后，运行你们自己的初版，把设备交给另一位同学。"]) +
+    `<div class="stage-body"><section class="panel"><h2>${projectLabel()}</h2>
+    ${steps([
+      ["Tell the tester who your app is for. Give them one thing to try. A solo builder can ask a neighbour.", "告诉对方谁会用这个作品，给对方一个小任务。独立制作的同学可以请旁边的人试。"],
+      prompt,
+      ["Keep your hands off the controls. Where did they pause? Ask “What would make that easier?”", "让对方自己操作。对方在哪儿停住了？问：“怎样改会更容易？”"]
+    ])}
+    ${field(["One thing my tester noticed","测试者发现的一件事"],"feedback",tx("They wanted to ___, but ___.","对方想___，但是___。"),true)}</section>
+    <aside class="media-panel"><h3>${t("Put your own app in the tester’s hands","把你们自己的作品交给测试者")}</h3>
+    <p>${t("Open the editor tab where you made your changes and run your first version. Give your tester the controls.", "回到刚才修改的编辑器标签页，运行自己的初版，让测试者自己操作。")}</p>
+    ${visual}<div class="resource-links">${ownFileTester(g)}${model}</div></aside></div>`+
+    nextFoot("build","improve","Improve this same project","改进同一个项目");
 }
 function present() {
   if (!saved.choice) return noIdea("present");
-  const r = route();
-  return (
-    top("present", [
-      "Pair up with another team. Give a 45-second live demonstration, then swap.",
-      "与另一组配对。每组进行 45 秒现场演示，然后交换。",
-    ]) +
-    '<div class="stage-body"><section class="panel"><h2>' +
-    projectLabel() +
-    '</h2><p class="pitch">' +
-    t(
-      "“I made this for ___. Try ___. After someone tested it, I changed ___.”",
-      "“这是给___做的。请试试___。试用后，我改进了___。”",
-    ) +
-    "</p>" +
-    steps([
-      ["Name the person your app helps.", "说出你的应用能帮助谁。"],
-      [
-        "Let a visitor do the action. Show the real result on your device.",
-        "请访客动手操作，在设备上展示真实结果。",
-      ],
-      [
-        "Show the change and explain what your tester noticed.",
-        "演示改进之处，解释测试者发现了什么。",
-      ],
-    ]) +
-    '</section><aside class="form-panel"><h3>' +
-    t("My demo notes", "我的展示笔记") +
-    "</h3>" +
-    field(["Who is it for?", "为谁而做？"], "audience", "") +
-    field(["My improvement", "我的改进"], "change", "", true) +
-    (r.feedback
-      ? '<p class="subtle">' +
-        t("Tester", "测试者") +
-        " · " +
-        esc(r.feedback) +
-        "</p>"
-      : "") +
-    "</aside></div>" +
-    nextFoot("improve", "finish", "Submit and pack up", "提交并收拾")
-  );
+  const w = route();
+  const observations = [
+    [["First result","初版结果"],w.result],
+    [["What the tester noticed","测试者的反馈"],w.feedback],
+    [["Our change","我们的改进"],w.change],
+    [["Second try","再试一次的结果"],w.retestResult],
+  ].filter(([,value])=>value);
+  return top("present",["Stay at your table. Mr Dave starts visiting groups at minute 40. Keep your own app open for a 45-second demonstration.", "请留在座位上。第40分钟起，老师会逐桌观看。打开你们自己的作品，准备做45秒演示。"]) +
+    `<div class="stage-body"><section class="panel"><h2>${t("When Mr Dave reaches your desk","老师到你们桌边时")}</h2>${steps([
+      ["Name the user and their problem. “We made this for ___, who needs ___.”","说出使用者和问题：“我们为___制作，因为对方需要___。”"],
+      ["Run your own project. Let Mr Dave use the control or show him the action and its result.","运行自己的项目。让老师操作，或现场演示一次操作和结果。"],
+      ["Repeat the action. Show what changed after testing. Each group member points to or explains their own contribution.","再操作一次，演示试用后改了哪里。每位组员指出或解释自己负责的部分。"]
+    ])}
+    <div class="desk-card" data-ready="${Boolean(w.ready)}" aria-live="polite"><span>${teamDisplay()}</span>
+    <strong>${w.ready?t("Ready for Mr Dave","已准备好向老师演示"):t("Rehearsing at our desk","在座位上练习展示")}</strong><p>${projectLabel()}</p></div>
+    <button type="button" class="button" data-desk-ready aria-pressed="${Boolean(w.ready)}">${w.ready?t("Back to rehearsing","返回练习"):t("Show our ready sign","显示“已准备好”")}</button>
+    <p class="tiny">${t("This sign appears on your device. Leave it visible while Mr Dave walks around.", "标记显示在你们的设备上。老师巡视时，请让标记保持可见。")}</p></section>
+    <section class="form-panel jam-journal"><h3>${t("Our demo notes","我们的展示笔记")}</h3>
+    ${field(["Who is it for?","为谁制作？"],"audience",tx("A new pupil who…","一位刚入学的同学……"))}
+    ${observations.map(([label,value])=>`<p class="note-entry"><b>${pair(label)}</b>${esc(value)}</p>`).join("")}
+    ${field(["What did each person do?","每个人做了什么？"],"contributions",tx("Initials + what they made, checked or improved","姓名缩写 + 制作、检查或改进了什么"),true)}
+    ${notesButton()}</section></div>`+ nextFoot("improve","finish","Save and submit","保存并提交");
 }
 function finish() {
-  return (
-    top("finish", [
-      "Give your teacher a version they can open, then get ready for the next lesson.",
-      "将老师能打开的版本交上，然后准备下一节课。",
-    ]) +
-    '<div class="stage-body"><section class="panel"><h3>' +
-    t("Share your own working version", "分享你自己制作的可运行版本") +
-    "</h3>" +
-    steps([
-      [
-        "Save your project. Include your name or team name in the file name.",
-        "保存项目，在文件名加上你的名字或组名。",
-      ],
-      [
-        "Open your class in Teams. Open the Coding Jam assignment your teacher points to and attach the project file or a playable project link.",
-        "在 Teams 进入班级，打开老师指定的编程挑战作业，附上项目文件或能运行的项目链接。",
-      ],
-      [
-        "Check the attachment, then choose Turn in. Return any equipment and pack up.",
-        "确认附件正确，再点 Turn in（提交）。归还设备并收拾。",
-      ],
-    ]) +
-    '</section><aside class="panel"><h3>' +
-    t("Which file do I share?", "提交哪一种文件？") +
-    "</h3><p>Scratch <b>.sb3</b><br>MIT App Inventor <b>.aia</b><br>Python <b>.py</b></p><p>" +
-    t(
-      "MakeCode or another tool? Share its playable project link, or an exported project file the teacher can reopen.",
-      "用 MakeCode 或其他工具？交可运行的项目链接，或交老师能重新打开的项目文件。",
-    ) +
-    '</p><p class="tiny">' +
-    t(
-      "A screenshot can show your improvement alongside the working project.",
-      "还可以附上截图，展示作品的改进。",
-    ) +
-    "</p></aside></div>" +
-    nextFoot("present", "start", "Return to the examples", "返回示例")
-  );
+  if (!saved.choice) return noIdea("finish");
+  const types = {HTML:["HTML website file (.html)","HTML 网页文件（.html）"],MIT:["MIT App Inventor project (.aia)","MIT App Inventor 项目（.aia）"],Python:["Python file (.py)","Python 文件（.py）"],Scratch:["Scratch project (.sb3)","Scratch 项目（.sb3）"],MakeCode:["Playable MakeCode link or exported project","可运行的 MakeCode 链接或导出的项目"],Other:["Project file or playable link","项目文件或可运行链接"]};
+  return top("finish",["Use the last five minutes to submit. If Mr Dave has not reached your desk yet, keep the app ready while you save.", "最后五分钟用于提交。如果老师还没到你们桌边，保存作品的同时保持应用可以演示。"]) +
+    `<div class="stage-body"><section class="panel"><h2>${projectLabel()}</h2>
+    <p class="file-kind"><b>${t("Your working file","要提交的作品")}</b> ${pair(types[chosenTool()])}</p>
+    ${steps([
+      ["Save or export your improved project. Include your name or team initials in the file name. Open the file or playable link once to check it.","保存或导出改进后的项目，文件名加上姓名或组员缩写。打开文件或可运行链接检查一次。"],
+      ["Download your project notes here. They include the steps you checked and the results your group recorded.","在这里下载项目记录，里面包括你们已勾选的步骤和自己记下的结果。"],
+      ["In Teams, open the Coding Jam assignment Mr Dave shows you. Attach your working project or playable link and your project notes. Check the attachments and select Turn in.","在 Teams 打开老师指定的 Coding Jam 作业。附上可运行的项目文件或链接，以及项目记录。检查附件后点 Turn in（提交）。"]
+    ])}
+    ${notesButton()}</section><aside class="panel"><h3>${t("Before you pack up","收拾前检查")}</h3>
+    ${check("savedProject","We reopened our own working project.","我们重新打开了自己能运行的作品。")}
+    ${check("showedTeacher","We demonstrated it to Mr Dave at our desk.","我们已在桌边向老师演示。")}
+    ${check("submitted","We checked the attachments in Teams and chose Turn in.","我们在 Teams 检查了附件，并点击提交。")}
+    </aside></div>`+nextFoot("present","start","Return to our group","回到小组主页");
 }
 function drawPage(focus = false) {
   if (cleanup) {
@@ -1071,13 +961,19 @@ function drawPage(focus = false) {
     start: hero,
     watch,
     choose,
-    build: () => task("first"),
+    build: () => taskGuide("build"),
     test,
-    improve: () => task("improved"),
+    improve: () => taskGuide("improve"),
     present,
     finish,
   };
-  el.innerHTML = pages[id]();
+  const needsTeam = !teamReady(saved.team) && id!=="start" && id!=="watch";
+  if (needsTeam) {
+    el.innerHTML = top("start",["Save your group first. Then you’ll return to the stage you opened.", "先保存分组，就会回到刚才打开的环节。"]) + teamForm();
+  } else {
+    if (teamReady(saved.team) && id!=="start") saved.lastStage=id;
+    el.innerHTML = pages[id]();
+  }
   if ($("hero-picker"))
     cleanup = mountPicker($("hero-picker"), {
       lang: bi() ? "zh" : "en",
@@ -1100,7 +996,9 @@ function drawPage(focus = false) {
 }
 function renderPreview() {
   const a = projects[previewId];
-  $("preview-title").innerHTML = pair(a.name);
+  const g = guided[previewId];
+  const name = sampleTitle(previewId);
+  $("preview-title").innerHTML = pair(name);
   document.querySelector("[data-close]").textContent = tx("Close", "关闭");
   $("preview-body").innerHTML =
     '<div class="preview-versions">' +
@@ -1122,7 +1020,7 @@ function renderPreview() {
     '</div><iframe id="sample-frame" src="' +
     standalone(previewId, previewVersion) +
     '&embed=1" title="' +
-    esc(a.name[0]) +
+    esc(tx(...name)) +
     '"></iframe><div class="resource-links">' +
     actionBtn(previewId, "Choose this idea", "选择这个创意") +
     '<a target="_blank" rel="noopener" href="' +
@@ -1130,7 +1028,7 @@ function renderPreview() {
     '">' +
     t("Open full size", "在新标签页放大") +
     "</a></div>" +
-    originalGuide(previewId) +
+    (a ? originalGuide(previewId) +
     '<details class="details"><summary>' +
     t("See the annotated demo and film", "查看标注示范和短片") +
     "</summary>" +
@@ -1151,7 +1049,9 @@ function renderPreview() {
     t("Show me where to start in the tool", "看看在工具中怎样开始") +
     "</summary>" +
     toolFilm(previewId) +
-    "</details>";
+    "</details>" : (g?.build[0]?.image ? picture(g.build[0].image, g.build[0].alt || g.build[0].title) : ""));
+  const frame = $("sample-frame");
+  if (g?.preview) frame.classList.add("guided-frame");
 }
 function showModal() {
   if (!modal.open) modal.showModal();
@@ -1167,6 +1067,59 @@ function backToPreview() {
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
+  if (btn.dataset.guideFilm) {
+    const g = guided[btn.dataset.guideFilm];
+    if (!g) return;
+    $("preview-title").innerHTML = pair(g.title);
+    document.querySelector("[data-close]").textContent = tx("Close", "关闭");
+    $("preview-body").innerHTML = g.film ? guideFilm(g.film) : toolFilm(g.id);
+    showModal();
+    return;
+  }
+  if (btn.hasAttribute("data-team-edit")) {
+    editTeam = true;
+    saved.teamDraft = {size:saved.team.members.length,members:[...saved.team.members]};
+    drawPage();
+    el.querySelector("[name=team-size]:checked")?.focus();
+    return;
+  }
+  if (btn.hasAttribute("data-fresh-team")) {
+    saved = {lang:saved.lang, routes:{}};
+    editTeam = false;
+    drawPage(true);
+    return;
+  }
+  if (btn.hasAttribute("data-notes")) {
+    downloadJournal();
+    return;
+  }
+  if (btn.hasAttribute("data-desk-ready")) {
+    route().ready = !route().ready;
+    drawPage();
+    el.querySelector("[data-desk-ready]")?.focus({preventScroll:true});
+    return;
+  }
+  if (btn.hasAttribute("data-all-steps")) {
+    const expand = btn.getAttribute("aria-expanded")!=="true";
+    const g = activeGuide(), phase = btn.closest("[data-phase]").dataset.phase;
+    const next = g[phase].findIndex((_,i)=>!recordedSteps(route(),g,phase).includes(i));
+    el.querySelectorAll("[data-step]").forEach((d,i)=>{ d.open = expand || i===next; });
+    btn.setAttribute("aria-expanded",String(expand));
+    btn.textContent = expand ? tx("Show my current step","显示当前步骤") : tx("Show all steps","展开所有步骤");
+    return;
+  }
+  if (btn.hasAttribute("data-step-done")) {
+    const phase = btn.closest("[data-phase]").dataset.phase;
+    const g = activeGuide(), i = Number(btn.dataset.stepDone), work=route();
+    if (!g || !Number.isInteger(i) || !g[phase]?.[i]) return;
+    const done = recordedSteps(work,g,phase);
+    work.progress ??= {};
+    work.progress[stepKey(g,phase)] = done.includes(i) ? done.filter(n=>n!==i) : [...done,i];
+    drawPage();
+    const next = el.querySelector("details.work-step[open] summary") || $("stage-evidence")?.querySelector("textarea");
+    if (next) { next.focus({preventScroll:true}); next.scrollIntoView({block:"nearest"}); }
+    return;
+  }
   if (btn.dataset.copyIdea) {
     copyIdeaPrompt(btn.dataset.copyIdea);
     return;
@@ -1193,6 +1146,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (btn.dataset.choose) {
+    if (!sampleTitle(btn.dataset.choose) && btn.dataset.choose!=="own") return;
     saved.choice = btn.dataset.choose;
     persist();
     if (modal.open) modal.close();
@@ -1222,6 +1176,13 @@ document.addEventListener("click", (e) => {
   }
 });
 document.addEventListener("input", (e) => {
+  if (e.target.hasAttribute("data-member")) {
+    if (saved.teamDraft) {
+      saved.teamDraft.members[Number(e.target.dataset.member)] = e.target.value;
+      persist();
+    }
+    return;
+  }
   const k = e.target.dataset.field;
   if (k && k !== "tool") {
     route()[k] = e.target.value;
@@ -1230,7 +1191,14 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", (e) => {
   const n = e.target;
-  if (n.dataset.field === "tool") {
+  if (n.name === "team-size" && n.form?.id==="team-form") {
+    const size=Number(n.value);
+    if (![1,2,3].includes(size)) return;
+    const members = saved.teamDraft?.members || saved.team?.members || [];
+    saved.teamDraft = {size, members:[...members]};
+    drawPage();
+    el.querySelector('[name="team-size"]:checked')?.focus({preventScroll:true});
+  } else if (n.dataset.field === "tool") {
     route().tool = n.value;
     persist();
     drawPage();
@@ -1239,6 +1207,24 @@ document.addEventListener("change", (e) => {
     route()[n.dataset.check] = n.checked;
     persist();
   }
+});
+document.addEventListener("submit", (event) => {
+  if (event.target.id!=="team-form") return;
+  event.preventDefault();
+  const form=event.target;
+  const members=[...form.querySelectorAll("[data-member]")].map(input=>input.value.trim());
+  if (!members.length || !members.every(Boolean)) {
+    const empty=[...form.querySelectorAll("[data-member]")].find(input=>!input.value.trim());
+    if (empty) { empty.value=""; empty.reportValidity(); }
+    return;
+  }
+  const wasEditing = editTeam && teamReady(saved.team);
+  saved.team = {id: teamReady(saved.team) ? saved.team.id : crypto.randomUUID(), members};
+  delete saved.teamDraft;
+  editTeam=false;
+  persist();
+  if (idNow()==="start" && !wasEditing) location.hash="watch";
+  else drawPage(true);
 });
 modal.addEventListener("close", () => {
   $("preview-body").replaceChildren();

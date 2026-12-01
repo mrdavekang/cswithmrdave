@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who goes first? · Python studio</title><link rel="stylesheet" href="python.css"><script defer src="python.js"></script></head>
+<body><main>
+  <header><div><span class="eyebrow">Coding Jam · Python</span><h1>Who goes first?<span lang="zh-Hans">谁先开始？</span></h1></div>
+    <button id="language" type="button" aria-pressed="false">English + 中文</button></header>
+  <p class="intro">Change what the winner reads, then play a round.<span lang="zh-Hans">改写胜方看到的文字，然后玩一局。</span></p>
+  <div class="workspace">
+    <section class="panel edit"><h2>Your Python file <span lang="zh-Hans">你的 Python 文件</span></h2>
+      <p class="hint">Select a phrase to edit the words inside its quotation marks.<span lang="zh-Hans">点下面的按钮，选中引号内的文字后改写。</span></p>
+      <div class="row"><button type="button" id="find-win">My win message<span lang="zh-Hans">我的胜利提示</span></button><button type="button" id="find-partner">Partner’s win message<span lang="zh-Hans">搭档的胜利提示</span></button></div>
+      <label class="visually-hidden" for="code">Python code / Python 代码</label>
+      <textarea id="code" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+      <div class="row"><button class="primary" id="run" type="button" disabled>▶ Run<span lang="zh-Hans">运行</span></button><button id="stop" type="button" disabled>Stop<span lang="zh-Hans">停止</span></button></div>
+    </section>
+    <section class="panel result"><h2>Game output <span lang="zh-Hans">游戏输出</span></h2>
+      <div id="output" aria-live="polite" tabindex="0"></div>
+      <form id="answer-form" hidden><label for="answer" id="prompt"></label><div class="row"><input type="text" id="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="primary" type="submit">Send<span lang="zh-Hans">输入</span></button></div></form>
+      <p role="status" id="status"></p>
+      <details id="replay"><summary>Replay helper<span lang="zh-Hans">平局重赛助手</span></summary>
+        <p>Insert a small loop into the game you edited. Choose the message that players will read on a tie.<span lang="zh-Hans">在你改过的游戏里插入一小段循环，自己设计平局时的游戏提示。</span></p>
+        <div class="row"><button id="insert" type="button">Insert replay loop<span lang="zh-Hans">插入重赛循环</span></button><button id="find-tie" type="button">Edit tie prompt<span lang="zh-Hans">改平局提示</span></button></div>
+        <p><b>Test a tie</b> matches the first two moves for this test run. Your saved code still picks at random.<span lang="zh-Hans">点 <b>Test a tie</b> 会让本次测试的首局平手；你的作品仍随机出招。</span></p>
+        <button id="tie" type="button">Test a tie<span lang="zh-Hans">测试平局</span></button>
+      </details>
+    </section>
+  </div>
+  <section class="panel save"><label for="name">Project filename<span lang="zh-Hans">项目文件名</span></label><input id="name" type="text" value="my-team-game" maxlength="80" autocomplete="off"><button id="export" type="button">Download my .py<span lang="zh-Hans">下载我的 .py</span></button>
+    <span id="saved" role="status"></span></section>
+  <details class="reset"><summary>Start a fresh copy<span lang="zh-Hans">重新开始</span></summary><p>Download your work first if you want to keep it. This replaces only this group’s Python draft on this browser.<span lang="zh-Hans">需要保留作品请先下载。只会替换本组在此浏览器中的 Python 草稿。</span></p><button id="reset" type="button">Replace my draft with the starter<span lang="zh-Hans">用初版替换本组草稿</span></button></details>
+</main></body></html>

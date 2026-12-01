@@ -6,8 +6,8 @@ export const stages = [
   {
     id: "start",
     label: ["Start", "开始"],
-    title: ["Get ready", "准备开始"],
-    min: 2,
+    title: ["Choose your group", "选择小组"],
+    min: 3,
   },
   {
     id: "watch",
@@ -19,7 +19,7 @@ export const stages = [
     id: "choose",
     label: ["Choose", "选创意"],
     title: ["Choose your project", "选择你的项目"],
-    min: 4,
+    min: 3,
   },
   {
     id: "build",
@@ -37,13 +37,13 @@ export const stages = [
     id: "improve",
     label: ["Improve", "改进"],
     title: ["Main Task 2 · Make one change", "主任务二 · 改进同一个作品"],
-    min: 15,
+    min: 10,
   },
   {
     id: "present",
-    label: ["Present", "展示"],
-    title: ["Present your project", "展示你的作品"],
-    min: 10,
+    label: ["Desk demo", "桌边展示"],
+    title: ["Show Mr Dave at your desk", "在座位上向老师演示"],
+    min: 15,
   },
   {
     id: "finish",
@@ -53,6 +53,12 @@ export const stages = [
   },
 ];
 export const toolsList = {
+  HTML: {
+    name: "HTML website",
+    steps: [
+      ["Open the club website editor on the Build page. Edit, run and save your own .html file there.", "打开制作页上的社团网站编辑器，在那里修改、运行并保存自己的 .html 文件。"],
+    ],
+  },
   MakeCode: {
     url: "https://makecode.microbit.org/",
     name: "MakeCode",

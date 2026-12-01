@@ -1,0 +1,58 @@
+const base = "guided/quote/";
+const art = name => base + name + ".webp";
+
+export default {
+  id: "quote",
+  title: ["Pocket Pep Talk", "口袋鼓励语"],
+  platform: "MIT",
+  goal: ["Give a classmate an encouraging message when they need one.", "同学需要鼓励时，让他们按一下就看到一句暖心的话。"],
+  first: ["Tap New quote. One of your own messages appears.", "点 New quote，显示你自己写的一句鼓励语。"],
+  upgrade: ["Add Start over so a new reader can return to the welcome message.", "加上 Start over，让下一位同学可以回到欢迎文字。"],
+  test: ["Ask someone to draw a quote, then hand the app to the next reader. How will that person get back to the welcome message?", "请同学抽一句鼓励语，然后交给下一位。下一位要怎样才能回到欢迎文字？"],
+  cover: art("cover"), starter: base+"PepTalkStarter.aia", improved: base+"PepTalkModel.aia", preview: base+"preview.html", tester: base+"preview.html?mode=file",
+  film: {src:base+"quote-demo.mp4",poster:art("demo-poster"),track:base+"quote-demo.vtt",caption:["Watch the exported app in the classroom tester. Follow the tap to see a quote, then the welcome message.", "观看导出项目在课堂测试器里的运行画面。跟着光标点按钮，看语录和欢迎文字如何切换。"]},
+  build: [
+    {title:["Import your starter in MIT","把起始项目导入 MIT"],
+     action:["Download PepTalkStarter.aia and keep it as one file. In MIT App Inventor, open Projects → Import project (.aia) from my computer. Choose the file and press OK. Already imported it? Open PepTalkStarter from My Projects.", "下载 PepTalkStarter.aia，保留原文件。打开 MIT App Inventor，点 Projects → Import project (.aia) from my computer，选择该文件并点 OK。如果已导入，从 My Projects 打开 PepTalkStarter。"],
+     check:["Designer shows Pocket Pep Talk, a welcome message and a New quote button.", "Designer 画面会出现标题、欢迎文字和 New quote 按钮。"],
+     image:art("import"),alt:["MIT Projects menu with the import command outlined.","MIT 的 Projects 菜单，框内是导入命令。"]},
+    {title:["Find the output and the button","找到显示语录的标签和按钮"],
+     action:["In Designer, click QuoteLabel in the Components tree. The pale yellow area will show the message. Click QuoteButton in the tree to find the New quote button. The phone here shows the layout. Click Blocks at the top right to change what a tap does.", "在 Designer 的组件树里点 QuoteLabel，浅黄色区域负责显示语录。点树里的 QuoteButton，找到 New quote 按钮。这里的手机展示布局。点右上角 Blocks，开始设置点击后的动作。"],
+     check:["The Blocks workspace has an orange stack starting initialize global quotes and a gold one starting when QuoteButton.Click.", "Blocks 工作区里有橙色的 initialize global quotes，以及金色的 when QuoteButton.Click。"],
+     image:art("designer"),alt:["Two views of the imported MIT Designer phone highlight the output label and the action button.","两幅真实 MIT 设计器画面分别框出标签和按钮。"]},
+    {title:["Put your own two messages in the list","在列表中写自己的两句鼓励语"],
+     action:["Find initialize global quotes to. The blue make a list is already connected. Click the words in its first pink Text block and type one short message, such as “Start with one step.” Edit the second pink block with a different message. English or Mandarin is fine.", "找到 initialize global quotes to。蓝色 make a list 已接好。点第一块粉红色 Text 里的文字，写一句短句，例如“先迈出一小步。” 再点第二块，写另一句话。中英文都可以。"],
+     check:["There are two pink blocks inside the same blue list, with one complete message per block.", "同一块蓝色列表中有两块粉红色积木，每块只写一句完整的话。"],
+     image:art("list"),alt:["Real MIT blocks. The orange global declaration holds a blue list with two separate pink text items.","真实 MIT 积木：橙色全局变量接蓝色列表，列表里有两块独立的粉红色文字。"]},
+    {title:["Replace the button’s test message","把按钮的测试文字换成随机抽选"],
+     action:["Find the gold when QuoteButton.Click. Inside it, keep the green set QuoteLabel.Text to block. Drag only the pink “Your button works!” block out and drop it in the workspace bin. Open the blue Lists drawer on the left. Drag pick a random item into the empty socket after the green word to.", "找到金色 when QuoteButton.Click，保留里面绿色的 set QuoteLabel.Text to。只把粉红色的“Your button works!”拖出来并移入垃圾桶。打开左侧蓝色 Lists 抽屉，把 pick a random item 接到绿色 to 后的空位。"],
+     check:["Green set QuoteLabel.Text to now holds the blue pick a random item block. The blue block still has one empty list socket.", "绿色标签积木接着蓝色随机积木，蓝色积木的 list 插槽仍然是空的。"],
+     image:art("socket"),alt:["MIT editor before the change and the real Lists drawer with pick a random item highlighted.","改动前的按钮积木，以及 Lists 抽屉里框出的 pick a random item。"]},
+    {title:["Tell the blue block which list to use","告诉蓝色积木用哪张列表"],
+     action:["Open the orange Variables drawer. Drag get into the blue block’s list socket. Click the small arrow on get and choose global quotes. Read the blocks from the right: get the list → pick one message → show it in QuoteLabel.", "打开橙色 Variables。把 get 接进蓝色积木的 list 插槽，点 get 的小箭头，选择 global quotes。从右往左读：取得列表 → 抽一句 → 显示到 QuoteLabel。"],
+     check:["Compare your joins with the picture. If the whole list appears on screen, put the orange getter inside the blue picker before connecting it to the green setter.", "对照图中的连接。若屏幕把整张列表都显示出来，先把橙色 get 接进蓝色抽选积木，再接绿色标签积木。"],
+     image:art("getter"),alt:["The orange Variables getter in its drawer and the completed get global quotes connected to the blue list socket.","橙色 Variables 抽屉中的 get，以及接入蓝色 list 插槽后的 global quotes。"]},
+    {title:["Run the first version with a classmate","请一位同学运行初版"],
+     action:["Use Connect → Test in Web in Chrome or Edge, or your connected iPad Companion. Tap New quote several times. If MIT’s tester stays blank, choose Projects → Export selected project (.aia) to my computer. In the lesson’s quote tester, open Try my exported .aia and choose that file.", "在 Chrome 或 Edge 里选 Connect → Test in Web，或用已连好的 iPad Companion。多点几次 New quote。如果测试器空白，选 Projects → Export selected project (.aia) to my computer，然后在课堂语录测试器点 Try my exported .aia，选择刚导出的文件。"],
+     check:["Each tap shows one of your own messages. A random choice can repeat. In your notes, finish “I tapped New quote and saw ___.”", "每次点击都显示你写的一句；随机结果可能重复。在记录里补全：“我点 New quote 后看到了___。”"],
+     image:art("assembled"),alt:["The complete MIT quote click event with the setter, picker and global list joined.","完整的 MIT 点击事件，标签、随机选择和全局列表已经接好。"]}
+  ],
+  improve: [
+    {title:["Show the second button","让第二个按钮显示出来"],
+     action:["Keep your own PepTalkStarter open. In Designer, select ResetButton in the Components tree. It is already in the starter. In Properties scroll down to Visible and tick it. Leave its Text as Start over, or choose words your tester understands.", "继续编辑你自己的 PepTalkStarter。在 Designer 的组件树选 ResetButton（起始项目已备好）。在 Properties 向下找到 Visible 并勾选。保留 Start over，或把 Text 改为测试同学能理解的文字。"],
+     check:["A second button appears under New quote in the phone layout.", "手机画面中 New quote 下方出现第二个按钮。"],
+     image:art("reset-visible"),alt:["Two MIT editor screenshots show ResetButton in Components and the checked Visible property.","两张 MIT 截图显示组件树里的 ResetButton 和已勾选的 Visible 属性。"]},
+    {title:["Give Start over its own click event","给 Start over 设置点击事件"],
+     action:["Open Blocks. In the left component drawers click ResetButton. Drag its gold when ResetButton.Click onto empty space below your first event. Open QuoteLabel and drag a new green set QuoteLabel.Text to block inside its do space. Look for Text in the property menu if another property is selected.", "打开 Blocks。点左侧组件抽屉 ResetButton，把金色 when ResetButton.Click 拖到原事件下方的空白处。打开 QuoteLabel，拖一块新的绿色 set QuoteLabel.Text to 接进 do。若显示其他属性，从下拉菜单选择 Text。"],
+     check:["The new gold block names ResetButton. The original QuoteButton stack still picks one quote.", "新金色积木上写 ResetButton，原来的 QuoteButton 仍然负责抽语录。"],
+     image:art("reset-blocks"),alt:["The complete second MIT Click event is shown separately from the quote button event.","真实 MIT Blocks 截图，第二个按钮的独立 Click 事件。"]},
+    {title:["Put the welcome message back","让欢迎文字再出现"],
+     action:["Open the pink Text drawer. Take the empty quotation-marks block. Snap it into the green setter’s socket and type “Tap for a quote.” Match the original welcome message in Designer. Return to the running app, or export the updated file and load it in the classroom tester again.", "打开粉红色 Text 抽屉，拖出空的引号文字积木，接到绿色积木的插槽里，输入“Tap for a quote.”，与 Designer 的欢迎文字一致。回到运行中的应用，或导出新版，再在课堂测试器里重新打开。"],
+     check:["Ask your tester to tap New quote → Start over → New quote. They should see a quote, the welcome message, then a quote again.", "请同学依次点 New quote → Start over → New quote。屏幕应依次显示一句语录、欢迎文字、再一句语录。"],
+     image:art("reset-blocks"),alt:["Pink text plugged into the green label setter inside ResetButton.Click.","粉红色欢迎文字接入 ResetButton.Click 内绿色标签积木。"]},
+    {title:["Keep the version you can demonstrate","保存可以展示的版本"],
+     action:["Choose Projects → Save project, then Projects → Export selected project (.aia) to my computer. Keep your final .aia. At your desk give the teacher the buttons to try and say which words your team added and what Start over fixes.", "点 Projects → Save project，再选 Projects → Export selected project (.aia) to my computer。保存最终的 .aia。老师来到桌边时请老师点击按钮，说出小组写了哪句话，以及 Start over 解决了什么问题。"],
+     check:["Your exported project reopens and both buttons behave as your tester saw.", "导出的项目能再次打开，两个按钮的结果与刚才测试一致。"],
+     image:art("export"),alt:["MIT Projects menu with the export .aia command outlined.","MIT Projects 菜单中已框出的导出 .aia 命令。"]}
+  ]
+};
