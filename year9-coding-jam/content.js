@@ -1,12 +1,13 @@
+export const theme = ["Make someone’s day a little better.", "让别人的一天更美好。"];
 export const wagba = [
-  "We are getting better at building something someone can use, watching them try it, and improving it for them.",
-  "我们正在学习制作别人能用的作品，观察他们怎样使用，再根据体验改进。",
+  "We are getting better at turning our own ideas into apps people can use.",
+  "我们正在学习把自己的想法做成别人能用的应用。",
 ];
 export const stages = [
   {
     id: "start",
     label: ["Start", "开始"],
-    title: ["Choose your group", "选择小组"],
+    title: ["Design your own app", "设计你自己的应用"],
     min: 3,
   },
   {

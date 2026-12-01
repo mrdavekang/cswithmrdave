@@ -1,4 +1,4 @@
-import { stages } from "./content.js";
+import { stages, theme, wagba } from "./content.js";
 import { guided, projectOrder } from "./workshop.js";
 const $ = (s) => document.getElementById(s),
   storeKey = "tenby.y9.codingjam.projector.desk.v2";
@@ -23,15 +23,15 @@ try {
 if (new URLSearchParams(location.search).get("lang") === "zh") state.zh = true;
 const data = [
   [
-    ["Open the Coding Jam link. Choose solo, a pair or three. Enter initials and decide who builds first.","打开 Coding Jam。选择独立、两人或三人，填写姓名缩写，并决定谁先操作。"],
-    ["Who builds first and who checks the result?","谁先制作，谁检查结果？"],
-    ["A solo builder can ask a neighbour to test. Groups swap controls after the first test.","独立制作可请邻座试用；小组在测试后轮换操作。"], "draw-cover"
+    ["Choose your idea and tool. Build one feature, let someone try it, then improve it and show Mr Dave at your desk.","自己选点子和工具。做一个功能，请同学试用，再改进，然后在座位上向老师演示。"],
+    ["Whose day could you make a little better? What would they do in your app?","你想帮谁？对方会用你的应用做什么？"],
+    ["Open Start. Choose solo, a pair or three. Enter your initials and decide who builds first.","打开 Start。选独立、两人或三人，填姓名缩写，决定谁先动手。"], "gallery"
   ], [
     ["Press A for a drawing idea. Let the words finish. Press B to read the same idea again.","按 A 获取绘画灵感。等文字滚完，再按 B 看同一个题目。"],
     ["Why would someone press B?","为什么有人需要按 B？"],
     ["Describe the action and the result to your neighbour.","向邻座说说操作和结果。"], "draw-cover"
   ], [
-    ["Try one of the five projects. Unsure? Choose Find my club. You can change a name and room in this browser.","先试玩五个项目中的一个。还没想法？选“找社团”，直接在浏览器里改名称和房间。"],
+    ["Have an idea? Select Use my idea and pick your tool. Want a starting point? Try one of the five starters, or open Find my club.","有想法？选 Use my idea 并挑工具。需要起点？可以试玩五个起始项目，或打开“找社团”。"],
     ["Who will use your app, and what can they do?","谁会用你的应用？对方能做什么？"],
     ["Pick a learning focus: knowledge, skills or understanding.","选择今天想练习的知识、技能或理解。"], "gallery"
   ], [
@@ -108,10 +108,7 @@ function render() {
     '<aside class="teach-side"><section><h2>' +
     bi("Topic", "主题") +
     "</h2><p>Coding Jam · Year 9</p></section><section><h2>WAGBA</h2><p>" +
-    bi(
-      "Build for someone. Watch them try it. Improve it for them.",
-      "为别人制作，观察他们试用，再为他们改进。",
-    ) +
+    bi(...wagba) +
     "</p></section><section><h2>" +
     bi("Keywords", "关键词") +
     "</h2><p>" +
@@ -128,7 +125,9 @@ function render() {
     bi(...e.title) +
     '</h1></header><div class="teach-visual">' +
     picture +
-    "<div><p>" +
+    "<div>" +
+    (i === 0 ? '<p class="opening-theme"><b>' + bi("Today’s theme","今天的主题") + "</b>" + bi(...theme) + "</p>" : "") +
+    "<p>" +
     bi(...action) +
     "</p>" +
     (i === 1

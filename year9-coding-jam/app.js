@@ -1,4 +1,4 @@
-import { wagba, stages, projects, ids, toolsList } from "./content.js";
+import { theme, wagba, stages, projects, ids, toolsList } from "./content.js";
 import { mount as mountPicker } from "./picker.js";
 import { guided, projectOrder, toolGuides, cardText, teamSizes, roleNames, roleInstructions,
   teamReady, freeGuide, recordedSteps, stepKey, journalText } from "./workshop.js";
@@ -80,17 +80,19 @@ function selected() {
 }
 function route() {
   const id = saved.choice || "own";
-  if (!saved.routes[id] || typeof saved.routes[id] !== "object")
-    saved.routes[id] = {};
+  if (!saved.routes[id] || typeof saved.routes[id] !== "object" ||
+      (id === "own" && !Object.keys(saved.routes[id]).length))
+    saved.routes[id] = id === "own" ? {tool:"", useExampleSteps:false} : {};
   return saved.routes[id];
 }
 function chosenTool() {
   const r = route();
   return Object.hasOwn(toolsList, r.tool)
     ? r.tool
-    : guided[saved.choice]?.platform || selected()?.tool || (saved.choice === "own" ? "HTML" : "Other");
+    : guided[saved.choice]?.platform || selected()?.tool || (saved.choice === "own" && r.tool === undefined ? "HTML" : "Other");
 }
 function activeGuide() {
+  if (saved.choice === "own" && route().useExampleSteps === false) return freeGuide;
   const native = guided[saved.choice];
   const tool = chosenTool();
   if (native && native.platform === tool) return native;
@@ -235,11 +237,17 @@ function sampleCard(id) {
     <div class="card-actions">${previewBtn(id, "Try the app", "试玩")}
     ${actionBtn(id, "Choose idea", "选择创意")}</div></article>`;
 }
+function projectChoices() {
+  return `<div class="project-choices">
+    <section class="own-choice"><div><h2>${t("Have an idea of your own?", "已经有自己的创意了？")}</h2>
+    <p>${t("Pick the person you want to help. Use any tool you like to build one feature for them.", "想一想你想帮助谁。用你喜欢的工具，为对方做一个能用的功能。")}</p></div>
+    ${actionBtn("own", "Use my idea", "用我的创意", "button")}</section>
+    <section class="quick-start"><div><h2>${t("Need a starting idea?", "需要一个起点？")}</h2>
+    <p>${t("Try a starter below, or start here. Change a club’s name, time and room to make your own working website.", "可以试玩下面的起始项目，也可以从这里开始。改社团名称、时间和地点，就能做出自己的网站。")}</p></div>
+    ${actionBtn("club","Start the club website","开始做社团网站","button")}</section></div>`;
+}
 function gallery() {
   return `<div class="project-grid">${projectOrder.map(sampleCard).join("")}</div>
-    <div class="own-choice"><div><h3>${t("Bring your own idea", "带上自己的创意")}</h3>
-    <p>${t("Choose a tool. Borrow its steps and change the audience, words or pictures.", "先选工具，再借用它的步骤，改成自己的使用者、文字或图片。")}</p></div>
-    ${actionBtn("own", "Use my idea", "用我的创意")}</div>
     <details class="details"><summary>${t("Looking for Five-dot face or Find the hall?", "寻找“五点画脸”或“找到礼堂”？")}</summary>
     <div class="project-grid extras">${["dots","tour"].map(sampleCard).join("")}</div></details>`;
 }
@@ -279,8 +287,8 @@ function ideaHelp() {
     t("Open Microsoft Copilot", "打开微软 Copilot") +
     "</a></div><p>" +
     t(
-      "For example, a new student needs to find the hall. They tap the school gate on a map and an arrow shows the next turn. Pick an idea you like, change something to make it yours, then choose “Use my idea” below. A paper sketch works too.",
-      "例如，新同学想找礼堂。点地图上的校门，箭头就会指出下一步往哪走。选一个喜欢的点子，按自己的想法改一改，再点下方的“用我的创意”。也可以先在纸上画。",
+      "For example, a new pupil taps the school gate on a map and an arrow points towards the hall. You can sketch your idea on paper first. When you’re ready to build, select Use my idea.",
+      "例如，新同学点地图上的校门，箭头就指出礼堂的方向。也可以先在纸上画出自己的想法。准备制作时，选“用我的创意”。",
     ) +
     "</p></details>"
   );
@@ -383,13 +391,17 @@ function roleNote(phase) {
   }
   return `<div class="role-strip">${pair(words)}</div>`;
 }
-function hero() {
+function hero(returnToStage = false) {
   const ready = teamReady(saved.team);
   const returnTo = stages.some(s => s.id===saved.lastStage && s.id!=="start") ? saved.lastStage : "watch";
   return `<section class="launch"><div class="launch-intro">
     <div class="stage-line"><span class="kicker">${t("Year 9 · 60-minute Coding Jam", "九年级 · 60分钟编程挑战")}</span></div>
-    <h1>${t("Make someone’s day a little better.", "让别人的一天更美好。")}</h1>
+    <h1>${pair(stages[0].title)}</h1>
+    <p class="jam-theme"><b>${t("Today’s theme","今天的主题")}</b>${pair(theme)}</p>
+    <p class="jam-brief">${t("Who would you like to help? Choose your own idea and tool, or adapt one of our five starters. You could build a website, a game or a phone app.", "你想帮助谁？可以自己想点子、选工具，也可以改编五个起始项目中的一个。你可以做网站、游戏或手机应用。")}</p>
     <p class="objective"><b>WAGBA</b> · ${pair(wagba)}</p>
+    <p class="jam-outcome">${t("By the end of the hour, show Mr Dave one working feature at your desk and what you improved after a classmate tried it.", "这节课结束前，在座位上向老师演示一个能用的功能，并说说同学试用后你改进了哪里。")}</p>
+    ${returnToStage ? `<p class="role-help">${t("Save your group here to continue to the stage you opened.", "先在这里保存分组，然后就会回到刚才打开的环节。")}</p>` : ""}
     ${ready&&!editTeam ? `<section class="team-return"><h2>${teamDisplay()}</h2>
       <p>${pair(roleInstructions[saved.team.members.length])}</p>
       <div class="btn-row">${go(returnTo,"Continue the jam","继续挑战")}
@@ -397,9 +409,10 @@ function hero() {
       <details class="new-group"><summary>${t("A new group is using this device", "另一个小组要使用这台设备")}</summary>
       <p>${t("Download the previous group’s notes first if needed. Starting fresh clears the current lesson notes on this device.", "如有需要，请先下载上一组的记录。重新开始会清除这台设备目前的课堂记录。")}</p>
       ${saved.choice ? notesButton() : ""} <button type="button" class="mini" data-fresh-team>${t("Start a fresh group","开始新的小组")}</button></details></section>` : teamForm()}
-    </div><article class="hero-work launch-demo"><div class="hero-work-top"><span class="kicker">${t("Try the working example · WAGOLL", "试试这个可操作的示范")}</span></div>
+    </div><article class="hero-work launch-demo"><div class="hero-work-top"><span class="kicker">${t("One example · MakeCode", "一个示例 · MakeCode")}</span></div>
     <h2>${pair(projects.draw.name)}</h2><div id="hero-picker"></div>
-    <a class="hero-bottom" href="#watch">${t("See how a tester changed this app", "看看同学试用后，作品有了什么改进")}</a></article></section>`;
+    <a class="hero-bottom" href="#watch">${t("See how a tester changed this app", "看看同学试用后，作品有了什么改进")}</a>
+    <div class="launch-samples">${previewBtn("club","Try a club website","试试社团网站")}${previewBtn("quote","Try a phone app","试试手机应用")}</div></article></section>`;
 }
 function clipStory() {
   const entries = [
@@ -446,8 +459,8 @@ function clipStory() {
 function watch() {
   return (
     top("watch", [
-      "First, press A. When the words disappear, press B. Watch how a friend helped improve this app.",
-      "先按 A，等文字消失后按 B。看看朋友如何帮助改进这个应用。",
+      "This MakeCode example helps a friend choose what to draw. Press A for an idea, then B to see it again. Who could your own app help?",
+      "这个 MakeCode 示例帮朋友决定画什么。按 A 看一个点子，再按 B 重看。你自己的应用能帮到谁？",
     ]) +
     '<div class="stage-body"><section class="hero-work"><h2>' +
     pair(projects.draw.name) +
@@ -483,14 +496,10 @@ function choose() {
     ["S", ["Build a feature that runs", "做出能运行的功能"]],
     ["U", ["Explain why a change helps", "解释改进的作用"]],
   ];
-  return top("choose", ["Try one project. Pick it if you would enjoy changing it for someone you know.", "试玩一个项目。选一个你愿意为身边的人改造的项目。"]) +
-    `<section class="quick-start"><div><h2>${t("No idea yet? Start with Find my club.", "还没想法？可以从“找社团”开始。")}</h2>
-    <p>${t("You’ll change a club name and meeting place, then open your own working website. Everything opens in this browser.", "改一个社团名称和活动地点，运行自己的网站。全程使用这个浏览器。")}</p></div>
-    ${actionBtn("club","Start the club website","开始做社团网站","button")}</section>
-    <section class="focus-inline"><h3>${t("Which part would you like to practise?", "你想重点练习哪一部分？")}</h3>
+  return top("choose", ["How could your app make someone’s day a little better? Choose one idea to build and improve today.", "你的应用可以怎样让别人的一天更美好？选一个点子，今天把它做出来，再改进。"]) +
+    projectChoices() + ideaHelp() + `<section class="focus-inline"><h3>${t("Which part would you like to practise?", "你想重点练习哪一部分？")}</h3>
     <div class="focus-picks">${focus.map(([k,l]) => `<button type="button" class="mini" data-focus="${k}" aria-pressed="${saved.focus===k}">${k} · ${pair(l)}</button>`).join("")}</div></section>
-    <section class="section"><h2>${t("Five projects you can build", "五个可以动手做的项目")}</h2>${gallery()}</section>
-    ${ideaHelp()}`;
+    <section class="section"><h2>${t("Five starters you can try and change", "五个可以试玩和改编的起始项目")}</h2>${gallery()}</section>`;
 }
 function projectLabel() {
   return sampleTitle(saved.choice)
@@ -726,7 +735,7 @@ function noIdea(id) {
     top(id, [
       "Choose the project you want to work on. Your choice follows you into both Main Tasks.",
       "选择你想制作的作品。这一选择会延续到两个主任务。",
-    ]) + actionBtn("club","Start the club website","开始做社团网站","button") + gallery()
+    ]) + projectChoices() + gallery()
   );
 }
 function notesButton() {
@@ -758,6 +767,12 @@ function ownFileTester(g) {
 function workTools(g, phase) {
   const first = phase==="build";
   const links = [];
+  if (g === freeGuide && saved.choice === "own") {
+    const tool = chosenTool(), platform = toolsList[tool];
+    if (platform.url) return `<div class="resource-links">${resourceAnchor(platform.url, [`Open ${platform.name}`,`打开 ${platform.name}`], false, true)}</div>`;
+    if (tool === "HTML") return `<p>${t("Open your HTML editor. Save your page as index.html and open that file in your browser to try it.", "打开 HTML 编辑器，把网页另存为 index.html，再用浏览器打开这个文件试一试。")}</p>`;
+    return `<p>${t("Open your chosen tool in a second tab or window so you can keep this guide beside it.", "在另一个标签页或窗口打开你选的工具，这样可以同时看着这份指南。")}</p>`;
+  }
   const platform = toolsList[g.platform];
   if (g.editor) {
     const name = g.platform === "HTML" ? ["Open the club website editor","打开社团网站编辑器"] : ["Open the Python editor","打开 Python 编辑器"];
@@ -812,17 +827,24 @@ function taskGuide(phase) {
   const first = phase==="build", own = saved.choice==="own";
   const meta = guided[saved.choice] || projects[saved.choice];
   const customTool = !own && g.id !== saved.choice;
-  const summary = g===freeGuide || own || customTool
+  const choosingTool = own && route().tool === "";
+  const ownSample = own && !choosingTool ? toolGuides[chosenTool()] : null;
+  const summary = own && g === freeGuide ? pair(first ? freeGuide.first : freeGuide.upgrade) : own || customTool
     ? t("Use the steps for your chosen tool. Change the words, picture or action to suit your own user.", "跟着所选工具的步骤操作，再把文字、图片或动作改成适合自己使用者的内容。")
     : pair(first ? g.first : g.upgrade);
   const toolName = toolsList[chosenTool()].name;
   const title = own ? esc(route().title || tx("My own idea","我的创意")) : pair(meta.title || meta.name);
   const tools = `<div class="tool-row"><label class="form">${t("My build tool","我的制作工具")}
-    <select data-field="tool">${Object.entries(toolsList).map(([k,v])=>opt(k,v.name,k==="Other"?"其他工具":"",chosenTool())).join("")}</select></label>
-    ${chosenTool()==="Other"?field(["Tool name","工具名称"],"otherTool"):""}</div>`;
+    <select data-field="tool">${choosingTool ? `<option value="" selected disabled>${esc(tx("Choose your tool","请选择工具"))}</option>` : ""}${Object.entries(toolsList).map(([k,v])=>opt(k,v.name,k==="Other"?"其他工具":"",choosingTool ? "" : chosenTool())).join("")}</select></label>
+    ${!choosingTool && chosenTool()==="Other"?field(["Tool name","工具名称"],"otherTool"):""}</div>`;
   const options = own ? tools : `<details class="details tool-choice"><summary>${t("Use a different tool","改用其他工具")}</summary>${tools}</details>`;
   const ownFields = own && first ? `<div class="form-grid own-plan">${field(["What will you call it?","给项目起个名字"],"title")}
     ${field(["What will your user do?","使用者会怎样操作？"],"action",tx("Tap a club to find its room","点社团来查活动室"))}</div>` : "";
+  if (choosingTool) return top(phase, ["Choose the tool you want to use for your idea. The steps will appear here.", "为自己的创意选一个制作工具，步骤就会显示在这里。"]) +
+    `<section class="task-project"><h2>${title}</h2>${tools}${ownFields}</section>`;
+  const exampleChoice = ownSample ? `<button type="button" class="mini" data-use-example aria-pressed="${g !== freeGuide}">${g === freeGuide ?
+    t(`See pictured steps for “${ownSample.title[0]}”`,`查看“${ownSample.title[1]}”的图解步骤`) :
+    t("Use the steps for my own idea","使用我自己创意的制作步骤")}</button>` : "";
   const example = g===freeGuide ? "" : `<div class="task-preview">${previewBtn(g.id, "Try the finished example", "试玩完成版")}</div>`;
   const compare = !first && g.improved ? `<details class="details"><summary>${t("Compare with a finished model","对照完成版")}</summary>
     <p>${t("Use this file to compare. Make your change in your group’s own project.", "这个文件用于对照。请在你们自己的项目里完成改进。")}</p>
@@ -834,7 +856,7 @@ function taskGuide(phase) {
   return top(first?"build":"improve", first ? ["Make one change of your own and run it. Keep this guide beside your editor.", "做一处自己的改动并运行。将指南和编辑器放在一起。"] : ["Open the project you just tested. Make one improvement and hand it back.", "打开刚才试用的同一个项目，改进一处，再交给同学试。"]) +
     `<article class="task-project"><div class="task-goal"><div><span class="platform">${esc(toolName)}</span><h2>${title}</h2>
     <p>${summary}</p></div>${example}</div>${roleNote(phase)}${tester}
-    ${own?options:""}${ownFields}${workTools(g,phase)}${own?"":options}</article>
+    ${own?options:""}${ownFields}${workTools(g,phase)}${exampleChoice}${own?"":options}</article>
     ${stepGuide(g,phase)}
     <section class="form-panel jam-journal" id="stage-evidence"><h2>${t("Your project notes","你们的项目记录")}</h2>
     <p>${t("A short phrase in English or Mandarin is enough. You can use these notes when Mr Dave visits.", "用中文或英文写短语即可。老师到你们桌边时，可以看这些记录。")}</p>
@@ -969,7 +991,7 @@ function drawPage(focus = false) {
   };
   const needsTeam = !teamReady(saved.team) && id!=="start" && id!=="watch";
   if (needsTeam) {
-    el.innerHTML = top("start",["Save your group first. Then you’ll return to the stage you opened.", "先保存分组，就会回到刚才打开的环节。"]) + teamForm();
+    el.innerHTML = hero(true);
   } else {
     if (teamReady(saved.team) && id!=="start") saved.lastStage=id;
     el.innerHTML = pages[id]();
@@ -1067,6 +1089,12 @@ function backToPreview() {
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
+  if (btn.hasAttribute("data-use-example") && saved.choice === "own") {
+    route().useExampleSteps = activeGuide() === freeGuide;
+    drawPage();
+    el.querySelector("[data-use-example]")?.focus({preventScroll:true});
+    return;
+  }
   if (btn.dataset.guideFilm) {
     const g = guided[btn.dataset.guideFilm];
     if (!g) return;
