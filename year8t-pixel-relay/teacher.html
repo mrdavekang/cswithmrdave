@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pixel Relay · Private teacher dashboard</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="live.css"></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">▦</span> Pixel Relay <small>/ TEACHER</small></div><button id="signout" hidden>Sign out</button></header>
+<main class="teacher-main"><div class="eyebrow">YEAR 8T · PRIVATE TEACHER VIEW</div><h1>Lesson progress</h1><p>Use this screen on your device, not the projector. Grade reviews stay in pupils’ private Teams conversations.</p>
+<form id="login" class="surface"><h2>Teacher sign-in</h2><label>Email <input id="email" type="email" autocomplete="username" required></label><label>Password <input id="password" type="password" autocomplete="current-password" required></label><button class="prime">Sign in</button></form>
+<p role="status" id="status"></p>
+<section hidden id="classroom"><div class="teacher-tools"><label>Lesson date · Malaysia <input id="day" type="date"></label><button id="refresh">Refresh now</button><span id="updated"></span></div>
+<div class="surface" id="summary"></div>
+<div class="teacher-grid"><section class="surface"><h2>Joined pupils</h2><p>Select a name. The list stays in alphabetical order.</p><div id="roster"></div></section><section class="surface" aria-label="Selected pupil"><h2 id="selected">Pupil detail</h2><div id="detail"></div></section></div></section></main>
+<script src="relay-api.js"></script><script src="teacher.js"></script></body></html>
