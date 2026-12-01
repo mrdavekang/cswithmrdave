@@ -1,0 +1,229 @@
+{
+  "draw-first": {
+    "duration": 10.4,
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.15,
+        "en": "Give a friend one idea to draw.",
+        "zh": "给朋友一个绘画灵感。"
+      },
+      {
+        "start": 1.15,
+        "end": 3.1,
+        "en": "Press A to pick a prompt.",
+        "zh": "按 A，随机选一个题目。"
+      },
+      {
+        "start": 3.1,
+        "end": 7.2,
+        "en": "Read the words as they move across the LEDs.",
+        "zh": "留意 LED 屏幕上滚动的文字。"
+      },
+      {
+        "start": 7.2,
+        "end": 10.4,
+        "en": "Sketch the idea you just saw.",
+        "zh": "把刚看到的题目画下来。"
+      }
+    ]
+  },
+  "draw-test": {
+    "duration": 12.6,
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.7,
+        "en": "Give the first version to a friend.",
+        "zh": "请朋友试用初版。"
+      },
+      {
+        "start": 1.7,
+        "end": 6.7,
+        "en": "Watch the board while the prompt scrolls.",
+        "zh": "题目滚动时，请观察屏幕。"
+      },
+      {
+        "start": 6.7,
+        "end": 9.6,
+        "en": "“Wait… what was I drawing?”",
+        "zh": "“等一下……刚才要画什么？”"
+      },
+      {
+        "start": 9.6,
+        "end": 12.6,
+        "en": "What could help a friend see that prompt again?",
+        "zh": "怎样才能让朋友再看一次刚才的题目？"
+      }
+    ]
+  },
+  "draw": {
+    "duration": 15.7,
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.5,
+        "en": "First, give the app a prompt to remember.",
+        "zh": "先让程序记住一个绘画题目。"
+      },
+      {
+        "start": 2.5,
+        "end": 6.8,
+        "en": "A chooses a prompt. Watch the LEDs.",
+        "zh": "A 选择题目，看看 LED 屏幕。"
+      },
+      {
+        "start": 6.8,
+        "end": 9.1,
+        "en": "Missed it? Press B to replay.",
+        "zh": "没看清？按 B 再看一次。"
+      },
+      {
+        "start": 9.1,
+        "end": 13.2,
+        "en": "B shows the same words again.",
+        "zh": "B 会再次显示相同的文字。"
+      },
+      {
+        "start": 13.2,
+        "end": 15.7,
+        "en": "Now your friend can draw at their own pace.",
+        "zh": "现在，朋友可以按自己的节奏画了。"
+      }
+    ]
+  },
+  "kit": {
+    "duration": 13.8,
+    "cues": [
+      {
+        "start": 0,
+        "end": 2,
+        "en": "Try the mascot’s team kit.",
+        "zh": "试一试吉祥物的队服。"
+      },
+      {
+        "start": 2,
+        "end": 5.7,
+        "en": "A tap changes the shirt. Which kit is this?",
+        "zh": "点一下，队服就变了。这是哪一套？"
+      },
+      {
+        "start": 5.7,
+        "end": 8.1,
+        "en": "The new label tells players which kit they chose.",
+        "zh": "新标签告诉玩家选了哪一套队服。"
+      },
+      {
+        "start": 8.1,
+        "end": 10.5,
+        "en": "Tap the mascot and read the kit label.",
+        "zh": "点吉祥物，再看看球衣标签。"
+      },
+      {
+        "start": 10.5,
+        "end": 13.8,
+        "en": "Try again to compare both kits.",
+        "zh": "再点一次，对比两套队服。"
+      }
+    ]
+  },
+  "tour": {
+    "duration": 14.2,
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.4,
+        "en": "Start at the school gate. Find the hall.",
+        "zh": "从校门出发，试着找到礼堂。"
+      },
+      {
+        "start": 2.4,
+        "end": 5.8,
+        "en": "A visitor gets a direction. Where should they turn?",
+        "zh": "访客看到了路线提示。他们该在哪里转弯？"
+      },
+      {
+        "start": 5.8,
+        "end": 8.4,
+        "en": "Try the updated tour from the same gate.",
+        "zh": "从同一个校门再试试改进版。"
+      },
+      {
+        "start": 8.4,
+        "end": 11.3,
+        "en": "Now the library gives the visitor a landmark.",
+        "zh": "现在，访客有了图书馆这个地标。"
+      },
+      {
+        "start": 11.3,
+        "end": 14.2,
+        "en": "Follow the new direction to the hall.",
+        "zh": "按照新的方向提示前往礼堂。"
+      }
+    ]
+  },
+  "dots": {
+    "duration": 15.1,
+    "cues": [
+      {
+        "start": 0,
+        "end": 5.4,
+        "en": "Use five taps to draw a face.",
+        "zh": "用五个点画出一张脸。"
+      },
+      {
+        "start": 5.4,
+        "end": 8.5,
+        "en": "Hand it to a friend. Can they guess the expression?",
+        "zh": "让朋友猜一猜，这是什么表情？"
+      },
+      {
+        "start": 8.5,
+        "end": 10.6,
+        "en": "The improvement is Clear. Tap it for the next player.",
+        "zh": "这个改进是清空按钮。点一下，就能换人。"
+      },
+      {
+        "start": 10.6,
+        "end": 15.1,
+        "en": "All five dots have gone. Start a new face.",
+        "zh": "五个点都消失了。下一位可以开始画了。"
+      }
+    ]
+  },
+  "game": {
+    "duration": 14.8,
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.2,
+        "en": "Choose rock to play one round.",
+        "zh": "选择石头，开始一局。"
+      },
+      {
+        "start": 2.2,
+        "end": 5.1,
+        "en": "Rock against rock. It’s a draw!",
+        "zh": "石头对石头，平局！"
+      },
+      {
+        "start": 5.1,
+        "end": 7.8,
+        "en": "How can the players try again?",
+        "zh": "玩家怎样才能再玩一局？"
+      },
+      {
+        "start": 7.8,
+        "end": 10.5,
+        "en": "They can now choose a move again.",
+        "zh": "现在，他们可以重新出拳。"
+      },
+      {
+        "start": 10.5,
+        "end": 14.8,
+        "en": "Read the result to see who goes first.",
+        "zh": "看结果，分清谁先开始。"
+      }
+    ]
+  }
+}

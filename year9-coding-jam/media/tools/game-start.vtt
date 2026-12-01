@@ -1,0 +1,28 @@
+WEBVTT
+
+NOTE Actual Raspberry Pi Code Editor run at https://editor.raspberrypi.org/en/projects/rock-paper-scissors-solution.
+
+1
+00:00:00.000 --> 00:00:03.250
+Open main.py. Find the line that asks for your move.
+打开 main.py，找到询问你出什么的 input 语句。
+
+2
+00:00:03.250 --> 00:00:05.250
+Click Run below the code.
+点击代码区下方的 Run（运行）。
+
+3
+00:00:05.250 --> 00:00:07.900
+Look in Text output for the game’s question.
+到 Text output（文本输出）里看游戏的问题。
+
+4
+00:00:07.900 --> 00:00:10.600
+Type r for rock, then press Enter.
+输入 r 代表石头，然后按 Enter。
+
+5
+00:00:10.600 --> 00:00:14.400
+Read the result. Here, the computer won.
+看运行结果。这一局是电脑赢了。

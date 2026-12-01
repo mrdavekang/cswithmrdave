@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f6f0" />
+    <meta
+      name="description"
+      content="A one-hour Year 9 Coding Jam. Try five working samples, make one useful interaction, test it with a friend and show your improvement."
+    />
+    <title>Coding Jam · CS with Mr Dave</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to the activity</a>
+    <header class="mast">
+      <div class="shell mast-row">
+        <a class="brand" href="#start" aria-label="Coding Jam home"
+          ><span class="brand-icon" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i></span
+          ><span>Coding Jam<small>CS with Mr Dave</small></span></a
+        >
+        <div class="utilities">
+          <span class="year">Year 9</span
+          ><button id="lang" class="quiet" type="button" aria-pressed="false">
+            English + 中文</button
+          ><a
+            class="projector-link"
+            href="projector.html"
+            target="_blank"
+            rel="noopener"
+            >Projector</a
+          >
+        </div>
+      </div>
+    </header>
+    <div class="nav-band">
+      <nav id="stages" class="shell stages" aria-label="Lesson stages"></nav>
+    </div>
+    <main id="workspace" class="shell" tabindex="-1"></main>
+    <footer class="site-foot shell">
+      <span>Year 9 Computing · Tenby</span
+      ><span id="save-note">Choices save in this browser.</span>
+    </footer>
+    <dialog id="preview">
+      <div class="dialog-head">
+        <h2 id="preview-title">Project preview</h2>
+        <button type="button" data-close>Close</button>
+      </div>
+      <div id="preview-body"></div>
+    </dialog>
+    <noscript
+      >Turn on JavaScript to try the projects and use the lesson workspaces.
+      请启用 JavaScript 以体验互动作品。</noscript
+    >
+  </body>
+</html>

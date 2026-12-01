@@ -1,0 +1,33 @@
+WEBVTT
+
+NOTE MIT PaintPot Part 1 screenshots adapted from https://appinventor.mit.edu/explore/ai2/paintpot-part1 under CC BY-SA 4.0.
+
+1
+00:00:00.000 --> 00:00:03.000
+Search for Canvas in the Designer palette.
+在 Designer 左侧的组件栏里搜索 Canvas。
+
+2
+00:00:03.000 --> 00:00:05.450
+Drag the Canvas onto the phone screen.
+把 Canvas 拖到手机预览画面里。
+
+3
+00:00:05.450 --> 00:00:07.650
+Check that Canvas1 is in the components list.
+在组件列表中确认已出现 Canvas1。
+
+4
+00:00:07.650 --> 00:00:10.050
+In Blocks, put DrawCircle inside the Touched event.
+在 Blocks 中，把 DrawCircle 放进 Touched 事件里。
+
+5
+00:00:10.050 --> 00:00:12.800
+Use the tap’s x and y. Set radius to 5 and fill to true.
+使用触点的 x 和 y，半径设为 5，填充设为 true。
+
+6
+00:00:12.800 --> 00:00:15.000
+Try the same idea. A tap leaves a dot.
+在课堂示例中试一试：点到哪里，哪里就出现一个点。

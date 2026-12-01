@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Coding Jam · TTA classroom projector</title>
+    <link rel="stylesheet" href="tta.css" />
+    <link rel="stylesheet" href="projector.css" />
+    <script type="module" src="projector.js"></script>
+  </head>
+  <body>
+    <header class="control-head">
+      <a href="./">Coding Jam</a><span id="loc"></span
+      ><strong id="timer" role="timer" aria-label="Stage countdown"
+        >02:00</strong
+      >
+    </header>
+    <main><article id="slide" class="teach-slide"></article></main>
+    <footer>
+      <button id="back" type="button">Back</button
+      ><label
+        ><span class="visually-hidden">Go to stage</span
+        ><select id="jump"></select></label
+      ><button id="next" type="button">Next</button
+      ><button id="play" type="button">Start timer</button
+      ><button id="extend" type="button">+1 min</button
+      ><button id="restart" type="button">Restart stage</button
+      ><button id="bi" type="button">English + 中文</button
+      ><button id="full" type="button">Full screen</button>
+    </footer>
+  </body>
+</html>

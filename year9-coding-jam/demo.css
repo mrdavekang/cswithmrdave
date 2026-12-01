@@ -1,0 +1,108 @@
+@font-face {
+  font-family: Raleway;
+  src: url(media/raleway-bold.ttf) format("truetype");
+  font-weight: 600 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Raleway;
+  src: url(media/raleway.ttf);
+  font-weight: 100 599;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f6f3eb;
+  color: #18203b;
+  font-family: Raleway, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  margin: 0;
+}
+.demo-page {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 20px clamp(12px, 3vw, 38px) 26px;
+}
+.demo-top,
+.demo-head,
+#versions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.demo-top {
+  padding: 0 0 16px;
+  border-bottom: 1px solid #c7c7cd;
+}
+.demo-top a,
+.demo-top button,
+#versions a {
+  font:
+    700 14px/1.3 system-ui,
+    sans-serif;
+  color: #343355;
+}
+.demo-top button,
+#versions a {
+  border: 1px solid #a3a3b2;
+  border-radius: 999px;
+  padding: 9px 14px;
+  background: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+#versions a[aria-current] {
+  color: white;
+  background: #403c9b;
+  border-color: #403c9b;
+}
+.demo-head {
+  margin: 17px 0;
+}
+.demo-head p {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535581;
+  margin: 0 0 4px;
+}
+.demo-head h1 {
+  font-size: clamp(25px, 3.3vw, 42px);
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  margin: 0;
+}
+#hint {
+  color: #37405b;
+  font-weight: 600;
+  line-height: 1.45;
+}
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #0976d8;
+  outline-offset: 4px;
+}
+.embedded .demo-top,
+.embedded .demo-head,
+.embedded #hint {
+  display: none;
+}
+.embedded,
+.embedded body {
+  background: transparent;
+}
+.embedded .demo-page {
+  max-width: none;
+  padding: 0;
+}
+.embedded #demo-host {
+  min-width: 0;
+}
+html {
+  color-scheme: light;
+}

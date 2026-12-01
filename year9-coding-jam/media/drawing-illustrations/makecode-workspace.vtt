@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.800
+Press A on the board to pick a drawing idea.
+按左边的 A 键，抽取一个绘画题目。
+
+00:00:02.800 --> 00:00:07.650
+A stores the chosen words in lastPrompt.
+A 键把抽到的题目存入变量 lastPrompt。
+
+00:00:07.650 --> 00:00:11.400
+Press B to see the same words again.
+按右边的 B 键，再看一次刚才的题目。
+
+00:00:11.400 --> 00:00:15.000
+B reads lastPrompt so the idea stays the same.
+B 键读取 lastPrompt，题目还是刚才那一个。
