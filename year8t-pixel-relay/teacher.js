@@ -17,10 +17,10 @@ function render(){
  const totals=new Map();for(const p of rows)totals.set(p.first_name,(totals.get(p.first_name)||0)+1);
  const idx=new Map();for(const p of rows){idx.set(p.first_name,(idx.get(p.first_name)||0)+1);
  const name=p.first_name+(totals.get(p.first_name)>1?' · device '+idx.get(p.first_name):'');
- const b=tag('button',name+' — '+p.completed+'/30');b.dataset.id=p.id;b.setAttribute('aria-pressed',String(p.id===picked));b.onclick=()=>{picked=p.id;render()};list.append(b);
+ const b=tag('button',name+' — '+(p.completed+(p.studio_count||0))+'/60');b.dataset.id=p.id;b.setAttribute('aria-pressed',String(p.id===picked));b.onclick=()=>{picked=p.id;render()};list.append(b);
  if(p.id===picked){el('selected').textContent=name;const d=el('detail');d.replaceChildren();
- d.append(tag('p',p.stage+(p.task_no?' · challenge '+p.task_no:'')+' | Last update '+clock(p.last_seen)+' MYT'),
- tag('p','Decode '+Math.min(15,p.completed)+'/15 · Create '+Math.max(0,Math.min(10,p.completed-15))+'/10 · Extension '+Math.max(0,p.completed-25)+'/5'));
+ d.append(tag('p',(p.studio_at?'Main Task 2 · studio challenge '+(10+p.studio_at)+' of 40':p.stage+(p.task_no?' · challenge '+p.task_no:''))+' | Last update '+clock(p.last_seen)+' MYT'),
+ tag('p','Decode '+Math.min(15,p.completed)+'/15 · Create '+(Math.max(0,Math.min(10,p.completed-15))+(p.studio_count||0))+'/40 · Extension '+Math.max(0,p.completed-25)+'/5'));
  for(const [title,val] of [['1 · Decode — A friend draws 10101 as three touching squares. What did they miss?',p.decode],['2 · Remix — How could a friend find your edit without seeing the pictures?',p.remix],['3 · Transfer — Could one bit turn on two empty pixels? What changes when you flip one bit, and why?',p.transfer]]){d.append(tag('h3',title),tag('p',val||'No written response yet. The pupil may have shared aloud.'))}
  d.append(tag('small',p.finished?'Exit ticket marked finished.':'Written ideas are live drafts until the pupil finishes.'));}}
  if(previous)Array.from(list.children).find(b=>b.dataset.id===previous)?.focus({preventScroll:true});

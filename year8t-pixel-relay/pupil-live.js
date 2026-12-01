@@ -14,7 +14,7 @@ const relayLive=(()=>{
     busy=true;controller=new AbortController();const timeout=setTimeout(()=>controller?.abort(),10000);
     let failed=false;
     try{
-      await relayAPI.call('/rest/v1/rpc/pixel_relay_8t_update',body,null,controller.signal);
+      await relayAPI.call('/rest/v1/rpc/pixel_relay_8t_studio_update',body,null,controller.signal);
       if(g!==generation)return;sent=sig;retry=0;message('Live · Shared with your teacher'+(storageOK?'':' · Keep this tab open'));
     }catch{if(g!==generation)return;failed=true;retry=Math.min(30000,retry?retry*2:2000);message('Not live yet · Keep this tab open. Retrying…')}
     finally{clearTimeout(timeout);if(g===generation){busy=false;if(failed)queue(retry);else if(JSON.stringify({k:pupil.token,n:pupil.name,...read()})!==sent)queue(50)}}
