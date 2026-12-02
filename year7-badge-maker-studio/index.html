@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Year 7 Python: store, show and change a value."><title>Badge Maker Studio · Year 7 Computing</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#panel">Skip to the lesson</a>
+<header><div class="brand"><span class="monogram" aria-hidden="true">B</span><div><strong>Badge Maker Studio</strong><small>YEAR 7 COMPUTING</small></div></div><div class="toolbar"><button id="lang" aria-pressed="false">English + 中文</button><button id="sound" aria-pressed="false">Sound off</button><button id="look">Appearance</button></div></header>
+<main>
+<section id="entry" class="card entry" hidden><div><div class="overline">YEAR 7 · PYTHON</div><h1>Store it.<br>Show it.<br><em>Change it.</em></h1><p>Make a badge that changes when you change one stored value.</p><p class="zh" lang="zh-Hans">只改一个保存的值，就能做出不同的徽章。</p><img src="assets/character-5.png" alt="" class="entryart"></div><div><h2>Start or resume</h2><form id="start"><label for="student">School name <span class="zh" lang="zh-Hans">在校姓名</span></label><input id="student" required maxlength="80" autocomplete="off"><label for="year">Class <span class="zh" lang="zh-Hans">班级</span></label><input id="year" required value="Y7T" maxlength="24" autocomplete="off"><button class="primary">Start or resume lesson</button></form><p class="muted">Saved on this browser and device. Use the same name and class to resume. Nothing is sent automatically.</p><p class="zh muted" lang="zh-Hans">进度保存在当前设备的浏览器里。用同一姓名和班级继续；不会自动提交。</p></div></section>
+<section id="lesson" hidden>
+<div class="lineup"><span id="pupil"></span><span id="save" role="status"></span><button id="switch">Switch student</button></div>
+<nav id="road" aria-label="Lesson stages"></nav><div id="progress" class="track" role="progressbar" aria-label="Core lesson progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+<article class="card" id="panel" tabindex="-1"></article>
+<nav id="controls" aria-label="Card controls"><button id="back">Back</button><span id="where"></span><button id="next" class="primary">Continue</button></nav>
+</section>
+</main>
+<dialog id="popup"><div class="dialogtop"><button id="close">Close</button></div><div id="dialogbody"></div></dialog>
+<section id="paper" hidden aria-label="Printable lesson record"></section>
+<script src="lesson-data.js"></script><script src="game-links.js"></script><script src="vendor/skulpt.min.js"></script><script src="vendor/skulpt-stdlib.js"></script><script src="studio.js"></script>
+</body></html>
