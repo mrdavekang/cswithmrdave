@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Sports cap</title><desc id="desc">A side-on violet baseball cap with a broad coral visor.</desc>
+  <g transform="rotate(-9 48 48)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M12 58c0-16 8-32 25-34v-3h7l1 3c14 2 23 13 26 26l12 3c6 2 7 5 4 8-6 5-16 12-27 13-8 1-14-5-18-10-16 2-26 2-30-6z" fill="#fffaf2" stroke="#fffaf2" stroke-width="8"/>
+    <path d="M12 58c0-17 9-32 26-34 18-2 29 11 33 27-8 0-18 5-29 12-16 5-26 2-30-5z" fill="#9d86c8" stroke="#242136" stroke-width="3.8"/>
+    <path d="M39 25c-7 9-13 20-12 35m12-34c10 4 15 13 18 23" fill="none" stroke="#574573" stroke-width="2"/>
+    <path d="M13 57c7 3 17 4 28 1l4 5c-16 5-28 3-32-1z" fill="#584475" stroke="#242136" stroke-width="2"/>
+    <path d="M39 60c9-7 20-11 29-11 6 0 10 2 15 4 5 2 7 5 4 8-6 5-16 12-27 13-8 0-15-8-21-14z" fill="#ffa579" stroke="#242136" stroke-width="3.8"/>
+    <path d="M50 61c6 5 9 8 15 6 5-1 11-5 16-8" fill="none" stroke="#a74739" stroke-width="2"/>
+    <rect x="35" y="20" width="10" height="5" rx="2.5" fill="#67517e" stroke="#242136" stroke-width="2.4"/>
+  </g>
+</svg>

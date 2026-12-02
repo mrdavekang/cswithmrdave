@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Shuttlecock</title><desc id="desc">A badminton shuttle with a fan of pale feathers and a rounded cork tip.</desc>
+  <g transform="rotate(29 48 48)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 18q5-6 11 0 6-9 13-1 8-8 14 0 8-5 12 2L59 62l-2 9c0 9-4 14-10 14s-11-5-11-14l-1-9z" fill="#fffdf6" stroke="#fffdf6" stroke-width="8"/>
+    <path d="M23 18q5-6 11 0 6-9 13-1 8-8 14 0 8-5 12 2L59 62l-12 4-12-4z" fill="#fff9e9" stroke="#242136" stroke-width="3.8"/>
+    <path d="m34 19 7 40m6-41v43m14-42-8 40M28 33c12 5 28 5 40-1m-34 15c8 3 18 3 29 0" fill="none" stroke="#8a8195" stroke-width="2.4"/>
+    <path d="M36 61c7 2 14 2 22 0l-1 12c-1 7-4 11-10 11s-10-4-11-11z" fill="#e1b482" stroke="#242136" stroke-width="3.8"/>
+    <path d="M35 59q12 3 24 0l-1 9q-12 3-22-1z" fill="#856eab" stroke="#242136" stroke-width="2.6"/>
+    <path d="M41 74l3 4" stroke="#fff0cd" stroke-width="2.6"/>
+  </g>
+</svg>

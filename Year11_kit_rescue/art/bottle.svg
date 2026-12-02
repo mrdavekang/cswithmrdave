@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Water bottle</title><desc id="desc">A turquoise sports water bottle with a ridged purple screw cap.</desc>
+  <g transform="rotate(9 48 48)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37 21V12h22v9h-2v6c0 4 10 7 10 16v32c0 6-4 9-9 9H38c-5 0-9-3-9-9V43c0-9 10-12 10-16v-6z" fill="#fffdf5" stroke="#fffdf5" stroke-width="8"/>
+    <path d="M39 19h18v8c0 5 10 7 10 16v32c0 6-4 9-9 9H38c-5 0-9-3-9-9V43c0-9 10-11 10-16z" fill="#70d0c3" stroke="#242136" stroke-width="3.8"/>
+    <path d="M30 50c8-3 13 2 20 0s12-4 16-3v24c-11-3-23 3-36 0z" fill="#258578" stroke="none"/>
+    <path d="M36 41v26m20 9h4" stroke="#e3fff4" stroke-width="3.5"/>
+    <rect x="35" y="11" width="26" height="11" rx="3" fill="#6b5693" stroke="#242136" stroke-width="3.8"/>
+    <path d="M42 14v5m6-5v5m6-5v5" stroke="#eaddff" stroke-width="2.1"/>
+    <path d="M39 26h18" fill="none" stroke="#242136" stroke-width="2"/>
+  </g>
+</svg>

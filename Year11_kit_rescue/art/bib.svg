@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">PE bib</title><desc id="desc">A coral training bib with large armholes and two cream chevrons.</desc>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="m31 13 10-3c0 6 3 10 7 10s7-4 7-10l10 3-1 15c0 8 3 14 9 17l-4 37c-11 5-31 5-42 0l-4-37c6-3 9-9 9-17z" fill="#ff825d" stroke="#fffcf4" stroke-width="8"/>
+    <path d="m31 13 10-3c0 6 3 10 7 10s7-4 7-10l10 3-1 15c0 8 3 14 9 17l-4 37c-11 5-31 5-42 0l-4-37c6-3 9-9 9-17z" fill="#ff825d" stroke="#242136" stroke-width="3.8"/>
+    <path d="m32 16 4-1c1 8 5 13 12 13s11-5 12-13l4 1m-35 62c11 3 27 3 38 0" fill="none" stroke="#993a37" stroke-width="2"/>
+    <path d="m34 42 14 7 14-7v7l-14 7-14-7zm0 13 14 7 14-7v6l-14 7-14-7z" fill="#fff8df"/>
+  </g>
+</svg>

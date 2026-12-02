@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; worker-src blob:; img-src 'self' file: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Move a basket to catch sports kit, then edit the real Python rules and play your version. Free and works offline.">
+<title>Kit Rescue · Python game</title><link rel="icon" href="art/basket.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head><body><a class="skip" href="#game">Skip to game</a>
+<header class="top"><div class="frame bar"><span class="brand"><img src="art/basket.svg" alt=""> Kit Rescue</span><nav aria-label="Game and resources"><a href="#game">Play</a><a href="#edit" id="edit-rules">Edit Python</a><a href="guide.html" target="_blank" rel="noopener">Picture guide</a></nav></div></header>
+<main class="frame">
+<section id="game" aria-labelledby="title"><div class="mast"><div><span class="kicker">PYTHON ARCADE / THE SCHOOL SPORTS HALL</span><h1 id="title">Kit Rescue<span>.</span></h1><p>Catch the falling sports kit before it hits the floor. You control the basket.</p></div><div class="goal"><strong id="goal">4 of 5</strong><span>catches to win</span></div></div>
+<noscript>Enable JavaScript to run the Python player, or <a href="kit_rescue.py" download>download the same game for Python 3</a>.</noscript>
+<div class="play-grid">
+ <section class="court" aria-label="Sports hall playing area">
+  <div class="court-top"><span class="court-title"><i></i> SPORTS HALL</span><div class="scores" aria-label="Scoreboard"><span>Caught <b id="caught">0</b></span><span>Points <b id="score">0</b></span></div></div>
+  <div id="arena" tabindex="-1" role="group" aria-label="Three lanes in the sports hall"><div class="dividers" aria-hidden="true"><i></i><i></i></div><div class="lane-names" aria-hidden="true"><span>LEFT</span><span>MIDDLE</span><span>RIGHT</span></div><div id="gear-mark" class="piece gear" aria-hidden="true"><img id="gear-img" src="art/football.svg" alt=""><span id="gear-caption">Football</span></div><div id="crate" class="piece crate" aria-hidden="true"><img src="art/basket.svg" alt=""></div></div>
+  <div class="roundbar"><b id="round">Item 1 of 5</b><span id="state-line">Football: left · Basket: middle</span></div>
+  <div id="moves" class="moves"><button type="button" id="left" disabled><span>Left</span><small>A / ←</small></button><button type="button" id="stay" disabled><span>Stay</span><small>S / ↓</small></button><button type="button" id="right" disabled><span>Right</span><small>D / →</small></button></div>
+ </section>
+ <aside id="instructions" class="mission"><span class="kicker">YOUR TURN</span><h2 id="headline">Ready to play?</h2><p class="feedback" id="feedback" aria-live="polite">The football is on the left. You start in the middle. Each button press moves time on by one step.</p>
+ <div class="move-count"><span>Moves before landing</span><strong id="moves-left">2</strong></div><button class="primary" id="start" type="button" disabled>Play</button><button class="primary" id="next" type="button" hidden>Next item</button><button class="minor" id="restart" type="button" hidden>Restart run</button>
+ <div class="note" id="first-tip"><b>First catch</b><p>For the football: <strong>Left</strong>, then <strong>Stay</strong>. The basket must be in the item’s lane when it lands.</p></div>
+ <p class="small-status" id="runtime-status" aria-live="polite">Opening Python…</p>
+ </aside>
+</div>
+<div class="under"><span>Every turn uses the Python rules. No time pressure, account or installation.</span><a href="#edit">Change the game in Python</a></div></section>
+<section id="edit" class="editor" hidden aria-labelledby="editor-title"><div class="editor-heading"><div><span class="kicker">MAKE YOUR OWN VERSION</span><h2 id="editor-title" tabindex="-1">Edit the Python rules</h2></div><a href="#game">Back to game</a></div>
+<p>Start with one line. For example, change <code>POINTS_PER_CATCH = 1</code> to <code>POINTS_PER_CATCH = 2</code>. Select <b>Run my Python</b> and catch the football again. Will the <em>points</em> change, the <em>caught</em> count, or both?</p>
+<div class="tabbar" role="group" aria-label="Choose a separate rules draft"><button class="tab" id="sample-tab" aria-pressed="true">Sample rules</button><button class="tab" id="starter-tab" aria-pressed="false">Repair starter</button></div><p id="tab-note"></p>
+<div class="code-shell"><div class="ed-head"><b id="filename">kit_rules.py</b><span>PYTHON 3</span></div><label class="sr-only" for="rules">Editable Python rules</label><textarea id="rules" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+<div class="edit-actions"><button class="primary" id="apply">Run my Python</button><button class="minor" id="download-edit">Download my .py</button><button class="text-btn" id="reset-code">Restore original rules</button></div><p class="save-state" id="save-note" aria-live="polite"></p><p class="error" id="py-error" role="alert" hidden></p>
+</section>
+<section class="resources" aria-label="Files and guidance"><div><span class="kicker">TAKE IT FURTHER</span><h2>Play in Python on your computer</h2><p>Each file is a complete text-based version of this game. Open it in IDLE and select <b>Run → Run Module</b>. No extra packages needed.</p></div><div class="links"><a href="kit_rescue.py" download>Working game (.py)</a><a href="kit_rescue_starter.py" download>Repair starter (.py)</a><a href="guide.html" target="_blank" rel="noopener">12-step picture guide</a></div></section>
+</main><footer class="frame">Kit Rescue · Year 11 Coding Jam <span>Python powered by <a href="https://skulpt.org/" rel="noopener" target="_blank">Skulpt</a> · <a href="runtime/LICENSE.txt">Runtime licence</a></span></footer>
+<script src="python-files.js"></script><script src="runtime/python-worker.js"></script><script src="player.js"></script></body></html>
