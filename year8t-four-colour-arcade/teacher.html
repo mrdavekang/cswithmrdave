@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-Colour Arcade · Year 8T teacher dashboard</title>
+<link rel="stylesheet" href="teacher.css">
+<main>
+  <header class="head">
+    <div>
+      <p class="kicker">Year 8T Computing · Teacher only</p>
+      <h1>Four-Colour Arcade</h1>
+      <p>Live classroom dashboard</p>
+    </div>
+    <div class="actions">
+      <a href="index.html?preview=1" target="_blank" rel="noopener">Open student preview</a>
+      <button id="logout" hidden>Sign out</button>
+    </div>
+  </header>
+  <p id="teacherStatus" role="status">Sign in with the teacher account you used for Pixel Relay.</p>
+  <form id="teacherLogin" class="card">
+    <h2>Teacher sign-in</h2>
+    <label>Email <input id="teacherEmail" type="email" autocomplete="username" required></label>
+    <label>Password <input id="teacherPassword" type="password" autocomplete="current-password" required></label>
+    <div><button type="submit" class="primary">Sign in</button></div>
+  </form>
+  <section id="teacherPanel" hidden>
+    <section class="card controls" aria-label="Classroom session controls">
+      <div>
+        <p class="kicker">Classroom</p>
+        <h2 id="roomTitle">No live classroom</h2>
+        <p id="roomHelp"></p>
+        <label for="roomSelect">View a classroom run</label>
+        <select id="roomSelect"></select>
+      </div>
+      <div class="actions">
+        <button id="openRoom" class="primary">Open live classroom</button>
+        <button id="closeRoom" hidden>End selected classroom</button>
+        <button id="refreshRoom">Refresh now</button>
+        <button id="exportRoom">Download class record</button>
+      </div>
+    </section>
+    <div class="summary" id="summary"></div>
+    <div class="dash">
+      <section class="card roster" aria-labelledby="rosterTitle">
+        <h2 id="rosterTitle">Pupils</h2>
+        <label for="pupilSearch">Find a pupil</label>
+        <input id="pupilSearch" type="search" placeholder="Search by class name">
+        <p id="lastRefresh" class="note"></p>
+        <div id="roster"></div>
+      </section>
+      <section class="card detail" aria-labelledby="pupilTitle">
+        <h2 id="pupilTitle">Pupil detail</h2>
+        <div id="detail"></div>
+      </section>
+    </div>
+  </section>
+</main>
+<script src="arcade-api.js"></script>
+<script src="teacher-titles.js"></script>
+<script src="teacher.js"></script>
+</html>

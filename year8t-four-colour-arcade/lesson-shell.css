@@ -1,0 +1,35 @@
+.classroom{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;margin:.65rem 0;border:1px solid var(--rule);padding:.6rem .7rem;background:#fff;border-radius:11px}
+.classroom h2{font-size:1rem;letter-spacing:0}.classroom .teacherLink{margin-left:auto;font-size:.9rem;font-weight:750;color:var(--accent)}
+.classroom form{display:grid;grid-template-columns:1fr auto;gap:.35rem .6rem;align-items:end;width:100%}.classroom label{display:grid;font-weight:750}.classroom input{min-width:0;width:100%}.classroom .notice{grid-column:1/-1;font-size:.88rem;color:var(--sub)}
+#connection{font-size:.92rem;color:var(--sub);font-weight:700}#connection[data-status=ok]{color:var(--ok)}
+.lessonStages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.38rem;margin:.65rem 0}
+.lessonStages button{display:grid;grid-template-columns:auto 1fr auto;gap:.32rem;text-align:left;justify-items:start;line-height:1.17;padding:.42rem .45rem;min-width:0}
+.lessonStages button[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lessonStages button[aria-current] .zh{color:#dbeaff}.lessonStages .zh{font-size:.81rem;margin:.15rem 0 0}
+.phaseNumber{font-size:.84rem;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:850;background:#e8f1fc;border-radius:5px;padding:.16rem .27rem}
+.lessonStages small{font-family:ui-monospace,monospace;font-size:.74rem}
+.stageExtra{margin-top:.75rem}.stageExtra .kicker{margin-bottom:.28rem}.stageActions{margin-top:.9rem}
+.ksu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.9rem 0}
+.ksu>div{padding:.65rem;border-radius:.55rem;background:var(--panel);border:1px solid var(--rule)}.ksu h3{font-size:1rem;margin-bottom:.3rem}
+.stageTerms{margin-top:.65rem}.stageQuestion{border-top:1px solid var(--rule);margin-top:.85rem;padding-top:.2rem}.stageQuestion .options{max-width:42rem}
+.stageReflect{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;margin-top:.8rem;max-width:48rem;min-width:0}
+.stageReflect select{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+.stageReflect textarea{display:block;resize:vertical;width:100%;font:inherit;border:1px solid #8ea8c5;border-radius:.45rem;background:#fff;color:var(--ink);padding:.55rem .65rem}
+.stageReflect textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.demoFrame{display:block;width:100%;height:695px;border:1px solid var(--rule);border-radius:.75rem;margin-top:.75rem;background:#eef3fa}
+.miniNavNote{font-size:.88rem;color:var(--sub);margin:.3rem 0 0}
+.stageKey{display:flex;flex-wrap:wrap;gap:.35rem;margin:.28rem 0 .5rem}.stageKey span{display:flex;gap:.32rem;align-items:center;border:1px solid var(--rule);border-radius:7px;padding:.22rem .4rem;font-size:.9rem;font-weight:700}
+.activityModel{margin:.4rem 0 .75rem;color:var(--accent)}.activityModel a{color:inherit;font-weight:760}
+.routeHelp{font-size:.91rem;color:var(--sub);margin:.2rem 0 .45rem}
+.routeStatus{margin:.4rem 0 .55rem;background:#fff3d7;border:1px solid #d8b686;border-radius:.55rem;padding:.52rem .65rem;color:#51390c;font-weight:710}
+.routeStatus button{margin:.3rem 0 0}
+.flagReview #flagList{display:flex;flex-wrap:wrap;gap:.42rem;margin-top:.4rem}.flagReview #flagList button{flex-direction:column;align-items:flex-start}
+.flagButton[aria-pressed=true],.numbers .flagged{background:#fff1d5;border-color:#ba822a;color:#593705}
+.flagNote{font-size:.92rem;color:#644811}.flagLine{margin-top:.56rem}
+.lessonStages button[aria-disabled=true],.numbers button[aria-disabled=true]{border-style:dashed;background:#f2f5f9;color:#4b607b}
+.checkField{margin:0;padding:0;border:0;min-width:0}.checkField:disabled{opacity:.65}
+.lockedNote{font-size:.93rem;color:#6d4a11;font-weight:750}
+.options.exitGrid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:20rem;gap:.3rem}
+.exitGrid label{justify-content:center;text-align:center;padding:.24rem;gap:.18rem;font-family:ui-monospace,monospace}.exitGrid input{flex:none;width:1rem}
+@media(max-width:760px){.lessonStages{grid-template-columns:repeat(2,minmax(0,1fr))}.ksu{grid-template-columns:1fr}.demoFrame{height:850px}}
+@media(max-width:410px){.classroom form{grid-template-columns:1fr}.classroom .teacherLink{margin-left:0}.lessonStages .zh{font-size:.75rem}.lessonStages button{font-size:.88rem}}
