@@ -19,23 +19,39 @@ const prefs=Object.assign({lang:false,sound:false,theme:'paper',motion:false},lo
 function configure(){document.body.className=[prefs.lang?'bilingual':'',prefs.theme,prefs.motion?'motion':''].join(' ');
   $('lang').setAttribute('aria-pressed',prefs.lang);$('sound').setAttribute('aria-pressed',prefs.sound);$('sound').textContent=prefs.sound?'Sound on':'Sound off';store(key+'prefs',prefs);}
 const groupKey=card=>card.group+card.i;
-const coreA=[1,2,5,7,13,15],coreB=[2,5,9];
 const stages=[
  ['Starter','热身','start'],['Types of Learning','学习目标','ksu'],['Typing 1','打字一','type1'],
  ['Main Task 1','任务一','a1'],['Typing 2','打字二','type2'],['Main Task 2','任务二','b2'],
  ['Pit Stop','小检查','pit'],['Extension','拓展','extend'],['Plenary','总结','end'],['Games','游戏','games']
 ];
-const route=['start','s1','s2','s3','ksu','type1',...coreA.map(i=>'a'+i),'type2','model',...coreB.map(i=>'b'+i),'pit','extend','end','games'];
-const optional={};for(const c of [...D.a,...D.b,...D.x])optional[groupKey(c)]=c;
+const firstSteps=['start','s1','s2','s3','ksu','type1'];
+const lastSteps=['pit','extend','end','games'];
+const route=[...firstSteps,...D.a.map(groupKey),'type2','model',...D.b.map(groupKey),...lastSteps];
+const oldRoute=[...firstSteps,'a1','a2','a5','a7','a13','a15','type2','model','b2','b5','b9',...lastSteps];
+const cards=Object.fromEntries([...D.a,...D.b,...D.x].map(c=>[groupKey(c),c]));
 const scope=id=>id==='start'||id[0]==='s'?0:id==='ksu'?1:id==='type1'?2:id[0]==='a'?3:id==='type2'?4:id==='model'||id[0]==='b'?5:id==='pit'?6:id==='extend'||id[0]==='x'?7:id==='end'?8:9;
+const reviewed=s=>s?.status==='good'||s?.status==='supported';
+function stepReady(id){
+ const s=p.cards[id];
+ if(cards[id]||/^s[1-3]$/.test(id)||id==='pit')return reviewed(s);
+ if(id==='end')return Boolean(s?.prediction?.trim()&&s?.reflect?.trim()&&s?.run);
+ return true;
+}
+function unlockedThrough(){
+ const pending=route.findIndex(id=>!stepReady(id));
+ return Math.min(p.furthest,pending===-1?route.length-1:pending);
+}
+const indexOfStep=id=>Math.max(0,route.indexOf(id));
 const get=()=>p?.cards[active]||{};
 function record(values){if(!p)return; p.cards[active]={...get(),...values};save()}
-function save(){if(!p)return; noStore=!store(key+p.id,p);
+function save(){if(!p)return; p.step=route[p.at];p.reached=route[p.furthest];noStore=!store(key+p.id,p);
   $('save').textContent=noStore?(prefs.lang?'Autosave unavailable · 请勿关闭网页':'Autosave unavailable on this browser'):(prefs.lang?'Saved on this device · 已保存在本机':'Saved on this device');}
 function start(name,form){
  const id='pupil:'+name.toLocaleLowerCase()+'\x1f'+form.toLocaleLowerCase();
  p=Object.assign({id,name,form,at:0,furthest:0,cards:{}},load(key+id)||{});
- p.name=name;p.form=form;p.at=Math.min(Math.max(p.at||0,0),route.length-1);extra='';session++;
+ const savedAt=indexOfStep(p.step??oldRoute[p.at]);
+ p.name=name;p.form=form;p.furthest=Math.max(savedAt,indexOfStep(p.reached??oldRoute[p.furthest]));
+ p.at=Math.min(savedAt,unlockedThrough());extra='';session++;
  $('entry').hidden=true;$('lesson').hidden=false;$('pupil').textContent=p.name+' · '+p.form;render();save();
 }
 $('start').addEventListener('submit',e=>{e.preventDefault();let name=clean($('student').value),form=clean($('year').value);if(!name||!form){(name?$('year'):$('student')).focus();return}start(name,form)});
@@ -98,20 +114,34 @@ function feedback(state,en,cn,actions=''){
 const btnCheck=()=>btn(say('Check my answer','检查答案'),'check','primary');
 const showHelp=()=>btn(say('Show a hint','显示提示'),'hint');
 function gateMessage(en,cn){return '<div class="notice" id="gate" hidden tabindex="-1"><strong>'+say('Try this before continuing','继续前请先试一试')+'</strong>'+say(en,cn)+'</div>';}
+function nextLabel(id){
+ if(/^([ab])\d+$/.test(id)){
+   const c=cards[id],total=D[c.group].length;
+   if(c.i<total)return say('Next challenge','下一道挑战');
+   return c.group==='a'?say('Go to Typing Round 2','进入第二轮打字'):say('Go to the Pit Stop','进入学习小检查');
+ }
+ if(id==='model')return say('Start Main Task 2','开始任务二');
+ if(id==='type1')return say('Start Main Task 1','开始任务一');
+ if(id==='type2')return say('See the worked example','查看完整示例');
+ if(id==='extend')return say('Go to plenary','进入总结');
+ if(id==='end')return say('Open game practice','进入游戏练习');
+ return say('Continue','继续');
+}
 function statuses(){
- const max=Math.max(p.at,p.furthest), idx=p.at, si=scope(active);
+ const max=unlockedThrough(), idx=p.at, si=scope(active),c=cards[active];
  $('road').innerHTML=stages.map(([en,cn,dest],i)=>{
    const there=route.indexOf(dest),allowed=there<=max;
-   return '<button type="button" data-action="jump" data-val="'+there+'" aria-current="'+(i===si)+'" class="'+(there<max?'done':'')+'" title="'+esc(en+' / '+cn+(allowed?'':' · do the current card first'))+'" '+(!allowed?'aria-disabled="true"':'')+'>'+esc(en)+(there<max?' <span aria-hidden="true">✓</span>':'')+'</button>';
+   const complete=scope(route[max])>i;
+   return '<button type="button" data-action="jump" data-val="'+there+'" aria-current="'+(i===si)+'" class="'+(complete?'done':'')+'" title="'+esc(en+' / '+cn+(allowed?'':' · do the earlier steps first'))+'" '+(!allowed?'aria-disabled="true"':'')+'>'+esc(en)+(complete?' <span aria-hidden="true">✓</span>':'')+'</button>';
  }).join('');
  const percent=Math.round(max/(route.length-1)*100);$('progress').querySelector('i').style.width=percent+'%';$('progress').setAttribute('aria-valuenow',percent);
- $('where').textContent=extra?'Extra challenge · '+stages[si][0]:stages[si][0]+' · '+(idx+1)+' / '+route.length;
+ $('where').innerHTML=extra?say('Optional extension','可选拓展'):c&&c.group!=='x'?say(stages[si][0]+' · Challenge '+c.i+' of '+D[c.group].length,'任务'+(c.group==='a'?'一':'二')+' · 第 '+c.i+' / '+D[c.group].length+' 道挑战'):say(stages[si][0]+' · Step '+(idx+1)+' of '+route.length,stages[si][1]+' · 第 '+(idx+1)+' / '+route.length+' 步');
  $('back').disabled=idx===0&&!extra;$('next').hidden=active==='games';
- $('next').innerHTML=extra?say('Return to class route','返回课堂路线'):active==='extend'?say('Go to plenary','进入总结'):active==='end'?say('Open game practice','进入游戏练习'):say('Continue','继续');
+ $('next').innerHTML=extra?say('Return to extension','返回拓展'):nextLabel(active);
 }
-function move(n,{scroll=true}={}){save();extra='';p.at=n;p.furthest=Math.max(p.furthest,n);resetClock();render();save();if(scroll)reposition()}
+function move(n,{scroll=true}={}){if(!route[n])return;extra='';p.at=n;p.furthest=Math.max(p.furthest,n);resetClock();render();save();if(scroll)reposition()}
 function reposition(){$('panel').focus({preventScroll:true});$('panel').scrollIntoView({block:'start',behavior:'instant'})}
-function openExtra(id){if(!optional[id])return;save();extra=id;resetClock();render();reposition()}
+function openExtra(id){if(active!=='extend'||cards[id]?.group!=='x')return;save();extra=id;resetClock();render();reposition()}
 function render(){
  if(!p)return;
  active=extra||route[p.at];let html='',c=currentCard();
@@ -128,7 +158,7 @@ function render(){
 function currentCard(){
  if(/^s[1-3]$/.test(active))return {...D.starter[+active[1]-1],title:'Starter check '+active[1],group:'s',i:+active[1]};
  if(active==='pit')return pit;
- return optional[active];
+ return cards[active];
 }
 const pit={type:'mcq',i:1,group:'pit',title:'It runs, but is it right?',read:'The sign should read Team: Falcons. It says Team: team instead. Both items in the print instruction have quotes, but only one is meant to be a fixed label.',readZh:'招牌应显示 Team: Falcons，却显示 Team: team。print 中两项都有引号，但只有一项是固定标签。',en:'Which pair of quotes should come off?',promptZh:'应该去掉哪一对引号？',qcode:'team = "Falcons"\nprint("Team:", "team")',choices:['Quotes around "Team:" / Team: 旁的引号','Quotes around "team" / team 旁的引号','Both pairs of quotes / 两对都去掉'],key:1,why:'Keep "Team:" as fixed text. Change "team" to team so Python looks up Falcons.',whyZh:'保留 "Team:" 作为固定文字。把 "team" 改为 team，Python 才会查到 Falcons。'};
 function opening(){return top('The badge that says nothing','没有输出的徽章','STARTER · THINK, PAIR, SHARE')+'<div class="layout"><div>'+block('reading',say('WAGBA','学习目标'),'We are getting better at reading Python, spotting what’s missing and using variables and print() to make a badge.','我们正在练习读懂 Python、找出缺少的部分，并用变量和 print() 制作徽章。')+goal('Think quietly for 30 seconds. Talk to the person next to you for 45 seconds. One person points; the other explains.','先独立想 30 秒，再与旁边的同学讨论 45 秒。一人指代码，一人解释。')+'<ol><li>'+say('Think: What is the name and what is the value?','想一想：变量名是什么？值是什么？')+'</li><li>'+say('Pair: Is blank Output proof that the code failed?','同桌讨论：没有输出就说明程序出错了吗？')+'</li><li>'+say('Share: Which line would show the value without displaying the word badge?','分享：哪一行能显示保存的值，而不是单词 badge？')+'</li></ol>'+detail(say('Reveal after the discussion','讨论后看答案'),pre('badge = "Gold"\nprint(badge)')+'<p>'+say('The first line stores Gold. The second displays it.','第一行保存 Gold，第二行显示 Gold。')+'</p>')+'</div>'+img('01-equal-sign.png','badge = “Gold” stores a value. With no print line, Output is empty.')+'</div>'}
@@ -139,16 +169,15 @@ function ksu(){return top('Types of Learning','学习类型','KNOW · DO · EXPL
  ].map(([t,tc,en,cn])=>block('kbox',say(t,tc),en,cn)).join('')+'</div>'+goal('Point to the line that stores a value and the line that displays it. Predict what happens if Gold changes to Silver.','指出保存值和显示值的两行代码。预测把 Gold 改成 Silver 会发生什么。')}
 const visuals={1:['01-equal-sign.png','The right side is the value. The left side is the variable name.'],2:['01-equal-sign.png','The equal sign stores a value.'],3:['05-print-and-arguments.png','print displays the items you give it.'],4:['03-speech-marks.png','Quoted text is printed exactly; a variable name is looked up.'],5:['03-speech-marks.png','print("badge") and print(badge) give different outputs.'],6:['03-speech-marks.png','Quotes show what is literal text.'],7:['04-round-brackets.png','The outer brackets hold the items; inner quotes mark text.'],8:['02-variable-name.png','The same variable name appears in both lines.'],13:['05-print-and-arguments.png','A comma separates the label and variable.'],14:['05-print-and-arguments.png','A comma separates arguments and is not printed.']};
 const typeNames={predict:['Predict and run','预测并运行'],fill:['Fill the blank','填空'],mcq:['Choose one','选择题'],parsons:['Put the lines in order','代码排序'],code:['Write and run Python','编写并运行 Python']};
-function deck(group){
- let cards=D[group].map(c=>'<li><span><b>'+String(c.i).padStart(2,'0')+' · '+esc(c.title)+'</b><br><span class="fine">'+esc(typeNames[c.type][0])+(p.cards[groupKey(c)]?.status?' · '+({'good':'Checked','supported':'With support'}[p.cards[groupKey(c)].status]||'In progress'):'')+'</span></span>'+btn(say('Open','打开'),'extra','','data-val="'+groupKey(c)+'" aria-label="Open '+esc(c.title)+'"')+'</li>').join('');
- return '<ol class="bank">'+cards+'</ol>';
+function extensionDeck(){
+ return '<ol class="bank">'+D.x.map(c=>'<li><span><b>'+String(c.i).padStart(2,'0')+' · '+esc(c.title)+'</b><br><span class="fine">'+esc(typeNames[c.type][0])+(p.cards[groupKey(c)]?.status?' · '+({'good':'Checked','supported':'With support'}[p.cards[groupKey(c)].status]||'In progress'):'')+'</span></span>'+btn(say('Open','打开'),'extra','','data-val="'+groupKey(c)+'" aria-label="Open '+esc(c.title)+'"')+'</li>').join('')+'</ol>';
 }
 function worked(){return top('One edit changes the room','只改房间号','MAIN TASK 2 · WORKED EXAMPLE')+'<div class="layout"><div>'+goal('Read the editor, then compare the two outputs. Only the room number changed. Your own challenge will show the target output, not the finished code.','先读编辑器，再比较两次输出。只有房间号变了。你的挑战会显示目标输出，不直接给完整代码。')+detail(say('What should I look for?','应该看哪里？'),'<p>'+say('Find room = 12. Imagine changing 12 to 18. Track that value down to print("Room:", room).','找到 room = 12，想象把 12 改成 18，再沿着变量名找到 print("Room:", room)。')+'</p>')+'</div>'+img('08-working-badge.png','Club Chess stays the same; Room 12 becomes Room 18.')+'</div>'}
-function extension(){return top('Badge repair shop','徽章维修铺','EXTENSION · PICK A CHALLENGE')+goal('Choose a challenge you can start. Read its prerequisite, build the program, then compare your Output with the example. Or go to the plenary when the teacher calls time.','挑一个你可以开始的挑战。先读前置技能，再写程序、对照示例。老师提醒时间到时，进入总结。')+deck('x')}
+function extension(){return top('Badge repair shop','徽章维修铺','OPTIONAL EXTENSION · PICK A CHALLENGE')+goal('Choose a challenge you can start. Read its prerequisite, build the program, then compare your Output with the example. Or go to the plenary when the teacher calls time.','挑一个你可以开始的挑战。先读前置技能，再写程序、对照示例。老师提醒时间到时，进入总结。')+extensionDeck()}
 function challenge(c){
  const s=get(),g=c.group, group=g==='a'?'Main Task 1':g==='b'?'Main Task 2':g==='x'?'Extension':g==='pit'?'Learning Pit Stop':'Starter';
  const titleCN=g==='pit'?'程序能运行，结果对吗？':g==='s'?'热身检查 '+c.i:typeNames[c.type][1]+' '+c.i;
- let html=top(c.title,titleCN,group+' · '+typeNames[c.type][0]+(g==='a'||g==='b'||g==='x'?' · '+String(c.i).padStart(2,'0'):''));
+ let html=top(c.title,titleCN,group+(g==='a'||g==='b'?' · Challenge '+c.i+' of '+D[g].length:g==='x'?' · '+c.i:'')+' · '+typeNames[c.type][0]);
  if(c.requires){let [en,cn]=c.requires.split(' / ');html+=block('notice',say('Before you start','开始前'),en,cn)}
  const reading=c.read?block('reading',say('Read first','先读一读'),c.read,c.readZh):'';
  if(visuals[c.i]&&g==='a'){
@@ -192,7 +221,6 @@ function challenge(c){
  }
  let ge=c.type==='code'?['Type or edit your Python, then press Run. If you get stuck, use the feedback below Output.','输入或修改代码，再点 Run。卡住时看输出区下方的提示。']:c.type==='parsons'?['Place every line and press Check my answer.','放好每行代码，再点检查答案。']:c.type==='fill'?['Put an answer in the blank and press Check my answer.','先填空，再点检查答案。']:c.type==='predict'?['Pick a prediction, run both versions and compare.','先选预测，运行两个版本并比较。']:['Select an answer and press Check my answer.','选择答案，再点检查答案。'];
  html+=gateMessage(...ge);
- if((g==='a'||g==='b')&&!extra)html+=detail(say(g==='a'?'More Main Task 1 challenges (20)':'More Main Task 2 challenges (15)',g==='a'?'任务一题库（20 道）':'任务二题库（15 道）'),'<p>'+say('Extra practice. Return to the class route when done.','额外练习。结束后返回课堂路线。')+'</p>'+deck(g));
  return html;
 }
 function bench(src,out,error){return '<div class="workbench"><div><label for="editor">'+say('Python editor','Python 编辑器')+'</label><textarea id="editor" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editorhint">'+esc(src)+'</textarea><span id="editorhint" class="fine">'+say('Type on the left. Run and look right.','左边写代码，运行后看右边。')+'</span><div class="chips">'+['=','"',"'",'(',')',',','_'].map((x,i)=>btn(esc(x),'punct','','data-val="'+i+'" title="Type '+esc(x)+'"')).join('')+'</div><div class="row">'+btn(say('Run Python','运行 Python'),'run','primary','id="run"')+'</div></div><div><h3 class="outputhead">'+say('Output','输出')+'</h3><pre id="output" class="dark" aria-live="polite">'+esc(out??'')+'</pre><p class="fine" id="outnote">'+(error?say('A Python error is shown above.','上面显示了 Python 错误。'):out===''?say('The code ran but displayed nothing.','代码已运行，但没有显示内容。'):say('Your program’s result appears here.','程序结果显示在这里。'))+'</p></div></div>'}
@@ -210,7 +238,7 @@ function cardFeedback(c,s){
  if(s.revealed&&c.type==='code'&&c.group==='x')actions+=block('notice',say('Try this plan','试试这个思路'),'Write the starting values first. Add one print at a time and run after each change. Compare line 1 before checking later lines.','先写初始值；每次加一条 print 并运行。先核对第一行，再检查后面的行。');
  return feedback(tone,en,cn,actions);
 }
-function fb(tone,en,cn,more={}){record({fb:{tone,en,cn},...more});const el=$('feedback'),c=currentCard();if(el&&c)el.innerHTML=cardFeedback(c,get());}
+function fb(tone,en,cn,more={}){record({fb:{tone,en,cn},...more});const el=$('feedback'),c=currentCard();if(el&&c)el.innerHTML=cardFeedback(c,get());if(Object.hasOwn(more,'status'))statuses();}
 const handy=(c,ok)=>[c.why||(ok?'You matched the output.':'Compare the output with the target.'),c.whyZh||(ok?'输出与目标一致。':'把输出和目标逐行比较。')];
 function check(c){
  let s=get(),ok=false,answer;
@@ -420,9 +448,7 @@ function printRecord(){
 function confirmProceed(){
  if(extra){extra='';resetClock();render();reposition();return}
  if(active==='games')return;
- const c=currentCard(),s=get();
- if(c&&!(s.status==='good'||s.status==='supported')){focusGoal();return}
- if(active==='end'&&(!s.prediction?.trim()||!s.reflect?.trim()||!s.run)){focusGoal();return}
+ if(!stepReady(active)){focusGoal();return}
  move(p.at+1);
 }
 $('next').onclick=confirmProceed;
@@ -448,7 +474,7 @@ document.addEventListener('click',async e=>{
  if(action==='theme'){prefs.theme=v;configure();for(const n of $('dialogbody').querySelectorAll('[data-action=theme]'))n.setAttribute('aria-pressed',n===b);return}
  if(!p)return;const s=get(),c=currentCard();
  if(action==='jump'){
-   if(i>p.furthest){if($('gate'))focusGoal();else $('next').focus();return;}
+   if(i>unlockedThrough()){if($('gate')&&!stepReady(active))focusGoal();else $('next').focus();return;}
    move(i);return;
  }
  if(action==='extra'){openExtra(v);return}
@@ -463,7 +489,7 @@ document.addEventListener('click',async e=>{
  }
  if(action==='hint'){const [en,cn]=handy(c,false);fb(s.fb?.tone==='retry'?'retry':'info',en,cn);return}
  if(action==='reveal'){record({revealed:true});$('feedback').innerHTML=cardFeedback(c,get());return}
- if(action==='support'){record({status:'supported',fb:{tone:'supported',en:'Keep this explanation in mind on the next card.',cn:'在下一张卡片试着用这条提示。'}});if(c.group==='pit')render();else $('feedback').innerHTML=cardFeedback(c,get());$('gate').hidden=true;$('next').focus();return}
+ if(action==='support'){record({status:'supported',fb:{tone:'supported',en:'Keep this explanation in mind on the next card.',cn:'在下一张卡片试着用这条提示。'}});if(c.group==='pit')render();else {$('feedback').innerHTML=cardFeedback(c,get());statuses();}$('gate').hidden=true;$('next').focus();return}
  if(action==='predrun'){
    if(s.pick==null){focusGoal();return}
    record({predRan:true,answer:['Gold','badge','No output'][s.pick],fb:{tone:s.pick===2?'good':'retry',en:'The first run displayed nothing. It only stored Gold.',cn:'第一次运行没有输出；只保存了 Gold。'}});render({keep:true});return;
