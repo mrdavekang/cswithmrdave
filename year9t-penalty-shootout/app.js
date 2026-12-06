@@ -162,7 +162,7 @@ $('#work').addEventListener('click',e=>{
  else if(b.id==='next'&&isPassed()){if(state.at===last){state.finished=true;persist();render()}else navigate(state.at+1)}
  else if(b.hasAttribute('data-back'))navigate(state.at-1);
  else if(b.hasAttribute('data-pic')){picture=Number(b.dataset.pic);showShot()}
- else if(b.hasAttribute('data-zoom')){const diagram=b.dataset.zoom==='diagram';$('#zoomImage').src=diagram?'assets/images/coordinates.png':$('#shot').src;$('#zoomImage').alt=diagram?'Coordinate diagram / 坐标图':$('#shot').alt;$('#zoom').showModal()}
+ else if(b.hasAttribute('data-zoom')){const diagram=b.dataset.zoom==='diagram';const image=b.dataset.zoom==='recall'?$('#recallShot'):$('#shot');$('#zoomImage').src=diagram?'assets/images/coordinates.png':image.src;$('#zoomImage').alt=diagram?'Coordinate diagram / 坐标图':image.alt;$('#zoom').showModal()}
  else if(b.hasAttribute('data-reset')&&confirm('Reset this guide on this device? Your MakeCode files stay saved.\n要重置此设备的指南进度吗？MakeCode 文件会保留。')){let zh=state.zh;state=fresh();state.zh=zh;navigate(0)}
 });
 $('#work').addEventListener('input',e=>{if(e.target.id==='exitNote'&&!isPassed()){state.answers[state.at]=e.target.value;persist()}});
