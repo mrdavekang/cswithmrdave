@@ -1,0 +1,60 @@
+// Recall the events and LED sequences from the first animation lesson.
+function animationRecall() {
+  const block = pair;
+  const mcq = (title, example, ask, options, answer, hint) => ({
+    stage: 0, kind: 'recall', title, example, ask, hint, ...choice(options, answer)
+  });
+  const questions = [
+    mcq(pair('Count the button presses','数一数按键次数'),
+      [block('on start → show a heart','启动 → 显示爱心'), block('on button A pressed → show a smile','按 A → 显示笑脸')],
+      pair('You restart once, then press A twice. Which event runs twice?','你重启一次，再按两次 A。哪个事件运行两次？'),
+      [pair('on start','当启动时'), pair('on button A pressed','当按钮 A 被按下时'), pair('Both events','两个事件')], 1,
+      pair('Each press starts the A stack again. Restarting the simulator starts the on start stack.','每按一次 A，A 事件里的积木就执行一次。重启模拟器才会再次执行启动积木。')),
+    mcq(pair('Start a countdown','让倒计时自动开始'),
+      [block('show leds · 3','显示 LED 图案 · 3'),block('show leds · 2','显示 LED 图案 · 2'),block('show leds · 1','显示 LED 图案 · 1')],
+      pair('Which block should hold these three pictures so the countdown plays once as soon as the simulator starts?','把这三幅图放在哪块积木里，才能让模拟器启动时自动播放一次倒计时？'),
+      [pair('forever','无限循环'),pair('on button A pressed','当按钮 A 被按下时'),pair('on start','当启动时')], 2,
+      pair('The countdown should begin by itself and finish after one run.','倒计时应该自动开始，播完一次就结束。')),
+    mcq(pair('Draw one frame','画一帧图案'),
+      [block('Frame 1 · eyes open','第 1 帧 · 睁眼'), block('Frame 2 · one eye closed','第 2 帧 · 眨眼')],
+      pair('Which block lets you click individual squares to draw the second face?','哪块积木可以让你逐格点击，画出第二张脸？'),
+      [pair('show leds','显示 LED 图案'),pair('clear screen','清除屏幕'),pair('on start','当启动时')], 0,
+      pair('Look for the block with a five-by-five grid you can edit.','找一找带有 5 × 5 方格、可以自己绘图的积木。')),
+    mcq(pair('Read the frames in order','依次读出动画帧'),
+      [block('on button A pressed','当按钮 A 被按下时'),block('① show leds · small heart','① 显示 LED 图案 · 小爱心'),block('② show leds · medium heart','② 显示 LED 图案 · 中爱心'),block('③ show leds · large heart','③ 显示 LED 图案 · 大爱心')],
+      pair('You press A once. Which heart appears last?','你按一次 A。最后出现的是哪个爱心？'),
+      [pair('Small heart','小爱心'),pair('Medium heart','中爱心'),pair('Large heart','大爱心')], 2,
+      pair('Read the blocks inside the event from top to bottom.','从上到下读一遍事件里的积木。')),
+    mcq(pair('Hide the picture','隐藏图案'),
+      [block('on button B pressed → clear screen','按 B → 清除屏幕')],
+      pair('The animation has finished. What should you see just after you press B?','动画已经播完。按 B 后，你应该马上看到什么？'),
+      [pair('The LEDs all go dark.','所有 LED 灯都熄灭。'),pair('The first frame appears again.','再次出现第一帧。'),pair('The last frame stays lit.','最后一帧继续亮着。')], 0,
+      pair('Clear screen switches off the lights. Your blocks are still in the editor.','清除屏幕会熄灭 LED 灯。你的积木仍保留在编辑器中。')),
+    mcq(pair('Spot the loop','找出循环'),
+      [block('forever → show small heart → show large heart','无限循环 → 显示小爱心 → 显示大爱心')],
+      pair('You leave this program running without pressing a button. What will you see?','让程序一直运行，不按任何按钮。你会看到什么？'),
+      [pair('The hearts play once and stop.','爱心图案播放一次就停止。'),pair('The hearts keep changing size.','爱心图案不断变大、变小。'),pair('The first heart waits for A.','第一个爱心要等按 A 才会出现。')], 1,
+      pair('At the end of forever, the micro:bit goes back to the first block inside it.','运行到无限循环的末尾时，micro:bit 会回到里面的第一块积木。')),
+    mcq(pair('Make B respond','让 B 键有反应'),
+      [block('on button A pressed → show a heart','按 A → 显示爱心'),block('on button A pressed → clear screen','按 A → 清除屏幕')],
+      pair('B should hide the picture. What single edit should you make to the second event?','想让 B 键隐藏图案。第二个事件只需改哪一处？'),
+      [pair('Change its button from A to B.','把该事件的按钮从 A 改成 B。'),pair('Move clear screen into on start.','把清除屏幕移到启动事件里。'),pair('Replace clear screen with show leds.','把清除屏幕换成显示 LED 图案。')], 0,
+      pair('Look at the button named at the top of each event. Which one listens for B?','看看两个事件顶部写的是哪个按钮。现在哪个事件会响应 B？')),
+    mcq(pair('Make the tile move','让方块移动'),
+      [block('Frame 1 · two lights side by side in columns 1 and 2','第 1 帧 · 两盏灯左右相邻，位于第 1、2 列'),block('Frame 2 · another show leds block','第 2 帧 · 另一块显示 LED 图案积木')],
+      pair('Which second frame makes the same tile look as if it moved one square to the right?','哪种第二帧能让同一个方块看起来向右移动了一格？'),
+      [pair('Light columns 1 and 2 in the same row.','在同一行点亮第 1、2 列。'),pair('Light columns 1, 2 and 3 in the same row.','在同一行点亮第 1、2、3 列。'),pair('Light columns 2 and 3 in the same row.','在同一行点亮第 2、3 列。')], 2,
+      pair('Keep the same shape and rows. Change which columns light up.','保持形状和行不变，改变亮灯的列。')),
+    mcq(pair('Replay after clearing','清屏后重播'),
+      [block('on button A pressed → play the three frames','按 A → 播放三帧动画'), block('on button B pressed → clear screen','按 B → 清除屏幕')],
+      pair('You play the animation, wait for it to finish, then press B. How can you play it again?','你播放动画，等它结束后按 B。怎样可以再播一次？'),
+      [pair('Press B again.','再按一次 B。'),pair('Press A again.','再按一次 A。'),pair('Wait for clear screen to end.','等清除屏幕结束。')], 1,
+      pair('Clearing the LEDs leaves both button events ready to use again.','清屏后，两个按钮事件仍然可以再次触发。')),
+    {stage:0,kind:'recall',type:'reflection',title:pair('Explain one change','解释一处改动'),
+      example:[block('on start → show three blink frames','启动 → 依次显示三帧眨眼图案'),block('on button A pressed → empty','按 A → 里面还没有积木')],
+      ask:pair('Your blink plays when the simulator starts. You want it to play only when you press A. Which blocks would you move, and why would that work?','现在模拟器一启动就播放眨眼动画。你希望只在按 A 时播放。你会移动哪些积木？为什么这样改就可以？'),
+      hint:pair('I would move ___ from ___ into ___. Then the animation would start when ___.','我会把___从___移到___。这样，只有在___时，动画才会开始。'),
+      model:pair('I would move all three show leds blocks from on start into on button A pressed. Each press of A would play the blink.','我会把三块显示 LED 图案积木从启动事件移到按 A 的事件里。这样每按一次 A 就会播放眨眼动画。')}
+  ];
+  return questions.map((q,i)=>({...q,number:i+1}));
+}
