@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Year 7 Python workshop for variables, quotation marks and printing.">
+  <title>Badge Maker Studio · Python Signs &amp; Visitor Passes</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="vendor/skulpt.min.js"></script>
+  <script defer src="vendor/skulpt-stdlib.js"></script>
+  <script defer src="lesson.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#card">Skip to the lesson</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand"><span class="monogram" aria-hidden="true">B</span><span><strong>Badge Maker Studio</strong><small>YEAR 7 · PYTHON</small></span></div>
+      <div class="tools">
+        <button type="button" id="lang" aria-pressed="false">English + 中文</button>
+        <button type="button" id="theme">Appearance <span class="zh" lang="zh-Hans">外观</span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="entry" class="entry surface" aria-labelledby="welcome">
+      <div class="intro">
+        <p class="eyebrow">THE VISITOR PASS WORKSHOP <span class="zh" lang="zh-Hans">访客证工作室</span></p>
+        <h1 id="welcome">Store it.<br>Print it.<br><em>Change it.</em><span class="zh" lang="zh-Hans">保存、显示、改一改</span></h1>
+        <p>We are getting better at reading Python punctuation, using variables and explaining what <code>print()</code> will show.
+          <span class="zh" lang="zh-Hans">我们正在练习读懂 Python 符号、使用变量，并解释 print() 会显示什么。</span></p>
+        <figure class="welcome-art"><img src="assets/character-5.png" alt="" width="180" height="155"></figure>
+      </div>
+      <form id="start" class="profile">
+        <h2>Start or resume <span class="zh" lang="zh-Hans">开始或继续</span></h2>
+        <label for="student">School name <span class="zh" lang="zh-Hans">在校姓名</span></label>
+        <input id="student" required maxlength="80" autocomplete="off">
+        <label for="form">Class <span class="zh" lang="zh-Hans">班级</span></label>
+        <input id="form" value="Y7T" required maxlength="24" autocomplete="off">
+        <button class="primary">Start or resume lesson <span class="zh" lang="zh-Hans">开始或继续学习</span></button>
+        <p class="muted">Use the same name, class and browser to reopen saved work. Nothing is sent automatically.
+          <span class="zh" lang="zh-Hans">用同一姓名、班级和浏览器继续。网页不会自动提交。</span></p>
+        <p id="start-error" role="alert" hidden></p>
+      </form>
+    </section>
+    <section id="lesson" hidden>
+      <div class="profile-line"><span id="pupil"></span><span id="saved" role="status"></span><div class="tools"><button type="button" id="pdf">Save lesson PDF <span class="zh" lang="zh-Hans">保存课堂 PDF</span></button><button type="button" id="switch">Switch student <span class="zh" lang="zh-Hans">切换学生</span></button></div></div>
+      <nav id="stages" aria-label="Lesson stages"></nav>
+      <div class="meter"><progress id="progress" aria-label="Lesson progress"></progress><span id="position"></span></div>
+      <article id="card" class="surface" tabindex="-1"></article>
+      <nav class="controls" aria-label="Card controls">
+        <button type="button" id="back">Back <span class="zh" lang="zh-Hans">返回</span></button>
+        <span id="gate" role="status"></span>
+        <button type="button" id="next" class="primary">Continue</button>
+      </nav>
+    </section>
+  </main>
+  <dialog id="appearance" aria-labelledby="appearance-title">
+    <h2 id="appearance-title">Choose an appearance <span class="zh" lang="zh-Hans">选择外观</span></h2>
+    <div class="tools" id="themes">
+      <button type="button" data-theme-choice="paper">Paper <span class="zh" lang="zh-Hans">白纸</span></button>
+      <button type="button" data-theme-choice="ocean">Ocean <span class="zh" lang="zh-Hans">海洋</span></button>
+      <button type="button" data-theme-choice="peach">Apricot <span class="zh" lang="zh-Hans">杏色</span></button>
+      <button type="button" data-theme-choice="grove">Grove <span class="zh" lang="zh-Hans">花园</span></button>
+    </div>
+    <label class="motion"><input type="checkbox" id="moving"> Slow gradient movement <span class="zh" lang="zh-Hans">渐变背景缓慢移动</span></label>
+    <form method="dialog"><button class="primary">Close <span class="zh" lang="zh-Hans">关闭</span></button></form>
+  </dialog>
+  <section id="printout" hidden aria-label="Printable lesson record"></section>
+</body>
+</html>
