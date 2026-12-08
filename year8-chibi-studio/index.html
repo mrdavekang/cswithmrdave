@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chibi Colour Studio · Year 8</title>
+  <style>
+:root{color-scheme:light;--ink:#182b47;--muted:#475c79;--line:#cad6e8;--pale:#edf3fb;--accent:#294795;--white:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f1f5fb;color:var(--ink);font:17px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(1240px,100%);margin:auto;padding:28px clamp(13px,3vw,32px) 48px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:20px 24px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(118deg,#f7faff,#e5eefc)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.07;letter-spacing:-.045em}h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;letter-spacing:-.025em}h3{font-size:1.18rem;line-height:1.2}.intro{margin-top:.7rem;color:#324d70}.eyebrow{margin:0 0 .38rem;font-size:.76rem;font-weight:850;letter-spacing:.11em;color:#395f8a}.badge{flex:none;border:1px solid #b8ccec;border-radius:999px;background:#fff;padding:.35rem .75rem;font-weight:750;font-size:.84rem}
+.stages{display:flex;flex-wrap:wrap;gap:.45rem;padding:14px 0}.stages span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .73rem;font-weight:730;font-size:.88rem;color:var(--muted)}.stages [aria-current]{background:#223c78;color:white;border-color:#223c78}
+.card{padding:clamp(14px,2.15vw,22px);border:1px solid var(--line);border-radius:16px;background:#fff}.card p{margin:.45rem 0;color:var(--muted)}button,input,select{font:inherit;color:inherit}button,select{border:1px solid #a9b9d3;border-radius:9px;background:#fff;min-height:44px;padding:.43rem .67rem}button{cursor:pointer;font-weight:725}button:disabled{cursor:default;opacity:.44}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #b96600;outline-offset:2px}button:not(:disabled):hover{background:#e9f1ff}.primary,.primary:hover{background:var(--accent)!important;color:white;border-color:var(--accent)}button[aria-pressed=true]{border-color:#2b549c;background:#e1ecff;color:#163c83;box-shadow:inset 0 0 0 1px #2b549c}
+.choice-grid,.templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:.9rem 0}.choice-grid button,.template-choice{padding:1rem;text-align:left}.choice-grid strong,.choice-grid span,.template-choice span{display:block}.choice-grid strong{font-size:1.34rem}.choice-grid span{font-size:.9rem;color:var(--muted);margin-top:.2rem}#palette-config{margin:1.2rem 0 .7rem}#resume{margin-top:1rem}.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.44rem;margin:.7rem 0}.setup-swatch{border:1px solid var(--line);border-radius:9px;padding:.47rem;min-width:0;font-size:.87rem}.setup-swatch input{display:block;width:100%;height:42px;cursor:pointer;border:0;background:transparent;padding:0}.setup-swatch code{font-weight:800}.setup-swatch span{display:block;color:var(--muted);font-weight:700}.error{color:#9d2720!important;font-weight:700}.templates{grid-template-columns:repeat(3,minmax(0,1fr))}.template-choice canvas{width:100%;aspect-ratio:1;display:block;image-rendering:pixelated;margin:.55rem 0 .15rem;border:1px solid var(--line);border-radius:5px}.template-choice span{font-size:1.1rem}
+.studio-top,.section-head,.inline,.board-tools{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}.studio-top,.section-head{justify-content:space-between}.studio-top{margin:.32rem 0 .72rem}.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,1fr);align-items:start;gap:1rem}.side{display:grid;gap:.75rem}.board-card{position:sticky;top:.7rem}.board-tools{margin-bottom:.75rem}#board{display:block;width:100%;aspect-ratio:1;height:auto;touch-action:none;image-rendering:pixelated;outline:1px solid #97aecb;background:white;cursor:crosshair}.card p.small,.small{font-size:.87rem;color:var(--muted)}.coord{min-height:1.3em;font-variant-numeric:tabular-nums}.tools{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.55rem}.tools button{min-width:0}.swatch-button{display:grid;justify-items:center;gap:.13rem;padding:.3rem .22rem;min-width:0}.swatch-button span.swatch{background:var(--swatch);width:100%;min-height:25px;border:1px solid #879dbb;border-radius:5px}.swatch-button code{font-size:.84rem;font-weight:800}.swatch-button small{font-size:.66rem}#layer-list{margin:.65rem 0;padding:0;list-style:none;display:grid;gap:.4rem}.layer{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.28rem;align-items:center}.layer button{padding:.3rem .52rem}.layer .layer-select{display:flex;align-items:center;text-align:left;gap:.44rem;min-width:0}.layer-select span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layer canvas{width:26px;height:26px;image-rendering:pixelated;background:repeating-conic-gradient(#dce6f4 0% 25%,white 0% 50%) 0/8px 8px;border:1px solid #a0b4d2;border-radius:3px}.layer .compact{font-size:.78rem;min-width:58px}summary{font-size:.91rem;font-weight:780;cursor:pointer;color:#23539a}#rename-form{margin:.55rem 0}#rename-form label,.record label{font-size:.87rem;font-weight:760}.inline input{min-width:82px;width:clamp(100px,55%,245px);border:1px solid #a9b9d3;border-radius:8px;padding:.55rem;font-size:1rem}.layer-actions button,.record button{font-size:.86rem}.record output{display:block;min-height:3em;padding:.5rem .55rem;margin:.5rem 0;background:var(--pale);border:1px solid var(--line);border-radius:8px;font:.86rem/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mission{border-top:5px solid #5e51b2}.mission p:not(.eyebrow){max-width:66ch}.mission .progress{display:inline-block;margin:.6rem 0;padding:.44rem .7rem;border-radius:9px;background:#e1ecff;color:#223c78;font-weight:800}.mission details{border-top:1px solid var(--line);margin-top:.45rem;padding:.65rem 0 .15rem}.info-list{margin:.55rem 0 .8rem;padding-inline-start:1.35rem}.info-list li+li{margin-top:.35rem}.design-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:.65rem;margin:.8rem 0}.design-slot{display:grid;gap:.35rem;grid-template-rows:auto auto 1fr auto}.design-slot .eyebrow{margin:0}.design-slot.ready{border-color:#85baaa}.design-preview{display:grid;align-content:start;gap:.3rem}.design-preview canvas,.empty-preview{display:block;width:66px;height:66px;background-color:#f5f3fb;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated}.empty-preview{background-image:linear-gradient(#dfe2f1 1px,transparent 1px),linear-gradient(90deg,#dfe2f1 1px,transparent 1px);background-size:8px 8px}.design-slot .slot-status{font-size:.83rem;margin:0}.ready .slot-status{color:#125543;font-weight:780}.home-button{margin-top:.55rem}
+.grid-scroll{overflow-x:auto;padding:1px;min-width:0}.board-card{min-width:0}#board{min-width:294px;aspect-ratio:auto;outline:1px solid #97aecb}.pixel-row{display:grid;grid-template-columns:23px repeat(16,minmax(0,1fr))}.grid-axis{display:grid;place-items:center;min-height:23px;border-bottom:1px solid #bbcbe0;border-right:1px solid #bbcbe0;background:#edf3fb;color:#344c70;font-size:.68rem;font-weight:750;line-height:1}.pixel-cell{display:block;position:relative;aspect-ratio:1;min-width:0;min-height:0;margin:0;padding:0;border:0;border-right:1px solid #7385a29c;border-bottom:1px solid #7385a29c;border-radius:0;cursor:crosshair;background:var(--pixel,#fff);touch-action:none}.pixel-cell:not(:disabled):hover{background:var(--pixel,#fff)}.marked-row{box-shadow:inset 0 2px #a96100,inset 0 -2px #a96100}.pixel-cell.current-square,.pixel-cell:focus-visible{z-index:1;outline:2px solid #114fae;outline-offset:-2px;box-shadow:inset 0 0 0 3px #fff}.export{margin-top:.55rem}
+.handin{max-width:830px}.handin .notice{border-left:4px solid #a66c07;background:#fff4d6;color:#55380a;padding:.6rem .75rem}.file-list{padding:.6rem .8rem .6rem 1.75rem;background:var(--pale);border-radius:8px;font-family:ui-monospace,Menlo,monospace;font-size:.87rem;overflow-wrap:anywhere}.check-line{display:flex;gap:.55rem;align-items:center;min-height:44px;margin:.5rem 0 1rem;font-weight:730}.check-line input{width:21px;height:21px;flex:none}
+.grid-axis[role=rowheader]{min-height:0}
+.sample-gallery{margin-top:.75rem;padding-top:.9rem;border-top:5px solid #2c826e}.sample-gallery .eyebrow{color:#216454}.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:.8rem 0}.sample{min-width:0;align-content:start;display:grid;gap:.45rem;border:1px solid var(--line);border-radius:12px;padding:.8rem;background:#fafbff}.sample h4{font-size:1.05rem;line-height:1.25;margin:0}.sample-art{padding:.4rem;background:#fff;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center}.sample-art canvas{display:block;width:min(100%,128px);height:auto;aspect-ratio:1;image-rendering:pixelated}.sample .sample-mode{font-weight:800;color:#294795;margin:0}.sample .sample-explain p{font-size:.85rem;margin:.38rem 0}.sample-key{display:flex;flex-wrap:wrap;gap:.3rem;margin:.2rem 0 .45rem;padding:0;list-style:none}.sample-key li{display:grid;justify-items:center;gap:.1rem;font-size:.62rem;color:#2e4868;font-weight:800}.sample-swatch{display:block;width:1.2rem;height:.82rem;border:1px solid #8296b1;background:var(--sample-ink);border-radius:3px}.sample-jump{display:inline-block;color:#23438a;font-size:.9rem;font-weight:800;text-underline-offset:.19em}
+@media(max-width:735px){.samples{grid-template-columns:1fr}.sample{grid-template-columns:minmax(70px,112px) minmax(0,1fr);align-items:start}.sample h4{grid-column:1/-1}.sample .sample-explain p{margin:.12rem 0 .42rem}}
+@media(max-width:780px){.workspace{grid-template-columns:1fr}.board-card{position:static}.side{display:contents}#colour-panel{grid-row:1}.record{grid-column:1/-1}}@media(max-width:540px){body{font-size:16px}.head{padding:14px;flex-wrap:wrap}.stages span{font-size:.79rem;padding:.28rem .46rem}.choice-grid{gap:.4rem}.choice-grid button,.template-choice{padding:.55rem}.templates{gap:.4rem}.template-choice span{font-size:.8rem}.setup-swatch{padding:.3rem}.setup-swatch span{font-size:.77rem}.badge{font-size:.78rem}}
+
+</style>
+
+</head>
+<body>
+  <main>
+    <header class="head"><div><p class="eyebrow">YEAR 8 COMPUTING · PIXEL ART</p><h1>Chibi Colour Studio</h1><p class="intro">We are getting better at using binary codes to store and recreate a colour image.</p></div><span id="badge" class="badge" hidden></span></header>
+    <nav aria-label="Studio steps" class="stages"><span id="step0" aria-current="step">Designs</span><span id="step1">Palette</span><span id="step2">Template</span><span id="step3">Colour and code</span><span id="step4">Hand in</span><span id="step5">Minecraft</span></nav>
+    <section id="designs" aria-labelledby="designs-heading">
+      <div class="card mission"><p class="eyebrow">YOUR TASK</p><h2 id="designs-heading" tabindex="-1">Make three different chibi sprites</h2>
+        <p>Choose a palette, pick a 16 × 16 template, and colour it one grid square at a time. Save a PNG for each of your three designs. If you finish early, make up to two more.</p>
+        <p id="mission-progress" class="progress" role="status"></p>
+        <details open><summary>What a good design looks like</summary><ul class="info-list"><li>Give each chibi a different look: change the face, outfit or accessory. Add at least six visible coloured squares to each blank template.</li><li>Use the <strong>Colour</strong> layer for the main fill and <strong>Details</strong> for features. Keep the outline visible so your character is easy to read.</li><li>Use four colours for two-bit codes, or eight colours for three-bit codes. The background counts as a colour.</li></ul></details>
+        <details><summary>Safeguarding and classroom expectations</summary><ul class="info-list"><li>Make school-appropriate characters. Use your own design and don’t put full names, photos, contact details or passwords in the artwork.</li><li>Turn in your PNGs in the teacher’s Teams assignment only. Don’t post them to public sites or class chat.</li><li>Wait for your teacher before joining Minecraft. Use the school account and keep the session code inside the class.</li></ul></details>
+      </div>
+      <section class="card sample-gallery" aria-labelledby="samples-heading">
+        <div class="section-head">
+          <div><p class="eyebrow">LOOK BEFORE YOU START</p><h3 id="samples-heading">What a good one looks like</h3></div>
+          <button type="button" id="sample-grid-toggle" aria-pressed="false">Show pixel grid</button>
+        </div>
+        <p>These three chibis all fit on a <strong>16 × 16 grid</strong>. Borrow one idea from a sample, then make your own character.</p>
+        <div class="samples" id="samples"></div>
+        <a class="sample-jump" href="#design-slots">Ready? Go to your designs ↓</a>
+      </section>
+      <div id="design-slots" class="design-slots" aria-label="Your chibi designs"></div>
+      <div class="inline"><button type="button" class="primary" id="go-handin" disabled>Continue to Teams hand-in</button><span class="small" id="progress-hint">Save a PNG for each of Designs 1–3 first.</span></div>
+    </section>
+    <section class="card" id="setup" aria-labelledby="setup-heading" hidden>
+      <p class="eyebrow" id="setup-design"></p>
+      <h2 id="setup-heading" tabindex="-1">How many colours?</h2>
+      <p>Choose the number of colours first. The background counts as one.</p>
+      <div class="choice-grid" role="group" aria-label="Number of colours">
+        <button type="button" data-count="4" aria-pressed="false"><strong>4 colours</strong><span>2 bits per pixel · Core</span></button>
+        <button type="button" data-count="8" aria-pressed="false"><strong>8 colours</strong><span>3 bits per pixel · Stretch</span></button>
+      </div>
+      <div id="palette-config" hidden><h3>Choose your palette</h3><p>Use these colours as they are, or tap a swatch to change it.</p><div id="setup-swatches" class="swatches"></div><p id="palette-error" class="error" role="status" hidden></p><button type="button" class="primary" id="pick-template">Use this palette</button></div>
+      <button type="button" class="home-button" data-go="designs">Back to designs</button>
+    </section>
+    <section class="card" id="templates" aria-labelledby="template-heading" hidden>
+      <h2 id="template-heading" tabindex="-1">Pick a blank 16 × 16 chibi</h2>
+      <p>All three outlines have room for your own face, clothes and details.</p>
+      <div id="template-grid" class="templates"></div>
+      <button id="back-palette" type="button">Back to palette</button>
+    </section>
+    <section id="studio" aria-labelledby="studio-heading" hidden>
+      <div class="studio-top"><div><p id="studio-design" class="eyebrow">COLOUR AND CODE</p><h2 id="studio-heading" tabindex="-1">Your chibi</h2></div><div class="inline"><button data-go="designs" type="button">All designs</button><button id="new-design" type="button">Change template or palette</button></div></div>
+      <div class="workspace">
+        <section class="card board-card" aria-label="Your pixel canvas">
+          <div class="board-tools"><button type="button" id="undo" disabled>Undo</button><button type="button" id="redo" disabled>Redo</button><span class="badge">16 rows × 16 columns</span></div>
+          <div class="grid-scroll"><div id="board" role="grid" aria-label="Pixel canvas. Each square is one pixel. Use arrow keys to move and Enter or Space to apply the selected tool." aria-rowcount="17" aria-colcount="17" aria-describedby="coord"></div></div>
+          <p id="coord" class="coord">Tap a square to begin. Read the row first, then the column.</p>
+          <p id="status" class="small" role="status" aria-live="polite"></p>
+          <p class="small">Work stays on this browser. Download each finished PNG before leaving the device.</p>
+          <div class="inline export"><button type="button" class="primary" id="png">Download this design as PNG</button><button type="button" data-go="designs">View all designs</button></div>
+        </section>
+        <div class="side">
+          <section class="card" id="colour-panel" aria-labelledby="colouring-heading"><h3 id="colouring-heading">Colouring tools</h3>
+            <div id="tools" class="tools" role="group" aria-label="Colouring tools">
+              <button type="button" data-tool="pencil" aria-pressed="true">Pencil</button><button type="button" data-tool="fill" aria-pressed="false">Fill bucket</button>
+              <button type="button" data-tool="eraser" aria-pressed="false">Eraser</button><button type="button" data-tool="picker" aria-pressed="false">Eyedropper</button>
+            </div>
+            <p id="tool-help" class="small">Tap or drag to colour pixels on the selected layer.</p>
+            <div id="studio-swatches" class="swatches" role="group" aria-label="Colour key"></div>
+          </section>
+          <section class="card" aria-labelledby="layers-heading"><div class="section-head"><h3 id="layers-heading">Layers</h3><button type="button" id="add-layer">+ Add layer</button></div>
+            <p class="small">Top layers cover lower layers. Start on <strong>Colour</strong>; add eyes or accessories on <strong>Details</strong>.</p>
+            <ul id="layer-list" aria-label="Layers, top to bottom"></ul>
+            <details id="layer-options"><summary>More layer tools</summary><form id="rename-form"><label for="layer-name">Rename selected layer</label><div class="inline"><input id="layer-name" maxlength="24" required><button type="submit">Rename</button></div></form>
+              <div class="inline layer-actions" aria-label="Layer actions"><button type="button" data-action="up">Move up</button><button type="button" data-action="down">Move down</button><button type="button" data-action="duplicate">Duplicate</button><button type="button" data-action="merge">Merge down</button><button type="button" data-action="delete">Delete</button></div>
+              <p class="small">Merge down combines two visible, unlocked layers. Use Undo to bring them back.</p>
+            </details>
+          </section>
+          <section class="card record" aria-labelledby="share-heading"><h3 id="share-heading">Send a row</h3><p>Give your partner the colour key and the row’s code. Keep the picture hidden until they finish.</p><label for="row">Choose row</label> <select id="row"></select><output id="row-bits" for="row"></output><div class="inline"><button type="button" id="code">Download binary code (optional)</button></div></section>
+        </div>
+      </div>
+    </section>
+    <section class="card handin" id="handin" aria-labelledby="handin-heading" hidden>
+      <p class="eyebrow">SUBMIT YOUR WORK</p><h2 id="handin-heading" tabindex="-1">Turn in your PNGs in Teams</h2>
+      <ol class="info-list"><li>Open Teams with your school account. Go to your <strong>Year 8 Computer Science</strong> team, then <strong>Assignments</strong>.</li><li>Open the chibi assignment your teacher has set. Select <strong>Add work</strong> (or <strong>Attach</strong> on mobile) and choose each PNG from your Downloads or Files.</li><li>Check you attached <strong>three different PNGs</strong>, plus any extra designs you finished. Select <strong>Turn in</strong> and check that Teams shows <strong>Turned in</strong>.</li></ol>
+      <ul id="files-list" class="file-list" aria-label="PNG files to attach"></ul>
+      <p class="small">The studio does not send files to Teams or check your submission. If you can’t find the assignment or a PNG, ask your teacher. Don’t post files to the channel.</p>
+      <label class="check-line"><input type="checkbox" id="turned-in"> I checked that Teams says Turned in.</label>
+      <div class="inline"><button type="button" data-go="designs">Back to designs</button><button type="button" class="primary" id="go-minecraft" disabled>Read the Minecraft instructions</button></div>
+    </section>
+    <section class="card handin" id="minecraft" aria-labelledby="minecraft-heading" hidden>
+      <p class="eyebrow">NEXT ACTIVITY · TEACHER PERMISSION FIRST</p><h2 id="minecraft-heading" tabindex="-1">Join the Year 8 Minecraft world</h2>
+      <p class="notice"><strong>Wait for the teacher’s signal and live join code.</strong> The studio doesn’t open, host or join the world.</p>
+      <ol class="info-list"><li>Open <strong>Minecraft Education</strong> and sign in with your school Microsoft account.</li><li>Select <strong>Play</strong>, then <strong>Join World</strong>.</li><li>Choose the <strong>four pictures</strong> your teacher gives you, in the same order. Select <strong>Confirm</strong> and join the world your teacher names.</li><li>Stay at the starting area until your teacher explains where to build. If asked to recreate a sprite, use <strong>one block per pixel</strong> in your assigned area.</li></ol>
+      <h3>Keep our world safe</h3><ul class="info-list"><li>Join only the teacher’s session. Do not share the code with anyone outside the class or join an invite from someone you don’t know.</li><li>Keep chat kind and about the task. Don’t type personal details or passwords, and don’t share screenshots showing other pupils’ names.</li><li>Build only in your own area. Don’t break or change anyone else’s work. If something feels wrong, stop and tell your teacher.</li></ul>
+      <p class="small">Can’t connect? Check the picture order and ask your teacher if the world is open. Don’t switch to a public server.</p>
+      <div class="inline"><button type="button" data-go="handin">Back to hand-in</button><button type="button" data-go="designs">View your designs</button></div>
+    </section>
+    <noscript>Turn on JavaScript to use the studio. The printable blank templates also work on paper.</noscript>
+  </main>
+<script>
+(function (root) {
+  'use strict';
+  const size = 16;
+  // Each pair is an inclusive horizontal run, measured from column zero.
+  const make = (id, name, icon, runs) => {
+    if (runs.length !== size) throw Error('A chibi template needs exactly sixteen rows.');
+    const pixels = runs.flatMap(row => Array.from({length:size}, (_,x) => row.some(([l,r=l])=>x>=l&&x<=r)));
+    return Object.freeze({id, name, icon, pixels:Object.freeze(pixels)});
+  };
+  const templates = Object.freeze([
+    make('hoodie','Hoodie','01',[
+      [],[[5,10]],[[3,4],[11,12]],[[2],[13]],[[2],[13]],[[2],[13]],[[2],[13]],[[3],[12]],
+      [[4],[11]],[[5,10]],[[4],[11]],[[3],[6],[9],[12]],[[3],[6],[9],[12]],[[4,5],[10,11]],[[5],[7,8],[10]],[[5,6],[9,10]]
+    ]),
+    make('cat','Cat hoodie','02',[
+      [],[[2],[13]],[[2,3],[12,13]],[[2],[4,11],[13]],[[2],[13]],[[1],[14]],[[1],[14]],[[2],[13]],
+      [[3,4],[11,12]],[[5,10]],[[4],[11]],[[3],[7,8],[12]],[[3],[12]],[[4,5],[10,11]],[[5],[7,8],[10]],[[5,6],[9,10]]
+    ]),
+    make('astro','Astronaut','03',[
+      [[7,8]],[[7],[8]],[[4,11]],[[3],[12]],[[2],[5,10],[13]],[[2],[4],[11],[13]],[[2],[4],[11],[13]],[[2],[5,10],[13]],
+      [[3],[12]],[[4,11]],[[4],[11]],[[3],[6,9],[12]],[[3],[12]],[[4,5],[10,11]],[[5],[7,8],[10]],[[5,6],[9,10]]
+    ])
+  ]);
+  // Finished models use the same locked outlines and pixel sizes as the editor.
+  // Each run is [row, first column, last column, colour index], starting at zero.
+  const sample=(id,name,colours,description,notice,tryIt,runs)=>{
+    const template=templates.find(t=>t.id===id);
+    const palette=colours.map(([hex,label])=>Object.freeze({hex,label}));
+    const pixels=template.pixels.map(on=>on?1:0);
+    for(const [row,start,end,ink] of runs)for(let column=start;column<=end;column++){
+      const i=row*size+column;if(!template.pixels[i])pixels[i]=ink;
+    }
+    return Object.freeze({id,name,palette:Object.freeze(palette),description,notice,tryIt,pixels:Object.freeze(pixels)});
+  };
+  const samples=Object.freeze([
+    sample('hoodie','Sunshine Hoodie',
+      [['#fff5df','Cream background'],['#3b223b','Plum outline'],['#f8ae38','Golden yellow'],['#d94a62','Berry pink']],
+      'A warm yellow hoodie with a smiling face, pink cheeks and a tiny badge.',
+      'A flat yellow fill makes the hoodie easy to see. Just a few darker squares make the face.',
+      'Keep the hoodie shape. Try a sleepy face.',
+      [[2,5,10,2],[3,3,12,2],[4,3,3,2],[4,12,12,2],[5,3,3,2],[5,12,12,2],[6,3,3,2],[6,12,12,2],[7,4,4,2],[7,11,11,2],[8,5,10,2],
+       [5,5,5,1],[5,10,10,1],[6,4,4,3],[6,11,11,3],[6,6,6,1],[6,9,9,1],[7,7,8,1],
+       [10,5,10,2],[11,4,11,2],[12,4,11,2],[13,6,9,2],[14,6,6,3],[14,9,9,3],[12,8,8,3]]),
+    sample('cat','Mint-Ear Cat',
+      [['#f5efff','Lilac background'],['#382a59','Grape outline'],['#a582f5','Purple hoodie'],['#4ddbbb','Mint details']],
+      'A purple cat hoodie with mint ears, mint cheeks and a little cat mouth.',
+      'The same mint colour repeats in the ears and cheeks, so they look like part of one design.',
+      'Pick one accent colour and repeat it on a new accessory.',
+      [[3,3,3,3],[3,12,12,3],[4,3,12,2],[4,3,4,3],[4,11,12,3],[5,2,3,2],[5,12,13,2],[6,2,3,2],[6,12,13,2],[7,3,4,2],[7,11,12,2],[8,5,10,2],
+       [5,5,5,1],[5,10,10,1],[6,4,4,3],[6,11,11,3],[6,7,8,1],[7,6,6,1],[7,9,9,1],
+       [10,5,10,2],[11,4,11,2],[12,4,11,2],[13,6,9,2],[12,7,8,3],[14,6,6,3],[14,9,9,3]]),
+    sample('astro','Orbit Explorer',
+      [['#edf4ff','Sky background'],['#202746','Navy outline'],['#b1c5e8','Suit shadow'],['#666ce0','Deep visor'],['#4ce0d6','Visor stripe'],['#ffd35b','Gold light'],['#e66991','Pink badge'],['#fffdf5','Suit highlight']],
+      'An astronaut with a teal visor stripe, shaded suit and bright yellow antenna light.',
+      'The visor stripe and suit shadow add depth. The dark outline still makes the shape clear.',
+      'Try a stripe on a helmet or a two-tone visor.',
+      [[1,9,9,5],[3,4,11,7],[4,3,4,7],[4,11,12,2],[5,3,3,7],[5,5,10,3],[5,6,9,4],[5,12,12,2],[6,3,3,7],[6,5,10,3],[6,5,7,4],[6,12,12,2],
+       [7,3,4,7],[7,11,12,2],[8,4,11,7],[8,9,11,2],[10,5,10,7],[11,4,11,7],[12,4,11,7],[12,7,7,6],[12,8,8,5],[12,10,11,2],[13,6,9,2],[14,6,6,7],[14,9,9,7]])
+  ]);
+  const result=Object.freeze({size, templates, samples});
+  if (typeof module!=='undefined') module.exports=result;
+  else root.ChibiTemplates=result;
+})(globalThis);
+
+(() => {
+  'use strict';
+  const {size:N,templates,samples}=window.ChibiTemplates;
+  const storageKey='chibi-colour-studio.assignment.v2', legacyKey='chibi-colour-studio.local.v1', historyLimit=35, maxLayers=8;
+  const palettes={4:['#ffffff','#2874c1','#ffcb49','#be354b'],8:['#ffffff','#243754','#ffc778','#f07a8b','#49bdb6','#9670ce','#bd765a','#6a9bdc']};
+  const toolHelp={pencil:'Tap or drag to colour pixels on the selected layer.',fill:'Tap a blank area inside the line art. The bucket stops at a visible outline, even when it is on a separate layer.',eraser:'Erase pixels from the selected layer to reveal what is underneath.',picker:'Tap a pixel to pick its visible colour. Then the Pencil is ready to use.'};
+  const $=id=>document.getElementById(id);
+  const code=(i,palette)=>i.toString(2).padStart(palette.length===4?2:3,'0');
+  const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const snapshot=state=>JSON.parse(JSON.stringify(state));
+  const empty=()=>Array(N*N).fill(null);
+  let project=null, draftColours=null, activeSlot=0, selected=2, tool='pencil', showRow=false, storageUnavailable=false;
+  let history=[], future=[], dragging=null, cursor=null, cells=[];
+  const album={slots:Array(5).fill(null),turnedIn:false};
+  function valid(p){
+    return p&&[4,8].includes(p.palette?.length)&&p.palette.every(h=>/^#[0-9a-f]{6}$/i.test(h))&&Array.isArray(p.layers)&&p.layers.length>0&&p.layers.length<=maxLayers&&p.layers.every(l=>typeof l.id==='string'&&/^[a-z0-9-]+$/i.test(l.id)&&typeof l.name==='string'&&Array.isArray(l.cells)&&l.cells.length===N*N&&l.cells.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<p.palette.length)))&&p.layers.some(l=>l.id===p.active)&&templates.some(t=>t.id===p.template)&&Number.isInteger(p.seq)&&Number.isInteger(p.row)&&p.row>=0&&p.row<N;
+  }
+  try{
+    const saved=JSON.parse(localStorage.getItem(storageKey));
+    if(Array.isArray(saved?.slots)){
+      album.slots=album.slots.map((_,i)=>valid(saved.slots[i]?.project)?saved.slots[i]:null);
+      album.turnedIn=saved.turnedIn===true;
+    }else{
+      const earlier=JSON.parse(localStorage.getItem(legacyKey));if(valid(earlier))album.slots[0]={project:earlier,exported:null};
+    }
+  }catch{storageUnavailable=true;}
+  const bits=()=>project.palette.length===4?2:3;
+  function topIndex(i,p=project){for(let n=p.layers.length-1;n>=0;n--){const l=p.layers[n];if(l.visible&&l.cells[i]!==null)return n;}return -1;}
+  const visible=(i,p=project)=>{const index=topIndex(i,p);return index<0?0:p.layers[index].cells[i];};
+  const flat=(p=project)=>Array.from({length:N*N},(_,i)=>visible(i,p));
+  const fingerprint=p=>flat(p).map(i=>p.palette[i]).join('');
+  const pngReady=s=>Boolean(s?.exported&&s.exported.fingerprint===fingerprint(s.project));
+  const readyCount=()=>album.slots.slice(0,3).filter(pngReady).length;
+  const layer=()=>project.layers.find(l=>l.id===project.active);
+  const announce=msg=>{$('status').textContent=msg;};
+  const localWarning='This browser could not save your work locally. Keep this tab open and download each finished PNG.';
+  function persist(){try{localStorage.setItem(storageKey,JSON.stringify(album));storageUnavailable=false;}catch{storageUnavailable=true;announce(localWarning);}}
+  function store(){
+    const old=album.slots[activeSlot],wasReady=pngReady(old);
+    album.slots[activeSlot]={project:snapshot(project),exported:old?.exported??null};
+    if(wasReady&&!pngReady(album.slots[activeSlot]))album.turnedIn=false;
+    persist();
+  }
+  function showDesigns(){
+    const n=readyCount(),enabled=n===3,extra=album.slots.slice(3).filter(pngReady).length;
+    $('mission-progress').textContent=`${n} / 3 required PNGs ready${extra?` · ${extra} / 2 optional PNGs ready`:''}`;
+    $('go-handin').disabled=!enabled;
+    $('progress-hint').textContent=storageUnavailable?localWarning:enabled?'Your required designs are ready. Attach the PNGs in Teams.':'Save a PNG for each of Designs 1–3 first.';
+    $('design-slots').innerHTML=album.slots.map((s,i)=>{
+      const title=`Design ${i+1}`,optional=i>=3,locked=optional&&!enabled&&!s,ready=pngReady(s);
+      const name=s?templates.find(t=>t.id===s.project.template).name:'';
+      const status=locked?'Unlocks after Designs 1–3':ready?'PNG ready':s?.exported?'Needs a fresh PNG':s?'In progress':'Not started';
+      return `<article class="card design-slot ${ready?'ready':''}"><p class="eyebrow">${optional?'EXTENSION':'REQUIRED'}</p><h3>${title}</h3><div class="design-preview">${s?`<canvas width="96" height="96" data-preview="${i}" aria-hidden="true"></canvas>`:'<span class="empty-preview" aria-hidden="true"></span>'}<p class="slot-status">${status}${name?` · ${name}`:''}</p></div><button type="button" data-slot="${i}" aria-label="${s?'Open':'Start'} ${title}" ${locked?'disabled':''}>${s?'Open design':'Start design'}</button></article>`;
+    }).join('');
+    album.slots.forEach((s,i)=>{if(s)bitmap(document.querySelector(`[data-preview="${i}"]`),flat(s.project),s.project.palette);});
+  }
+  function showHandin(){
+    $('files-list').replaceChildren(...album.slots.flatMap((s,i)=>{
+      if(!pngReady(s))return [];
+      const li=document.createElement('li');li.textContent=`Design ${i+1}: ${s.exported.name}`;return [li];
+    }));
+    $('turned-in').checked=album.turnedIn;$('go-minecraft').disabled=!album.turnedIn;
+  }
+  function stage(n){
+    if(n>=4&&readyCount()!==3)n=0;
+    if(n===5&&!album.turnedIn)n=4;
+    const stages=['designs','setup','template','studio','handin','minecraft'];
+    stages.forEach((id,i)=>{$(i===2?'templates':id).hidden=i!==n;const tab=$('step'+i);if(i===n)tab.setAttribute('aria-current','step');else tab.removeAttribute('aria-current');});
+    if(n===0)showDesigns();
+    if(n===4)showHandin();
+    $('badge').hidden=n!==3;$(stages[n]+'-heading').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+  function beginPalette(){
+    draftColours=null;
+    $('setup-design').textContent=`DESIGN ${activeSlot+1}`;
+    $('palette-config').hidden=true;
+    document.querySelectorAll('[data-count]').forEach(el=>el.setAttribute('aria-pressed','false'));
+    stage(1);
+  }
+  function selectedCount(n){
+    draftColours=[...palettes[n]];
+    document.querySelectorAll('[data-count]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.count)===n)));
+    $('setup-swatches').innerHTML=draftColours.map((c,i)=>`<label class="setup-swatch"><code>${code(i,draftColours)}</code><input type="color" value="${c}" data-setup="${i}" aria-label="${i===0?'Background':i===1?'Outline':'Colour'} ${code(i,draftColours)}"><span>${i===0?'Background':i===1?'Outline':`Colour ${i+1}`}</span></label>`).join('');
+    $('palette-config').hidden=false;$('palette-error').hidden=true;
+  }
+  function bitmap(canvas,pixels,palette,lines=false){
+    const ctx=canvas.getContext('2d'),w=canvas.width/N;
+    ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;
+    pixels.forEach((p,i)=>{if(p!==null){ctx.fillStyle=palette[p];ctx.fillRect((i%N)*w,Math.floor(i/N)*w,w,w);}});
+    if(lines){ctx.beginPath();ctx.strokeStyle='#5b7291';ctx.globalAlpha=.35;ctx.lineWidth=1;for(let j=1;j<N;j++){const x=j*w+.5;ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.moveTo(0,x);ctx.lineTo(canvas.width,x);}ctx.stroke();ctx.globalAlpha=1;}
+    return ctx;
+  }
+  function showSamples(){
+    $('samples').innerHTML=samples.map(s=>{
+      const key=s.palette.map(({hex,label},i)=>`<li><span class="sample-swatch" style="--sample-ink:${hex}" aria-hidden="true"></span><code>${code(i,s.palette)}</code><span class="sr-only"> ${label}</span></li>`).join('');
+      const bitCount=s.palette.length===4?2:3;
+      return `<article class="sample">
+        <h4>${s.name}</h4>
+        <div class="sample-art"><canvas height="160" width="160" data-example="${s.id}" role="img" aria-label="${s.description}">${s.description}</canvas></div>
+        <div class="sample-explain"><p class="sample-mode">${s.palette.length} colours · ${bitCount} bits per pixel</p>
+        <ul class="sample-key" aria-label="Colour key">${key}</ul>
+        <p><strong>Notice:</strong> ${s.notice}</p><p><strong>Your turn:</strong> ${s.tryIt}</p></div>
+      </article>`;
+    }).join('');
+    function drawSamples(gridded){
+      for(const s of samples)bitmap(document.querySelector(`[data-example="${s.id}"]`),s.pixels,s.palette.map(c=>c.hex),gridded);
+    }
+    drawSamples(false);
+    $('sample-grid-toggle').addEventListener('click',e=>{
+      const show=e.currentTarget.getAttribute('aria-pressed')!=='true';
+      e.currentTarget.setAttribute('aria-pressed',String(show));
+      drawSamples(show);
+    });
+  }
+  function offerTemplates(){
+    if(new Set(draftColours).size!==draftColours.length){$('palette-error').textContent='Choose a different colour for each swatch so each code is distinct.';$('palette-error').hidden=false;return;}
+    $('template-grid').innerHTML=templates.map(t=>`<button type="button" class="template-choice" data-template="${t.id}"><span>${t.name}</span><canvas width="160" height="160" aria-hidden="true"></canvas></button>`).join('');
+    templates.forEach(t=>bitmap(document.querySelector(`[data-template="${t.id}"] canvas`),t.pixels.map(p=>p?1:0),draftColours,true));stage(2);
+  }
+  const makeLayer=(id,name,cells=empty(),locked=false)=>({id,name,cells,locked,visible:true});
+  function startNew(template){
+    if(album.slots[activeSlot]){
+      if(!confirm(`Replace Design ${activeSlot+1}? This starts that design from a new outline. Other designs and downloaded PNGs stay as they are.`))return;
+      album.slots[activeSlot]=null;album.turnedIn=false;
+    }
+    openStudio({template:template.id,palette:[...draftColours],layers:[makeLayer('base','Colour'),makeLayer('detail','Details'),makeLayer('line','Outline',template.pixels.map(p=>p?1:null),true)],active:'base',seq:0,row:0});
+  }
+  function openStudio(data){
+    project=snapshot(data);history=[];future=[];dragging=null;cursor=null;selected=2;showRow=false;tool='pencil';
+    $('badge').textContent=`${project.palette.length} colours · ${bits()} bits per pixel`;
+    $('studio-design').textContent=`DESIGN ${activeSlot+1} · ${activeSlot<3?'REQUIRED':'EXTENSION'}`;
+    $('studio-heading').textContent=`Your ${templates.find(t=>t.id===project.template).name.toLowerCase()}`;
+    $('coord').textContent='Tap a square to begin. Row first, then column.';
+    $('row').replaceChildren(...Array.from({length:N},(_,i)=>new Option(`Row ${i+1}`,i)));$('row').value=String(project.row);
+    $('studio-swatches').innerHTML=project.palette.map((c,i)=>`<button type="button" class="swatch-button" data-colour="${i}" title="${c}" aria-label="Code ${code(i,project.palette)}, ${i===0?'background':c}"><span class="swatch" style="--swatch:${c}" aria-hidden="true"></span><code>${code(i,project.palette)}</code>${i===0?'<small>Background</small>':''}</button>`).join('');
+    $('layer-options').open=false;paintTool();drawLayers();draw();stage(3);announce(`${layer().name} layer selected.`);store();
+  }
+  function paintTool(){
+    document.querySelectorAll('#tools [data-tool]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tool===tool)));
+    document.querySelectorAll('#studio-swatches [data-colour]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.colour)===selected)));
+    $('tool-help').textContent=toolHelp[tool];
+  }
+  function draw(){
+    const pixels=flat(),selectedSquare=cursor?cursor.y*N+cursor.x:0;
+    pixels.forEach((p,i)=>{
+      const c=cells[i],row=Math.floor(i/N);
+      if(c.dataset.ink!==project.palette[p]){c.dataset.ink=project.palette[p];c.style.setProperty('--pixel',project.palette[p]);}
+      const label=`Row ${row+1}, column ${i%N+1}, code ${code(p,project.palette)}`;
+      if(c.getAttribute('aria-label')!==label)c.setAttribute('aria-label',label);
+      c.tabIndex=i===selectedSquare?0:-1;
+      c.classList.toggle('marked-row',showRow&&row===project.row);
+      c.classList.toggle('current-square',Boolean(cursor)&&i===selectedSquare);
+    });
+    if(cursor)nowAt(cursor);
+    $('row-bits').textContent=pixels.slice(project.row*N,(project.row+1)*N).map(n=>code(n,project.palette)).join(' ');
+    $('undo').disabled=!history.length;$('redo').disabled=!future.length;
+  }
+  function drawLayers(focus){
+    const l=layer(),index=project.layers.indexOf(l),lower=project.layers[index-1],blockMerge=!lower||l.locked||lower.locked||!l.visible||!lower.visible;
+    $('layer-list').innerHTML=[...project.layers].reverse().map(item=>`<li class="layer">
+      <button type="button" class="layer-select" data-layer="${item.id}" aria-pressed="${item===l}"><canvas width="16" height="16" data-thumb="${item.id}" aria-hidden="true"></canvas><span>${safe(item.name)}</span></button>
+      <button type="button" class="compact" data-visible="${item.id}" aria-label="${item.visible?'Hide':'Show'} ${safe(item.name)}">${item.visible?'Hide':'Show'}</button>
+      <button type="button" class="compact" data-lock="${item.id}" aria-label="${item.locked?'Unlock':'Lock'} ${safe(item.name)}">${item.locked?'Unlock':'Lock'}</button></li>`).join('');
+    $('add-layer').disabled=project.layers.length===maxLayers;
+    for(const [action,disabled] of Object.entries({up:index===project.layers.length-1,down:index===0,merge:blockMerge,delete:l.locked||project.layers.length===1,duplicate:project.layers.length===maxLayers}))document.querySelector(`[data-action="${action}"]`).disabled=disabled;
+    $('layer-name').value=l.name;drawThumbs();if(focus)document.querySelector(focus)?.focus({preventScroll:true});
+  }
+  function drawThumbs(){for(const l of project.layers){const c=document.querySelector(`[data-thumb="${l.id}"]`);if(c)bitmap(c,l.cells,project.palette);}}
+  function remember(before){history.push(before);if(history.length>historyLimit)history.shift();future=[];}
+  function change(fn,msg,focus){const prior=snapshot(project);fn();remember(prior);drawLayers(focus);draw();announce(msg);store();}
+  function undoRedo(isUndo){const from=isUndo?history:future,to=isUndo?future:history;if(!from.length)return;to.push(snapshot(project));project=from.pop();$('row').value=String(project.row);drawLayers();draw();announce(isUndo?'Undid last change.':'Redid change.');store();}
+  function paintAt(i){
+    const l=layer();const ink=tool==='eraser'?null:selected;if(l.cells[i]===ink)return false;l.cells[i]=ink;return true;
+  }
+  function flood(seed){
+    const l=layer(),index=project.layers.indexOf(l),pixels=flat(),sample=pixels[seed];
+    if(topIndex(seed)>index){announce('This square is covered by a layer above. Try inside the outline or select a higher layer.');return false;}
+    const seen=new Set([seed]),stack=[seed];let changed=false;
+    while(stack.length){
+      const p=stack.pop();if(pixels[p]!==sample||topIndex(p)>index)continue;
+      if(l.cells[p]!==selected){l.cells[p]=selected;changed=true;}
+      const x=p%N,y=Math.floor(p/N);
+      for(const q of [x>0?p-1:-1,x<N-1?p+1:-1,y>0?p-N:-1,y<N-1?p+N:-1])if(q>=0&&!seen.has(q)){seen.add(q);stack.push(q);}
+    }
+    return changed;
+  }
+  function nowAt(p){cursor=p;$('coord').textContent=`Row ${p.y+1}, column ${p.x+1} · ${code(visible(p.y*N+p.x),project.palette)}`;}
+  function applyAt(p){
+    const i=p.y*N+p.x;
+    if(tool==='picker'){selected=visible(i);tool='pencil';paintTool();announce(`Picked ${code(selected,project.palette)}. Pencil is ready.`);return false;}
+    const l=layer();if(l.locked||!l.visible){announce(l.locked?'This layer is locked. Choose a different layer or unlock it.':'This layer is hidden. Show it or choose a different layer.');return false;}
+    return tool==='fill'?flood(i):paintAt(i);
+  }
+  const xy=i=>({x:i%N,y:Math.floor(i/N)});
+  function pos(e){const a=cells[0].getBoundingClientRect(),b=cells.at(-1).getBoundingClientRect(),cell=v=>Math.max(0,Math.min(N-1,Math.floor(v*N)));return {x:cell((e.clientX-a.left)/(b.right-a.left)),y:cell((e.clientY-a.top)/(b.bottom-a.top))};}
+  function line(a,b){const n=Math.max(Math.abs(b.x-a.x),Math.abs(b.y-a.y),1);let changed=false;for(let k=0;k<=n;k++){const x=Math.round(a.x+(b.x-a.x)*k/n),y=Math.round(a.y+(b.y-a.y)*k/n);if(paintAt(y*N+x))changed=true;}return changed;}
+  const board=$('board');
+  board.innerHTML=`<div class="pixel-row" role="row"><span class="grid-axis" role="columnheader" aria-label="Row and column">↘</span>${Array.from({length:N},(_,i)=>`<span class="grid-axis" role="columnheader">${i+1}</span>`).join('')}</div>`+
+    Array.from({length:N},(_,y)=>`<div class="pixel-row" role="row"><span class="grid-axis" role="rowheader">${y+1}</span>${Array.from({length:N},(_,x)=>`<button class="pixel-cell" type="button" role="gridcell" data-pixel="${y*N+x}" tabindex="-1"></button>`).join('')}</div>`).join('');
+  cells=Array.from(board.querySelectorAll('[data-pixel]'));
+  board.addEventListener('pointerdown',e=>{
+    const cell=e.target.closest('[data-pixel]');
+    if(!cell||e.button!==0||dragging)return;e.preventDefault();cell.focus({preventScroll:true});
+    const p=xy(Number(cell.dataset.pixel)),before=snapshot(project),canDrag=(tool==='pencil'||tool==='eraser')&&layer().visible&&!layer().locked;
+    $('status').textContent='';const changed=applyAt(p);nowAt(p);
+    if(canDrag){dragging={pointer:e.pointerId,p,before,changed};board.setPointerCapture(e.pointerId);}
+    else if(changed){remember(before);drawThumbs();store();}
+    draw();
+  });
+  board.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==dragging.pointer)return;const p=pos(e),old=dragging.p;if(old.x===p.x&&old.y===p.y)return;dragging.changed=line(old,p)||dragging.changed;dragging.p=p;nowAt(p);draw();});
+  function dragEnd(e){if(!dragging||e.pointerId!==dragging.pointer)return;const d=dragging;dragging=null;if(d.changed){remember(d.before);drawThumbs();store();draw();}}
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])board.addEventListener(event,dragEnd);
+  board.addEventListener('keydown',e=>{
+    const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    if(!moves[e.key]&&e.key!=='Enter'&&e.key!==' ')return;
+    const from=e.target.closest('[data-pixel]');if(!from)return;
+    e.preventDefault();let p=xy(Number(from.dataset.pixel));
+    if(moves[e.key]){const [dx,dy]=moves[e.key],limit=v=>Math.min(N-1,Math.max(0,v));p={x:limit(p.x+dx),y:limit(p.y+dy)};}
+    else{const prior=snapshot(project);if(applyAt(p)){remember(prior);drawThumbs();store();}}
+    nowAt(p);draw();if(moves[e.key])cells[p.y*N+p.x].focus();
+  });
+  board.addEventListener('click',e=>{
+    // Screen-reader activation can arrive without a pointer event.
+    const cell=e.target.closest('[data-pixel]');if(e.detail!==0||!cell)return;
+    const p=xy(Number(cell.dataset.pixel)),prior=snapshot(project);
+    if(applyAt(p)){remember(prior);drawThumbs();store();}
+    nowAt(p);draw();
+  });
+  $('row').addEventListener('change',e=>{project.row=Number(e.target.value);showRow=true;draw();store();});
+  $('setup-swatches').addEventListener('input',e=>{if(e.target.dataset.setup!==undefined){draftColours[+e.target.dataset.setup]=e.target.value;$('palette-error').hidden=true;}});
+  $('rename-form').addEventListener('submit',e=>{e.preventDefault();const value=$('layer-name').value.trim();if(value&&value!==layer().name)change(()=>{layer().name=value;},`Layer renamed to ${value}.`);});
+  function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);}
+  function exportCode(){
+    const key=project.palette.map((hex,i)=>`${code(i,project.palette)} = ${hex}${i===0?' (background)':''}`).join('\n');
+    const all=flat(),rows=Array.from({length:N},(_,r)=>all.slice(r*N,(r+1)*N).map(p=>code(p,project.palette)).join(' '));
+    download(new Blob([`16 × 16 · ${bits()} bits per pixel\n${key}\n\n${rows.join('\n')}\n`],{type:'text/plain;charset=utf-8'}),`chibi-${activeSlot+1}-${bits()}bit.txt`);
+  }
+  function exportImage(){
+    const pixels=flat(),template=templates.find(t=>t.id===project.template);
+    if(pixels.filter((p,i)=>p!==0&&p!==(template.pixels[i]?1:0)).length<6){
+      announce('Add at least six visibly coloured or changed squares before exporting. Try filling the outfit or drawing a face on Details.');return;
+    }
+    const design=activeSlot,art=fingerprint(project);
+    const twin=album.slots.findIndex((s,i)=>i!==design&&pngReady(s)&&s.exported.fingerprint===art);
+    if(twin!==-1){announce(`This looks exactly like Design ${twin+1}. Change a colour, expression or accessory, then download again.`);return;}
+    const name=`chibi-${String(design+1).padStart(2,'0')}-${project.template}.png`;
+    const c=document.createElement('canvas');c.width=c.height=512;bitmap(c,pixels,project.palette);
+    c.toBlob(blob=>{
+      if(!blob){announce('The PNG could not be created. Try downloading again.');return;}
+      const slot=album.slots[design];
+      if(!slot||fingerprint(slot.project)!==art){announce('Your design changed before the PNG was ready. Please download it again.');return;}
+      if(!pngReady(slot))album.turnedIn=false;
+      slot.exported={name,fingerprint:art};download(blob,name);
+      announce(`${name} is ready. Check your Downloads or Files before you turn it in.`);persist();
+      if(!$('designs').hidden)showDesigns();
+    },'image/png');
+  }
+  function layerAction(action){
+    const l=layer(),index=project.layers.indexOf(l),lower=project.layers[index-1];
+    const actions={
+      up:()=>{[project.layers[index],project.layers[index+1]]=[project.layers[index+1],l];},
+      down:()=>{[project.layers[index],project.layers[index-1]]=[project.layers[index-1],l];},
+      duplicate:()=>{const copy=makeLayer(`layer${++project.seq}`,`${l.name.slice(0,19)} copy`,[...l.cells]);copy.visible=l.visible;project.layers.splice(index+1,0,copy);project.active=copy.id;},
+      merge:()=>{lower.cells=lower.cells.map((v,i)=>l.cells[i]??v);project.layers.splice(index,1);project.active=lower.id;},
+      delete:()=>{project.layers.splice(index,1);project.active=project.layers[Math.max(0,index-1)].id;}
+    };
+    if(actions[action])change(actions[action],({up:'Moved layer up.',down:'Moved layer down.',duplicate:'Created a copy on the layer above.',merge:'Merged with the layer below.',delete:'Removed layer. Use Undo to restore it.'})[action]);
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+    if(d.go)return stage(d.go==='handin'?4:0);
+    if(d.slot!==undefined){
+      activeSlot=Number(d.slot);const s=album.slots[activeSlot];return s?openStudio(s.project):beginPalette();
+    }
+    if(b.id==='go-handin')return stage(4);
+    if(b.id==='go-minecraft')return stage(5);
+    if(d.count)return selectedCount(Number(d.count));
+    if(b.id==='pick-template')return offerTemplates();
+    if(b.id==='back-palette')return stage(1);
+    if(b.id==='new-design')return beginPalette();
+    if(d.template)return startNew(templates.find(t=>t.id===d.template));
+    if(!project)return;
+    if(d.tool){tool=d.tool;paintTool();return;}
+    if(d.colour!==undefined){selected=Number(d.colour);if(tool==='eraser'||tool==='picker')tool='pencil';paintTool();return;}
+    if(d.layer){project.active=d.layer;drawLayers(`[data-layer="${d.layer}"]`);announce(`${layer().name} layer selected.`);store();return;}
+    if(d.visible||d.lock){const id=d.visible||d.lock,l=project.layers.find(x=>x.id===id);const visibleChange=!!d.visible;change(()=>{if(visibleChange)l.visible=!l.visible;else l.locked=!l.locked;},visibleChange?`${l.name} visibility changed.`:`${l.name} lock changed.`,`[data-${visibleChange?'visible':'lock'}="${id}"]`);return;}
+    if(d.action)return layerAction(d.action);
+    if(b.id==='add-layer')return change(()=>{const id=`layer${++project.seq}`;project.layers.splice(project.layers.indexOf(layer())+1,0,makeLayer(id,`Layer ${project.seq}`));project.active=id;},'New layer ready.');
+    if(b.id==='undo'||b.id==='redo')return undoRedo(b.id==='undo');
+    if(b.id==='code')return exportCode();
+    if(b.id==='png')return exportImage();
+  });
+  $('turned-in').addEventListener('change',e=>{album.turnedIn=e.target.checked&&readyCount()===3;$('go-minecraft').disabled=!album.turnedIn;persist();});
+  showSamples();stage(0);
+})();
+
+</script>
+</body>
+</html>
