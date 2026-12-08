@@ -3,6 +3,9 @@
 const pairKey = 'pixel-rps-pair-v2';
 const pair = {card:0};
 try { Object.assign(pair,JSON.parse(sessionStorage.getItem(pairKey)) || {}); } catch {}
+if(pair.match && pair.controls!=='shake-draw' && !pair.approved){
+  delete pair.match;pair.checkedRound=false;pair.card=Math.min(pair.card,3);rememberPair();
+}
 function rememberPair(){try{sessionStorage.setItem(pairKey,JSON.stringify(pair));}catch{}}
 const titles = [
   ['Find your partner','找到你的同伴'],['Build rock, paper, scissors','制作石头、布、剪刀游戏'],
@@ -36,12 +39,12 @@ function pairingWorkspace(){
  case 4:{
   const url=r=>'player.html?match='+encodeURIComponent(pair.match)+'&p='+r+'&zh='+(bilingual?'1':'0');
   body='<p>'+t('On this laptop, open both links in the same browser profile. Give each partner their own tab. You can switch tabs or drag one into a second window.','在这台电脑的同一浏览器用户配置中打开下面两个链接，每人负责一个标签页。可以切换标签页，也可把一个拖到第二个窗口。')+'</p><div class="actions">'+[1,2].map(i=>'<a class="btn primary" href="'+url(i)+'" target="pixel_'+pair.match+'_'+i+'">'+t('Open Player '+i+' ↗','打开玩家 '+i+' ↗')+'</a>').join('')+'</div>'
-    +'<div class="radio-gallery">'+pic('tab-1','Player 1 controls: ① A draws a hand. ② A+B claims one point. ③ Shake reads both scores.','玩家 1 的控制：① 按 A 出拳。② 同时按 A+B 得一分。③ 点击 Shake 查看双方分数。')+pic('tab-2','Player 2’s own tab. In this example match, the last digit is 2: Player 1’s total.','玩家 2 的独立标签页。在这场示范对局中，最后的数字是 2，代表玩家 1 的总分。')+'</div>'
-    +steps([['Wait until both tabs say <b>Receiving</b>. Each player presses <b>A</b> once. Compare your two hands. Rock beats scissors, scissors beat paper, and paper beats rock.','等两个标签页都显示 Receiving。两人各按一次 A，比较手势。石头胜剪刀，剪刀胜布，布胜石头。'],['Only the winner presses <b>A+B</b> once. On a tie, nobody scores; draw again. Wait two seconds, then click <b>Shake</b> in each tab. Read <b>ME</b> and <b>YOU</b>.','只有赢家同时按一次 A+B。平局不计分，再出拳。等两秒，再在两个标签页中点击 Shake，读取 ME 和 YOU。'],['If Player 1 won the first round, Player 1 reads <b>ME 1, YOU 0</b>. Player 2 should read <b>ME 0, YOU 1</b>. B clears the LEDs and keeps the totals.','若玩家 1 赢了第一局，其屏幕显示 ME 1、YOU 0；玩家 2 应显示 ME 0、YOU 1。B 清屏，但保留分数。']])
+    +'<div class="radio-gallery">'+pic('tab-1','Player 1 controls: ① A reads both scores. ② A+B claims one point. ③ Shake draws a hand.','玩家 1 的控制：① 按 A 查看双方分数。② 同时按 A+B 得一分。③ 点击 Shake 出拳。')+pic('tab-2','Player 2’s own tab. In this example match, the last digit is 2: Player 1’s total.','玩家 2 的独立标签页。在这场示范对局中，最后的数字是 2，代表玩家 1 的总分。')+'</div>'
+    +steps([['Wait until both tabs say <b>Receiving</b>. Each player clicks <b>SHAKE</b> once. Compare your two hands. Rock beats scissors, scissors beat paper, and paper beats rock.','等两个标签页都显示 Receiving。两人各点击一次 SHAKE，比较手势。石头胜剪刀，剪刀胜布，布胜石头。'],['Only the winner presses <b>A+B</b> once. On a tie, nobody scores; draw again. Wait two seconds, then press <b>A</b> in each tab. Read <b>ME</b> and <b>YOU</b>.','只有赢家同时按一次 A+B。平局不计分，再出拳。等两秒，再在两个标签页中按 A，读取 ME 和 YOU。'],['If Player 1 won the first round, Player 1 reads <b>ME 1, YOU 0</b>. Player 2 should read <b>ME 0, YOU 1</b>. B clears the LEDs and keeps the totals.','若玩家 1 赢了第一局，其屏幕显示 ME 1、YOU 0；玩家 2 应显示 ME 0、YOU 1。B 清屏，但保留分数。']])
     +'<details><summary>'+t('Still waiting for radio?','仍在等待无线信号？')+'</summary><p>'+t('Return here and open both player links on the same device in regular Chrome or Edge. In each MakeCode editor, start the simulator if it is stopped. Leave both tabs open. If your school browser blocks the editor, show your teacher before moving on.','返回此页，在同一台设备的普通 Chrome 或 Edge 中打开两个玩家链接。若模拟器已停止，请在各自的编辑器中启动。保持两个标签页打开。如学校浏览器阻止加载编辑器，请先向老师说明。')+'</p></details>'
     +pairedCheck('checkedRound','We played a round and each of us read the other player’s total.','我们已完成一局，并各自读出了对方的总分。');break;}
  case 5:
-  body='<p>'+t('Keep both player tabs open and call your teacher over. While you wait, play another round and check the scores again.','保持两个玩家标签页打开，举手请老师过来。等待时可再玩一局并核对分数。')+'</p>'+steps([['<b>Player 1</b> starts a round. Both players draw, compare hands and agree who won.','玩家 1 开始一局，两人出拳、比较并确认胜方。'],['<b>Player 2</b> explains why only the winner presses A+B. Show both screens on Shake so your teacher can see the points travelled.','玩家 2 解释为什么只有胜方按 A+B。两个屏幕都点击 Shake，向老师展示分数已传到对方。'],['Save the scored project: in a player tab, click <b>Download</b> in MakeCode. Keep the <b>.hex</b> file with your pair number.','保存含计分的项目：在任一玩家标签页点击 MakeCode 的 Download，保存带组号的 .hex 文件。']])+pairedCheck('approved','Our teacher watched our game and told us to continue to the Minecraft briefing.','老师已看过我们的游戏，并允许我们进入 Minecraft 说明。');break;
+  body='<p>'+t('Keep both player tabs open and call your teacher over. While you wait, play another round and check the scores again.','保持两个玩家标签页打开，举手请老师过来。等待时可再玩一局并核对分数。')+'</p>'+steps([['<b>Player 1</b> starts a round. Both players draw, compare hands and agree who won.','玩家 1 开始一局，两人出拳、比较并确认胜方。'],['<b>Player 2</b> explains why only the winner presses A+B. Press A on both boards and show the screens so your teacher can see the points travelled.','玩家 2 解释为什么只有胜方按 A+B。在两块板上都按 A，向老师展示分数已传到对方。'],['Save the scored project: in a player tab, click <b>Download</b> in MakeCode. Keep the <b>.hex</b> file with your pair number.','保存含计分的项目：在任一玩家标签页点击 MakeCode 的 Download，保存带组号的 .hex 文件。']])+pairedCheck('approved','Our teacher watched our game and told us to continue to the Minecraft briefing.','老师已看过我们的游戏，并允许我们进入 Minecraft 说明。');break;
  }
  return '<section id="scores" class="lesson-card"><div class="k">'+t('CARD '+(pair.card+1)+' OF 6 · '+mins[pair.card]+' MIN','第 '+(pair.card+1)+' / 6 张 · 第 '+mins[pair.card]+' 分钟')+'</div><div class="track" aria-hidden="true">'+titles.map((_,i)=>'<i class="'+(i<=pair.card?'done':'')+'"></i>').join('')+'</div><h2>'+t(...titles[pair.card])+'</h2>'+body+actionRow()+'</section>';
 }
@@ -53,12 +56,16 @@ function invalidateMatch(){
 }
 function makeCopies(game, projectFiles) {
  const code=game.trim();
- if (!/input\.onButtonPressed\s*\(\s*Button\.A\b/.test(code) || !/Button\.B\b/.test(code) || !/else/.test(code) || (code.match(/basic\.show(?:Leds|Icon|String)\s*\(/g)||[]).length<3) throw Error(errorText('Check the hand game: it needs A, B and a picture in each of the three branches.','请检查手势游戏：需有 A、B 事件，以及三个分支各自的图案。'));
+ // Identify the two event stacks independently so the old button layout gets useful feedback.
+ const events=code.split(/(?=\b(?:input\.on(?:Gesture|ButtonPressed)|radio\.onReceivedValue|basic\.forever)\s*\()/);
+ const scoreOnShake=events.some(s=>/^input\.onGesture\s*\(\s*Gesture\.Shake\b/.test(s)&&/basic\.showString\s*\(\s*["']ME["']/i.test(s));
+ if(scoreOnShake)throw Error(errorText('Move the hand-drawing stack into Input → on shake. Move the ME and YOU score display into on button A pressed, then save your game again.','把出拳积木移到 Input → on shake 内，把 ME 和 YOU 计分显示移到 on button A pressed 内，再保存游戏。'));
+ if (!/input\.onGesture\s*\(\s*Gesture\.Shake\b/.test(code) || !/Button\.B\b/.test(code) || !/else/.test(code) || (code.match(/basic\.show(?:Leds|Icon|String)\s*\(/g)||[]).length<3) throw Error(errorText('Check the hand game: it needs Shake, B and a picture in each of the three branches.','请检查手势游戏：需有摇动和 B 事件，以及三个分支各自的图案。'));
  const groups=Array.from(code.matchAll(/radio\.setGroup\s*\(\s*(\d+)\s*\)/g),m=>Number(m[1]));
  if(!groups.length||groups.some(g=>g!==pair.group))throw Error(errorText('Open Radio → radio set group. Snap it inside on start, enter '+pair.group+' and save the project again.','打开 Radio → radio set group，把它放入 on start，填入 '+pair.group+' 并再次保存。'));
  if(!/Button\.AB\b/.test(code)||!code.includes('radio.sendValue('))throw Error(errorText('Check step 3: A+B should add one point and send the score value.','检查第 3 步：A+B 应加一分并发送总分。'));
  if(!code.includes('radio.onReceivedValue('))throw Error(errorText('Check step 4: add on radio received name value and store the incoming total.','检查第 4 步：添加 on radio received name value，并保存收到的总分。'));
- if(!code.includes('basic.forever(')||!code.includes('Gesture.Shake'))throw Error(errorText('Finish the forever and on shake stacks in steps 5 and 6. Save again.','完成第 5、6 步的 forever 和 on shake 积木，再次保存。'));
+ if(!code.includes('basic.forever(')||!/input\.onButtonPressed\s*\(\s*Button\.A\b/.test(code))throw Error(errorText('Finish the forever and on button A pressed stacks in steps 5 and 6. Save again.','完成第 5、6 步的 forever 和 on button A pressed 积木，再次保存。'));
  if(code.length>60000)throw Error(errorText('Choose the project for this hand game.','请选择本次手势游戏的项目。'));
  const editor=projectFiles?'blocksprj':'tsprj';
  const boards=[1,2].map(i=>{
@@ -72,7 +79,7 @@ function makeCopies(game, projectFiles) {
  });
  const id=crypto.randomUUID();
  localStorage.setItem('pixel-match-'+id,JSON.stringify({group:pair.group,boards}));
- invalidateMatch();pair.match=id;pair.source=code;rememberPair();
+ invalidateMatch();pair.match=id;pair.controls='shake-draw';pair.source=code;rememberPair();
 }
 document.addEventListener('change',async e=>{
  if(e.target.id!=='own-hex')return;
