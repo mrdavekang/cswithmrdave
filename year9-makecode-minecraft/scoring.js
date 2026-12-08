@@ -12,7 +12,6 @@ const titles = [
 const mins = ['0–2','2–10','10–12','12–20','20–27','27–30'];
 function pic(file,en,zh){return '<figure><img src="guide/'+file+'.webp" alt="'+en.replaceAll('"','&quot;')+'"><figcaption>'+t(en,zh)+'</figcaption></figure>'}
 function pairedCheck(k,en,zh){return '<label class="tick"><input type="checkbox" data-pair-check="'+k+'" '+(pair[k]?'checked':'')+'><span>'+t(en,zh)+'</span></label>'}
-function radioCode(){return radioAddon.replace('GROUP_NUMBER',String(pair.group));}
 function safeText(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function canAdvance(){return [pair.together,pair.gameBuilt,pair.seat && pair.group,pair.match,pair.checkedRound,pair.approved][pair.card]}
 function actionRow(){
@@ -24,17 +23,16 @@ function pairingWorkspace(){
  switch(pair.card){
  case 0:
   body='<p>'+t('Find your assigned partner and share one laptop. If you are waiting for a partner, tell your teacher. You will make one hand game, then run a copy on each of two micro:bits. Both partners will play a round for your teacher.','找到指定同伴，两人共用一台电脑。如果还没有同伴，请告诉老师。先共同制作一个手势游戏，再让两块 micro:bit 各运行一份。最后一起向老师演示。')+'</p>'+demo()+pairedCheck('together','My partner is here. We are sharing the keyboard and screen.','同伴已到位。我们共用键盘和屏幕。');break;
- case 1:
-  body='<p>'+t('One partner makes paper. Swap the keyboard so the other makes scissors. Keep this MakeCode project open for the radio step.','一人制作布的图案，交换键盘后另一人制作剪刀。保留这个 MakeCode 项目，稍后在同一个游戏中添加无线功能。')+'</p><a class="btn primary" target="_blank" rel="noopener" href="https://makecode.microbit.org/#project:'+starterFiles.rps+'">'+t('Open the hand-game starter ↗','打开手势游戏起始项目 ↗')+'</a>'+pic('game-start','① Replace the clear screen inside the second branch. ② Replace the one in the final branch. Keep the separate B button.','① 替换第二个分支内的清屏块。② 替换最后一个分支内的清屏块。保留独立的 B 按键事件。')+steps(rpsSteps)+'<div>'+model('rock','1 · Rock','1 · 石头')+model('paper','2 · Paper','2 · 布')+model('scissors','3 · Scissors','3 · 剪刀')+'</div>'+pairedCheck('gameBuilt','We drew all three hands, tried button A several times, and checked that B clears the LEDs.','我们已画好三种手势，多次按 A 测试，并确认 B 可清屏。');break;
+ case 1: body=handGuide();break;
  case 2:
   body='<p>'+t('Agree who will control each board. Use the group number your teacher gives your pair. Both boards use that same number.','商定谁控制哪块板。选择老师分配的组号，两块板必须用同一个组号。')+'</p><fieldset><legend>'+t('Who is Player 1?','谁是玩家 1？')+'</legend>'+[['paper','The partner who drew paper','制作布的同伴'],['scissors','The partner who drew scissors','制作剪刀的同伴']].map(([v,en,zh])=>'<label class="tick"><input type="radio" name="seat" value="'+v+'" '+(pair.seat===v?'checked':'')+'><span>'+t(en,zh)+'</span></label>').join('')+'</fieldset><p id="who-two">'+roleText()+'</p><label for="radio-pair">'+t('Your pair’s radio group','本组无线组号')+'</label> <select id="radio-pair"><option value="">—</option>'+Array.from({length:12},(_,i)=>'<option '+(i+1===pair.group?'selected':'')+' value="'+(i+1)+'">'+(i+1)+'</option>').join('')+'</select>';break;
  case 3:
-  body='<p>'+t('Player 1 adds the score. Player 2 checks how it travels. Both boards run the same code: each can send its own total and receive the other player’s.','玩家 1 负责加分，玩家 2 检查分数怎样传送。两块板运行同一段代码，各自发送自己的总分并接收对方总分。')+'</p>'
-    +'<div class="radio-gallery">'+pic('award','① Add one to myScore. ② Send the new total with the name “score”. Only the winner presses A+B.','① 给 myScore 加一。② 把新总分以“score”为名发出。只有赢家同时按 A+B。')+pic('receive','① Store the received value in partnerScore. Receiving the same total twice still gives the same score.','① 将收到的值存入 partnerScore。重复收到相同总分不会重复计分。')+'</div>'
-    +'<details><summary>'+t('See how Shake and repeat sending work','查看摇动读分和循环发送的积木')+'</summary><div class="radio-gallery">'+pic('read','Shake shows ME, then YOU. A question mark means this board is waiting for the other player.','摇动依次显示 ME 和 YOU。问号表示正在等待对方的信号。')+pic('keep-sending','Every 1.5 seconds the board sends its current total again.','每隔 1.5 秒重新发送一次当前总分。')+'</div></details>'
-    +'<details open><summary>'+t('Read the exact radio code for group '+pair.group,'查看第 '+pair.group+' 组的完整无线代码')+'</summary><pre class="source">'+safeText(radioCode())+'</pre></details>'
-    +'<h3>'+t('Use the game you just built','使用刚刚制作的游戏')+'</h3>'+pic('javascript','① In your game, choose JavaScript above the blocks.','① 回到游戏，在积木区上方选择 JavaScript。')
-    +'<p>'+t('Click inside your code. Select all and copy (Ctrl+A, Ctrl+C on Windows; ⌘A, ⌘C on Mac). Paste it below. “Add radio” keeps your hand drawings and adds the code shown above to two copies.','点击代码区，全选并复制（Windows 用 Ctrl+A、Ctrl+C；Mac 用 ⌘A、⌘C），粘贴到下方。点击“添加无线计分”会保留你们的手势图案，并在两个副本中加入上方的代码。')+'</p><label for="own-game">'+t('Our hand-game JavaScript','我们的手势游戏 JavaScript')+'</label><textarea id="own-game" spellcheck="false" rows="5" placeholder="input.onButtonPressed(…)">'+safeText(pair.source || '')+'</textarea><button id="prepare-match">'+t('Add radio to both copies','为两个副本添加无线计分')+'</button><p id="prepare-msg" role="status">'+(pair.match?t('Your two player projects are ready.','两个玩家项目均已就绪。'):'')+'</p>';break;
+  body=radioGuide()+'<div class="transfer"><h3>'+t('7 · Save your blocks and load the two boards','7 · 保存积木项目并加载到两块板')+'</h3>'+steps([
+   ['In MakeCode, name your project and click the <b>Save</b> disk beside the name or use <b>Download</b>. Save the <b>.hex</b> on this laptop. If asked to connect a board, choose the file download option.','在 MakeCode 中为项目命名，点击名称旁边的保存图标或 Download，将 .hex 文件保存在本机。如果提示连接设备，选择下载文件。'],
+   ['Choose that file below. The lesson copies your blocks into Player 1 and Player 2. Both players keep your drawings and the radio channel you set.','在下方选择刚下载的文件。网页将你们的积木复制到玩家 1 和玩家 2，保留自画手势及无线组号。']
+  ])+'<label for="own-hex">'+t('Our finished MakeCode .hex','我们完成的 MakeCode .hex 文件')+'</label><input type="file" id="own-hex" accept=".hex">'+
+   '<p id="prepare-msg" role="status">'+(pair.match?t('Both player tabs are ready.','两个玩家标签页已就绪。'):'')+'</p>'+
+   '<details><summary>'+t('File download unavailable? Transfer the same project as text','不能下载文件？以文本形式传输同一项目')+'</summary>'+pic('javascript','Switch to JavaScript to copy your completed program.','切换到 JavaScript，复制已经完成的程序。')+'<p>'+t('Copy all the code from your completed game and paste it here. Both copies use exactly what you built in Blocks.','复制已完成游戏的全部代码，粘贴在这里。两份副本都使用你们在 Blocks 中制作的程序。')+'</p><label for="own-game">'+t('Completed game and radio code','完整游戏及无线代码')+'</label><textarea id="own-game" rows="5" spellcheck="false">'+safeText(pair.source||'')+'</textarea><button id="prepare-match">'+t('Use our completed code','使用我们完成的代码')+'</button></details></div>';break;
  case 4:{
   const url=r=>'player.html?match='+encodeURIComponent(pair.match)+'&p='+r+'&zh='+(bilingual?'1':'0');
   body='<p>'+t('On this laptop, open both links in the same browser profile. Give each partner their own tab. You can switch tabs or drag one into a second window.','在这台电脑的同一浏览器用户配置中打开下面两个链接，每人负责一个标签页。可以切换标签页，也可把一个拖到第二个窗口。')+'</p><div class="actions">'+[1,2].map(i=>'<a class="btn primary" href="'+url(i)+'" target="pixel_'+pair.match+'_'+i+'">'+t('Open Player '+i+' ↗','打开玩家 '+i+' ↗')+'</a>').join('')+'</div>'
@@ -53,16 +51,22 @@ function invalidateMatch(){
  if(pair.match){try{localStorage.removeItem('pixel-match-'+pair.match)}catch{}}
  delete pair.match;pair.approved=false;pair.checkedRound=false;
 }
-function makeCopies(game){
+function makeCopies(game, projectFiles) {
  const code=game.trim();
- if (!/input\.onButtonPressed\s*\(\s*Button\.A\b/.test(code) || !/Button\.B\b/.test(code) || !/else/.test(code) || (code.match(/basic\.show(?:Leds|Icon|String)\s*\(/g)||[]).length<3) throw Error(t('Copy your whole working game, including A, B and a picture for each of the three outcomes.','请复制完整游戏，须含 A、B 按键事件和三种结果各自的图案。'));
- if(/radio\s*\.\s*setGroup/.test(code)) throw Error(t('Use the hand game from card 2. This step adds the radio code for you.','请使用第 2 张卡片的手势游戏。这一步会替你们添加无线代码。'));
- if(code.length>60000)throw Error(t('Copy just the JavaScript from the game editor.','请只复制游戏编辑器中的 JavaScript 代码。'));
- const src=code+'\n\n'+radioCode();
+ if (!/input\.onButtonPressed\s*\(\s*Button\.A\b/.test(code) || !/Button\.B\b/.test(code) || !/else/.test(code) || (code.match(/basic\.show(?:Leds|Icon|String)\s*\(/g)||[]).length<3) throw Error(errorText('Check the hand game: it needs A, B and a picture in each of the three branches.','请检查手势游戏：需有 A、B 事件，以及三个分支各自的图案。'));
+ const groups=Array.from(code.matchAll(/radio\.setGroup\s*\(\s*(\d+)\s*\)/g),m=>Number(m[1]));
+ if(!groups.length||groups.some(g=>g!==pair.group))throw Error(errorText('Open Radio → radio set group. Snap it inside on start, enter '+pair.group+' and save the project again.','打开 Radio → radio set group，把它放入 on start，填入 '+pair.group+' 并再次保存。'));
+ if(!/Button\.AB\b/.test(code)||!code.includes('radio.sendValue('))throw Error(errorText('Check step 3: A+B should add one point and send the score value.','检查第 3 步：A+B 应加一分并发送总分。'));
+ if(!code.includes('radio.onReceivedValue('))throw Error(errorText('Check step 4: add on radio received name value and store the incoming total.','检查第 4 步：添加 on radio received name value，并保存收到的总分。'));
+ if(!code.includes('basic.forever(')||!code.includes('Gesture.Shake'))throw Error(errorText('Finish the forever and on shake stacks in steps 5 and 6. Save again.','完成第 5、6 步的 forever 和 on shake 积木，再次保存。'));
+ if(code.length>60000)throw Error(errorText('Choose the project for this hand game.','请选择本次手势游戏的项目。'));
+ const editor=projectFiles?'blocksprj':'tsprj';
  const boards=[1,2].map(i=>{
    const name='Pair '+pair.group+' - Player '+i;
-   const files={'main.ts':src,'main.blocks':'','pxt.json':JSON.stringify({name,files:['main.ts','main.blocks'],dependencies:{core:'*',radio:'*'},preferredEditor:'tsprj'})};
-   const data={meta:{cloudId:'pxt/microbit',editor:'tsprj',name},source:JSON.stringify(files)};
+   const files=projectFiles?{...projectFiles}:{'main.ts':code,'main.blocks':''};
+   const config=projectFiles?JSON.parse(files['pxt.json']):{files:['main.ts','main.blocks'],dependencies:{core:'*',radio:'*'}};
+   files['pxt.json']=JSON.stringify({...config,name,preferredEditor:editor});
+   const data={meta:{cloudId:'pxt/microbit',editor,name},source:JSON.stringify(files)};
    const bytes=LZMA.compress(JSON.stringify(data),1);
    return btoa(Array.from(bytes,b=>String.fromCharCode(b&255)).join(''));
  });
@@ -70,6 +74,18 @@ function makeCopies(game){
  localStorage.setItem('pixel-match-'+id,JSON.stringify({group:pair.group,boards}));
  invalidateMatch();pair.match=id;pair.source=code;rememberPair();
 }
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='own-hex')return;
+ const file=e.target.files[0];invalidateMatch();rememberPair();$('#next-card').disabled=true;
+ if(!file)return;
+ try{
+  if(file.size>8*1024*1024)throw Error(errorText('Choose the MakeCode HEX for this game.','请选择本游戏的 MakeCode HEX。'));
+  const files=readBlocksHex(await file.text());
+  makeCopies(files['main.ts'],files);
+  $('#prepare-msg').innerHTML=t('Your blocks are ready on both boards, using radio group '+pair.group+'.','两块板上的积木已就绪，无线组号为 '+pair.group+'。');
+  $('#next-card').disabled=false;
+ }catch(err){$('#prepare-msg').textContent=err.message;}
+});
 document.addEventListener('input',e=>{if(e.target.id==='own-game'){invalidateMatch();pair.source=e.target.value;rememberPair();$('#prepare-msg').textContent='';$('#next-card').disabled=true;}});
 document.addEventListener('change',e=>{
  const el=e.target;
@@ -93,6 +109,6 @@ document.addEventListener('click',e=>{
  if(btn.id==='next-card'&&canAdvance()){if(pair.card===5)showStage('minecraft');else changeCard(pair.card+1)}
  if(btn.id==='prepare-match'){
   try {makeCopies($('#own-game').value);$('#prepare-msg').innerHTML=t('Ready. Your own game and group '+pair.group+' radio code are in both copies.','准备好了。两份副本都包含你们自己的游戏和第 '+pair.group+' 组的无线代码。');$('#next-card').disabled=false}
-  catch(err){$('#prepare-msg').innerHTML=err.message.includes('class="zh"')?err.message:safeText(err.message);$('#next-card').disabled=true}
+  catch(err){$('#prepare-msg').textContent=err.message;$('#next-card').disabled=true}
  }
 });
