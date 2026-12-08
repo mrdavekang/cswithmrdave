@@ -13,7 +13,7 @@ const titles = [
   ['Play across two tabs','在两个标签页中对战'],['Show your teacher','向老师演示']
 ];
 const mins = ['0–2','2–10','10–12','12–20','20–27','27–30'];
-function pic(file,en,zh){return '<figure><img src="guide/'+file+'.webp" alt="'+en.replaceAll('"','&quot;')+'"><figcaption>'+t(en,zh)+'</figcaption></figure>'}
+function pic(file,en,zh){return '<figure><img src="guide/'+file+'.webp?shake=2" alt="'+en.replaceAll('"','&quot;')+'"><figcaption>'+t(en,zh)+'</figcaption></figure>'}
 function pairedCheck(k,en,zh){return '<label class="tick"><input type="checkbox" data-pair-check="'+k+'" '+(pair[k]?'checked':'')+'><span>'+t(en,zh)+'</span></label>'}
 function safeText(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function canAdvance(){return [pair.together,pair.gameBuilt,pair.seat && pair.group,pair.match,pair.checkedRound,pair.approved][pair.card]}
@@ -39,7 +39,7 @@ function pairingWorkspace(){
  case 4:{
   const url=r=>'player.html?match='+encodeURIComponent(pair.match)+'&p='+r+'&zh='+(bilingual?'1':'0');
   body='<p>'+t('On this laptop, open both links in the same browser profile. Give each partner their own tab. You can switch tabs or drag one into a second window.','在这台电脑的同一浏览器用户配置中打开下面两个链接，每人负责一个标签页。可以切换标签页，也可把一个拖到第二个窗口。')+'</p><div class="actions">'+[1,2].map(i=>'<a class="btn primary" href="'+url(i)+'" target="pixel_'+pair.match+'_'+i+'">'+t('Open Player '+i+' ↗','打开玩家 '+i+' ↗')+'</a>').join('')+'</div>'
-    +'<div class="radio-gallery">'+pic('tab-1','Player 1 controls: ① A reads both scores. ② A+B claims one point. ③ Shake draws a hand.','玩家 1 的控制：① 按 A 查看双方分数。② 同时按 A+B 得一分。③ 点击 Shake 出拳。')+pic('tab-2','Player 2’s own tab. In this example match, the last digit is 2: Player 1’s total.','玩家 2 的独立标签页。在这场示范对局中，最后的数字是 2，代表玩家 1 的总分。')+'</div>'
+    +'<div class="radio-gallery">'+pic('tab-1','Player 1 clicked SHAKE. The LEDs show rock this time. Your next shake could show a different hand.','玩家 1 点击 SHAKE（摇动），这次点阵显示石头。下次摇动时可能会出不同的手势。')+pic('tab-2','Player 2 pressed A. Wait for ME and YOU to scroll. The final 2 is Player 1’s score.','玩家 2 按了 A。等 ME（我方）和 YOU（对方）滚动显示完毕。最后的 2 是玩家 1 的得分。')+'</div>'
     +steps([['Wait until both tabs say <b>Receiving</b>. Each player clicks <b>SHAKE</b> once. Compare your two hands. Rock beats scissors, scissors beat paper, and paper beats rock.','等两个标签页都显示 Receiving。两人各点击一次 SHAKE，比较手势。石头胜剪刀，剪刀胜布，布胜石头。'],['Only the winner presses <b>A+B</b> once. On a tie, nobody scores; draw again. Wait two seconds, then press <b>A</b> in each tab. Read <b>ME</b> and <b>YOU</b>.','只有赢家同时按一次 A+B。平局不计分，再出拳。等两秒，再在两个标签页中按 A，读取 ME 和 YOU。'],['If Player 1 won the first round, Player 1 reads <b>ME 1, YOU 0</b>. Player 2 should read <b>ME 0, YOU 1</b>. B clears the LEDs and keeps the totals.','若玩家 1 赢了第一局，其屏幕显示 ME 1、YOU 0；玩家 2 应显示 ME 0、YOU 1。B 清屏，但保留分数。']])
     +'<details><summary>'+t('Still waiting for radio?','仍在等待无线信号？')+'</summary><p>'+t('Return here and open both player links on the same device in regular Chrome or Edge. In each MakeCode editor, start the simulator if it is stopped. Leave both tabs open. If your school browser blocks the editor, show your teacher before moving on.','返回此页，在同一台设备的普通 Chrome 或 Edge 中打开两个玩家链接。若模拟器已停止，请在各自的编辑器中启动。保持两个标签页打开。如学校浏览器阻止加载编辑器，请先向老师说明。')+'</p></details>'
     +pairedCheck('checkedRound','We played a round and each of us read the other player’s total.','我们已完成一局，并各自读出了对方的总分。');break;}
