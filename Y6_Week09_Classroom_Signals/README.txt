@@ -100,7 +100,7 @@ the report and JSON backup. All three goals still apply to everyone.
 
 GOAL-FIRST FOLLOW-UP — v1.3.1
 The lesson-specific goal and example now appear first, above the self-check choices.
-The original school poster is retained inline AFTER the choices and next-step
+The Learning Pitstop poster appears inline AFTER the choices and next-step
 feedback, as supporting content rather than an obstacle before the actual goal.
 The goal and all three choices fit the first English view at 1280 x 720. Bilingual
 and narrow screens may need internal scrolling, but the goal always comes before
@@ -222,7 +222,7 @@ See VISUAL-MAPPING.txt for the task-by-task rationale and image provenance file
 in assets. Predictions precede the later result card. Pictures and captions are
 inline, with no image-enlargement or result-reveal controls. Main instruction text
 is live, not only baked into images.
-Original school posters are reused. The classroom scene is AI-created; code and
+The computing diagrams cover learning types and phases. The classroom scene is AI-created; code and
 simulator captures are from real MakeCode. Credit links are in About the visuals.
 Keyboard focus, reduced motion, responsive layout and print styles are provided.
 
@@ -245,7 +245,7 @@ feedback. At a typical 1280 x 720 laptop viewport: 36px headings, 19px instructi
 23px questions, 20px answer choices and 17px feedback. Larger screens use up to
 48px headings. Mobile text wraps without forcing desktop column widths.
 Fresh, larger screenshots of the real MakeCode A and B blocks replace the small
-prediction examples. The original school posters and lesson wording are retained.
+prediction examples. The updated posters retain the learning goals.
 Print styles are unaffected: classroom.css applies only to screen media.
 
 CHECK BEFORE TEACHING

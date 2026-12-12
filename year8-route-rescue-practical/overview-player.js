@@ -25,7 +25,7 @@ window.RouteOverview=(()=>{
   };
   $('overview-play').onclick=()=>{if(room)remember(room);video.currentTime=0;play();};
   $('overview-resume').onclick=()=>play();$('overview-close').onclick=hide;
-  video.onended=()=>{hide();note('Overview complete. Continue with the TTA classroom cue.');};
+  video.onended=()=>{hide();note('Overview complete. Continue with the CS classroom cue.');};
   video.onerror=()=>{note('Video could not load. Continue using the classroom cue, or retry Play overview.');$('overview-resume').hidden=false;};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened)hide();
    if(e.key==='Tab'&&opened){const controls=Array.from($('overview-dialog').querySelectorAll('button:not([hidden]),video')).filter(x=>!x.disabled),first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}

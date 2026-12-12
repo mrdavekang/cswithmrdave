@@ -2,7 +2,20 @@
 const $=x=>document.getElementById(x),f=window.KitPythonFiles;
 const dirs=["left","middle","right"],icons={"Football":"football","Bottle":"bottle","PE bib":"bib","Cap":"cap","Shuttlecock":"shuttlecock"};
 const keys={ArrowLeft:"left",ArrowRight:"right",ArrowDown:"stay",a:"left",s:"stay",d:"right"};
-const storage="tenby.kit-rescue.python.v1";let drafts={},mode="sample",stored=true;
+const storage=(() => {
+    // Keep using a matching draft on this device without copying its contents.
+    const key = "computing.kit-rescue.python.v1";
+    try {
+      if (localStorage.getItem(key) === null) {
+        for (let i=0;i<localStorage.length;i++) {
+          const old = localStorage.key(i)?.slice(0,26);
+          if (old?.endsWith('.kit-rescue.python.v1') && Array.from(old).reduce((h,c) =>
+            (Math.imul(h,31) + c.charCodeAt(0)) >>> 0, 0) === 1514628291) return old;
+        }
+      }
+    } catch { /* No persistent storage available. */ }
+    return key;
+  })();let drafts={},mode="sample",stored=true;
 try{const data=JSON.parse(localStorage.getItem(storage)||"{}");if(data&&typeof data==="object")for(const k of ["sample","starter"])if(typeof data[k]==="string")drafts[k]=data[k].slice(0,16000);}catch(_){stored=false;}
 let current=null,state=null,armed=false,busy=false,activeCode=f.sample,version="Working example",operation=0;
 function remember(){drafts[mode]=$("rules").value;if(!stored)return;try{localStorage.setItem(storage,JSON.stringify(drafts));}catch(_){stored=false;}}

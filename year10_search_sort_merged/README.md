@@ -18,7 +18,7 @@ teacher.html uses the existing approved teacher account. Its Rehearsal button us
 
 11:20 Starter 6 min; 11:26 Types 2; 11:28 brief model 2; 11:30 Main 1 15; 11:45 Main 2 20; 12:05 responses 2 and about 3 min teacher-paced discussion; 12:10 follow-up/extension 3; 12:13 Pit Stop 3; 12:16 plenary/save 4. Total 60 min. Main 1 has no automatic discussion, protecting 11:30–11:45 planning time. Four private individual check-ins can run during Main 2. Main 2 arms the binary boundary discussion at its end; pause/hold/extend are available. Review is manually ended.
 
-Use only the TTA projector for screen sharing, never the private dashboard. Stable response cards, individual feedback, same-round reinvitation, saved responses, optional countdown sounds and top-right house-point celebrations remain. Lesson house points do not update iSAMS.
+Use only the CS projector for screen sharing, never the private dashboard. Stable response cards, individual feedback, same-round reinvitation, saved responses, optional countdown sounds and top-right house-point celebrations remain. Lesson house points do not update iSAMS.
 
 ## Evidence and resources
 
@@ -64,7 +64,7 @@ Lesson scripts now use ordered deferred loading; the optional Python isolation w
 ## Projector images and clean student wording
 The dashboard Images section controls eight question/answer image concepts, three before Main Task 1 and five before Main Task 2. Choose an image, then Show selected question on projector; selecting alone has no class effect. Reveal / Hide answer is separate from discussion answer reveals. Previous / Next always hides the answer first. Back to board instructions leaves the timer paused; Return class to independent work resumes its preserved countdown. Active response discussions must be ended first rather than silently replaced. Starting a stage or response discussion clears the projected image. All teacher actions still use the existing owner-checked RPC and control history.
 
-The projector reflows the same diagrams, values and code into the original TTA right-hand content area with readable text; Topic, WAGBA, Keywords/KSU and Challenge retain their existing boxes. Projector image selection/reveal is shared via two lesson-room fields. No pupil records, grants, sign-in or other lessons changed. Student lesson pages are not moved or auto-marked by projector actions.
+The projector reflows the same diagrams, values and code into the original CS right-hand content area with readable text; Topic, WAGBA, Keywords/KSU and Challenge retain their existing boxes. Projector image selection/reveal is shared via two lesson-room fields. No pupil records, grants, sign-in or other lessons changed. Student lesson pages are not moved or auto-marked by projector actions.
 
 Student-facing copy uses Images and Answer and explanation. Internal “teaching example only” and booklet-disclaimer captions/footers were removed from the new eight image pairs. Question-first student gating and immutable predictions/corrections still apply independently of the teacher's projector reveal.
 

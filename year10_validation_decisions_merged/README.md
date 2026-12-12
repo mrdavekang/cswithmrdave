@@ -61,7 +61,7 @@ Students open the exported PDF, check all evidence, then attach it to the correc
 - `app.js` — saving, checks, walkthrough, support cards, screenshots, backups and PDF export.
 - `styles.css` — responsive Raleway styling.
 - `vendor/jspdf.umd.min.js` — locally bundled PDF library.
-- `assets/` — school logo, Raleway font, embedded PDF font and font licence.
+- `assets/` — Computer Science logo, Raleway font, embedded PDF font and font licence.
 - `tests/` — reproducible interaction/content checks; not needed for hosting.
 
 No changes are made to the earlier strings-and-validation lesson. No Git commit, push or hosting deployment is performed by creation of this folder.

@@ -35,7 +35,7 @@
     }
     function heading(label){ensure(18);y+=4;text(label,{size:15,bold:true,color:[0,92,70],gap:4});}
     function rule(){ensure(5);doc.setDrawColor(211,225,218);doc.line(margin,y,194,y);y+=7;}
-    text('TENBY · YEAR 10 COMPUTER SCIENCE',{size:10,bold:true,color:[0,92,70]});
+    text('CS · YEAR 10 COMPUTER SCIENCE',{size:10,bold:true,color:[0,92,70]});
     text('List values, totals and counts',{size:21,bold:true,gap:6});
     text(n.name+' | '+n.className,{size:14,bold:true});
     text('Exported: '+new Date().toLocaleString('en-GB',{timeZone:'Asia/Kuala_Lumpur'})+' (Malaysia)',{size:9});

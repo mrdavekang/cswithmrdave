@@ -2,7 +2,25 @@
  const L=SEARCH_LESSON,C=SearchCore,U=SearchUI,$=id=>document.getElementById(id),esc=U.esc;
  let n=null,index=0,saveTimer,guide=0,currentLive=null,liveBusy=false,roundDraftTimer,lastRoundPhase='',photoBusy=false,attentionKey='',attentionCollapsed=false,lastPointTotal=null,urgentRounds=new Set();
  const studentSlide=SearchStudentSlideLock.create({record:(kind,data)=>{if(n&&n.role!=='preview')save(kind,data);}});
- const notebookDB=new Promise((resolve,reject)=>{const q=indexedDB.open('tenby-search-sort-notebooks',1);q.onupgradeneeded=()=>q.result.createObjectStore('notebooks',{keyPath:'key'});q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});
+ const notebookDB=new Promise((resolve,reject)=>{
+    // Reuse existing notebooks on this device. New databases use a neutral name.
+    const dbName = 'computing-search-sort-notebooks';
+    const openLesson = name => {const q=indexedDB.open(name,1);q.onupgradeneeded=()=>q.result.createObjectStore('notebooks',{keyPath:'key'});q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);
+    };
+    (async () => {
+      try {
+        if (typeof indexedDB.databases === 'function') {
+          const list = await indexedDB.databases();
+          if (!list.some(d => d.name === dbName)) {
+            const prior = list.find(({name}) => name && name.endsWith('-search-sort-notebooks') &&
+              Array.from(name).reduce((h,c) => (Math.imul(h,31) + c.charCodeAt(0)) >>> 0, 0) === 4089917301);
+            if (prior) return prior.name;
+          }
+        }
+      } catch { /* Database enumeration may be disabled. */ }
+      return dbName;
+    })().then(openLesson).catch(error => reject(error));
+  });
  async function dbGet(key){const db=await notebookDB;return new Promise((resolve,reject)=>{const r=db.transaction('notebooks').objectStore('notebooks').get(key);r.onsuccess=()=>resolve(r.result?.notebook);r.onerror=()=>reject(r.error);});}
  let localWrites=Promise.resolve();function persist(){if(!n)return;const data=structuredClone(n);localWrites=localWrites.catch(()=>{}).then(async()=>{const db=await notebookDB;await new Promise((resolve,reject)=>{const t=db.transaction('notebooks','readwrite');t.objectStore('notebooks').put({key:data.key,notebook:data});t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);});}).catch(()=>notice('Local storage needs attention. Do not close this page. Export your evidence now.'));SearchRecords.capture(n);}
  function notice(t){$('notice').textContent=t;}

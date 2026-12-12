@@ -115,14 +115,14 @@ No publishing, commits, GitHub pushes or Teams posts are performed by saving.
    tab-scoped; sign out before sharing the computer. Never project the private
    dashboard or place its downloaded class record in GitHub.
 2. Open **Open safe projector** in another tab/window for the board. This view
-   reproduces the TTA white 16:9 layout, green Raleway heading, bordered Topic,
-   WAGBA and Keywords/KSU areas, bottom Challenge and original school logo.
+   reproduces the CS white 16:9 layout, green Raleway heading, bordered Topic,
+   WAGBA and Keywords/KSU areas, bottom Challenge and Computer Science logo.
    Nominal text sizes at 1280×720 are 14 pt side text, 13 pt KSU and 24 pt stage
    instructions. Like a slide deck, the canvas scales proportionally to fit.
    The progress strip shows Mission through Save and submit. The main clock
    shows time left for the current stage; total lesson time remains in the
    projector header. Pausing the lesson clock also pauses stage time. The private
-   **TTA projector stage** selector overrides the clock cue without navigating
+   **CS projector stage** selector overrides the clock cue without navigating
    pupils' devices. Live rounds temporarily show their matching main task.
 3. Students open the normal public lesson link and enter their name and class.
    They register automatically in the matching open live class, without a code,

@@ -23,11 +23,11 @@
       "filename": "C2-types-of-learning.png",
       "title": "Types of learning",
       "stage": "Types of learning",
-      "caption": "Reuse the supplied school visual unchanged.",
+      "caption": "Use the computing diagram.",
       "question_or_action": "What will you remember, practise and explain today?",
-      "alt": "Original Tenby school Knowledge, Skills and Understanding poster.",
-      "capture_or_design_brief": "Reuse the original poster exactly. Do not regenerate its text or characters. Teacher introduces the relevant part; do not require pupils to read all small print.",
-      "method": "Original school poster copied byte-for-byte; not regenerated"
+      "alt": "Classroom Knowledge, Skills and Understanding poster.",
+      "capture_or_design_brief": "Use the computing diagram for knowledge, skills and understanding. Teacher introduces the relevant part; do not require pupils to read all small print.",
+      "method": "School-neutral computing diagram"
     },
     {
       "id": "C3",
@@ -78,11 +78,11 @@
       "filename": "C7-learning-pitstop.png",
       "title": "Learning pitstop",
       "stage": "After Main Task 2",
-      "caption": "Reuse the supplied school visual unchanged.",
+      "caption": "Use the computing diagram.",
       "question_or_action": "After making and testing, which learning phase fits you?",
-      "alt": "Original Tenby four-phase Learning Pitstop poster: New Learning, Consolidating, Treading Water and Drowning.",
-      "capture_or_design_brief": "Reuse the original colourful school visual unchanged. Place only AFTER Main Task 2. Pair with a short supportive question, not an ability label.",
-      "method": "Original school poster copied byte-for-byte; not regenerated"
+      "alt": "Classroom four-phase Learning Pitstop poster: New Learning, Consolidating, Treading Water and Drowning.",
+      "capture_or_design_brief": "Use the colourful computing diagram. Place only AFTER Main Task 2. Pair with a short supportive question, not an ability label.",
+      "method": "School-neutral computing diagram"
     },
     {
       "id": "E1",
@@ -243,9 +243,9 @@
       "filename": "S9-name-and-save.png",
       "title": "Name and save your project",
       "stage": "Save",
-      "caption": "Use your own name and class. Mina is just an example.",
+      "caption": "Use a nickname and the project title.",
       "question_or_action": "Download the project file. No real board is needed today.",
-      "alt": "A genuine project-name field with Mina_6T_ClassroomSignal and a genuine save-disk control from the compact editor.",
+      "alt": "A genuine project-name field with MyClassroomSignal and a genuine save-disk control from the compact editor.",
       "capture_or_design_brief": "Verify the downloaded filename and reimport it. Crop pairing settings out so pupils are not told to pair a board.",
       "method": "Deterministic SVG composition of authentic captures; no AI-generated code or UI"
     },

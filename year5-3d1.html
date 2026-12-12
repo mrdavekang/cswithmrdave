@@ -222,11 +222,11 @@
         <h2 class="page-title" style="font-size:50px">Log in once</h2>
         <p class="lead">Now open Tinkercad. Keep Tinkercad open and come back to this app only when you need the next mission.</p>
         <div class="login-actions">
-          <a class="button-link blue" id="codesLink" target="_blank" rel="noopener noreferrer" onclick="markOpened('codes')">Open Login Codes</a>
+          <p id="codesLink">Use the login code your teacher gave you privately. Ask your teacher if you need a new code.</p>
           <a class="button-link" id="classLink" target="_blank" rel="noopener noreferrer" onclick="markOpened('classlink')">Open Tinkercad Class</a>
         </div>
         <div class="checklist">
-          <label class="check"><input type="checkbox" id="openedCodes" onchange="saveLoginChecks()" /> I opened my login codes.</label>
+          <label class="check"><input type="checkbox" id="openedCodes" onchange="saveLoginChecks()" /> I have my private login code.</label>
           <label class="check"><input type="checkbox" id="openedClasslink" onchange="saveLoginChecks()" /> I opened the Tinkercad class link.</label>
           <label class="check"><input type="checkbox" id="loggedIn" onchange="saveLoginChecks()" /> I can see my Tinkercad workplane.</label>
         </div>
@@ -257,7 +257,7 @@
         <h3 style="margin:0 0 8px;font-size:24px">Need login again?</h3>
         <p class="small">Use these buttons anytime. You do not need to go back through the whole app.</p>
         <div class="helper-actions">
-          <a class="button-link blue" id="helperCodes" target="_blank" rel="noopener noreferrer">Login Codes</a>
+          <p id="helperCodes">Use the login code your teacher gave you privately. Ask your teacher if you need a new code.</p>
           <a class="button-link" id="helperClass" target="_blank" rel="noopener noreferrer">Tinkercad Class</a>
         </div>
       </div>
@@ -352,9 +352,9 @@
 
 <script>
   const links = {
-    Y5E:{codes:'https://tenbyworld-my.sharepoint.com/:b:/g/personal/david_kang_tenby_edu_my/IQB96eGsOnuvTZ2uZPyPlNGxARKB9sJCLbRJKoYa_IdmbHY?e=DjlYj0', classlink:'https://www.tinkercad.com/joinclass/KDGFLBR3K'},
-    Y5N:{codes:'https://tenbyworld-my.sharepoint.com/:b:/g/personal/david_kang_tenby_edu_my/IQDU6M45ChCCT5VgZuvH29bnAXYogoG71HH_QmFAoEmGMWU?e=yKxttI', classlink:'https://www.tinkercad.com/joinclass/KDGFLBR3K'},
-    Y5T:{codes:'https://tenbyworld-my.sharepoint.com/:b:/g/personal/david_kang_tenby_edu_my/IQA0nEFkJeixQrd3JbHL-auQAXIQuK4RC-JZtkkCR_fiapw?e=WzPZ2v', classlink:'https://www.tinkercad.com/joinclass/IG9ILMAD3'}
+    Y5E:{classlink:'https://www.tinkercad.com/joinclass/KDGFLBR3K'},
+    Y5N:{classlink:'https://www.tinkercad.com/joinclass/KDGFLBR3K'},
+    Y5T:{classlink:'https://www.tinkercad.com/joinclass/IG9ILMAD3'}
   };
   const fields = ['studentName','studentClass','wagbaAnswer','openedStarter','starterDone','openedCodes','openedClasslink','loggedIn','doneAct1','doneAct2','doneAct3','chosenModel','bestPart','improvePart','skillLearned','nextChallenge','currentScreen'];
   const checkIds = ['openedCodes','openedClasslink','loggedIn','doneAct1','doneAct2','doneAct3'];
@@ -382,7 +382,7 @@
   function goAfterStarter2(){saveStarter2Checks(); if(document.getElementById('starter2NextBtn').disabled){document.getElementById('starter2Error').style.display='block';return;} document.getElementById('starter2Error').style.display='none'; showScreen('login');}
 
   function finishBriefing(){set('briefingDone','true');showScreen('login');}
-  function setupLogin(){const cls=get('studentClass')||'Y5E'; const info=links[cls]||links.Y5E; ['codesLink','helperCodes'].forEach(id=>{const el=document.getElementById(id); if(el) el.href=info.codes;}); ['classLink','helperClass'].forEach(id=>{const el=document.getElementById(id); if(el) el.href=info.classlink;}); const badge=document.getElementById('loginClassBadge'); if(badge) badge.textContent=cls+' login'; loadLoginChecks();}
+  function setupLogin(){const cls=get('studentClass')||'Y5E'; const info=links[cls]||links.Y5E; ['classLink','helperClass'].forEach(id=>{const el=document.getElementById(id); if(el) el.href=info.classlink;}); const badge=document.getElementById('loginClassBadge'); if(badge) badge.textContent=cls+' login'; loadLoginChecks();}
   function markOpened(which){ if(which==='codes') set('openedCodes','true'); if(which==='classlink') set('openedClasslink','true'); setTimeout(loadLoginChecks,100);}
   function loadLoginChecks(){checkIds.slice(0,3).forEach(id=>{const el=document.getElementById(id); if(el) el.checked=get(id)==='true';}); updateMissionButton();}
   function saveLoginChecks(){checkIds.slice(0,3).forEach(id=>{const el=document.getElementById(id); if(el) set(id,el.checked?'true':'');}); updateMissionButton();}

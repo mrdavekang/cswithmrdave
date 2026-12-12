@@ -1,4 +1,4 @@
-/* HTML counterpart of the supplied TTA 16:9 lesson template. */
+/* HTML counterpart of the supplied CS 16:9 lesson template. */
 window.RouteProjector=(()=>{
  'use strict';const E=RouteLive.esc;
  const stages=[
@@ -26,19 +26,19 @@ window.RouteProjector=(()=>{
   let content;
   if(live){
    const show=r.revealed&&r.demo,featured=r.featured;
-   content='<p class="tta-live-prompt">'+E(c.prompt)+'</p>'+(translated?'<p class="tta-eal">'+E(translated)+'</p>':'')+
-    '<section class="tta-code-area"><h2>'+(featured?'Anonymous class example':show?'Teacher example · live':'Starting code')+'</h2><pre class="tta-code">'+E(featured?featured.code:show?r.demo.code:c.starter)+'</pre>'+((featured||show)?'<div class="tta-output"><b>Output</b><pre>'+E(featured?featured.output+(featured.error?'\n'+featured.error:''):r.demo.output)+'</pre></div>':'<p class="tta-response-reminder">Choose Open live question at the bottom of your lesson. Type in Your Python code.</p>')+'</section>';
-  }else content='<ol class="tta-instructions">'+s[2].map(t=>'<li>'+E(t)+'</li>').join('')+'</ol>';
-  return '<nav class="tta-progress" aria-label="Current lesson stage">'+stages.map((x,i)=>'<span class="'+(id===x[0]?'active':'')+'" '+(id===x[0]?'aria-current="step"':'')+'>'+String(i+1).padStart(2,'0')+' '+E(x[1])+'</span>').join('')+'</nav>'+
-   '<article class="tta-slide" aria-label="TTA lesson cue: '+E(s[1])+'">'+
-   '<section class="tta-box tta-topic"><h2>Topic</h2><p>Python lists: create, read and update.</p></section>'+
-   '<section class="tta-box tta-wagba"><h2>WAGBA (KSU)</h2><p>We are getting better at using indexes to read and change values in a Python list.</p></section>'+
-   '<section class="tta-box tta-keywords"><h2>Keywords</h2><p>list · element · index · retrieve · update · output</p><div class="tta-ksu"><p><b>Knowledge</b><br>List, element and index.</p><p><b>Skills</b><br>Create, print, retrieve, update.</p><p><b>Understanding</b><br>An update replaces one element. The others stay unchanged.</p></div></section>'+
-   '<h1 class="tta-title">'+E(s[1])+'</h1><p class="tta-state">'+E(live?'Live '+r.round+' · '+label:label)+'</p>'+
-   '<div class="tta-timer '+(count.urgent?'warning':'')+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><circle class="tta-ring" cx="60" cy="60" r="55" pathLength="100" stroke-dasharray="100" stroke-dashoffset="'+(100-percent*100)+'"/></svg><div><strong>'+E(clock)+'</strong><small>'+E(timed?count.urgent?'Respond now':'Response time':r.phase==='work'?'This stage':label==='Eyes to the board'?'Look up':'Live coding')+'</small></div></div>'+
-   '<div class="tta-content '+(live?'tta-live':'')+'">'+content+'</div>'+
-   '<section class="tta-box tta-challenge"><h2>Challenge Task</h2><p>Repair the route without rewriting the list.</p></section>'+
-   '<img class="tta-logo" src="assets/tenby-isp-logo.png" alt="Tenby Schools and International Schools Partnership">'+
+   content='<p class="computing-live-prompt">'+E(c.prompt)+'</p>'+(translated?'<p class="computing-eal">'+E(translated)+'</p>':'')+
+    '<section class="computing-code-area"><h2>'+(featured?'Anonymous class example':show?'Teacher example · live':'Starting code')+'</h2><pre class="computing-code">'+E(featured?featured.code:show?r.demo.code:c.starter)+'</pre>'+((featured||show)?'<div class="computing-output"><b>Output</b><pre>'+E(featured?featured.output+(featured.error?'\n'+featured.error:''):r.demo.output)+'</pre></div>':'<p class="computing-response-reminder">Choose Open live question at the bottom of your lesson. Type in Your Python code.</p>')+'</section>';
+  }else content='<ol class="computing-instructions">'+s[2].map(t=>'<li>'+E(t)+'</li>').join('')+'</ol>';
+  return '<nav class="computing-progress" aria-label="Current lesson stage">'+stages.map((x,i)=>'<span class="'+(id===x[0]?'active':'')+'" '+(id===x[0]?'aria-current="step"':'')+'>'+String(i+1).padStart(2,'0')+' '+E(x[1])+'</span>').join('')+'</nav>'+
+   '<article class="computing-slide" aria-label="CS lesson cue: '+E(s[1])+'">'+
+   '<section class="computing-box computing-topic"><h2>Topic</h2><p>Python lists: create, read and update.</p></section>'+
+   '<section class="computing-box computing-wagba"><h2>WAGBA (KSU)</h2><p>We are getting better at using indexes to read and change values in a Python list.</p></section>'+
+   '<section class="computing-box computing-keywords"><h2>Keywords</h2><p>list · element · index · retrieve · update · output</p><div class="computing-ksu"><p><b>Knowledge</b><br>List, element and index.</p><p><b>Skills</b><br>Create, print, retrieve, update.</p><p><b>Understanding</b><br>An update replaces one element. The others stay unchanged.</p></div></section>'+
+   '<h1 class="computing-title">'+E(s[1])+'</h1><p class="computing-state">'+E(live?'Live '+r.round+' · '+label:label)+'</p>'+
+   '<div class="computing-timer '+(count.urgent?'warning':'')+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><circle class="computing-ring" cx="60" cy="60" r="55" pathLength="100" stroke-dasharray="100" stroke-dashoffset="'+(100-percent*100)+'"/></svg><div><strong>'+E(clock)+'</strong><small>'+E(timed?count.urgent?'Respond now':'Response time':r.phase==='work'?'This stage':label==='Eyes to the board'?'Look up':'Live coding')+'</small></div></div>'+
+   '<div class="computing-content '+(live?'computing-live':'')+'">'+content+'</div>'+
+   '<section class="computing-box computing-challenge"><h2>Challenge Task</h2><p>Repair the route without rewriting the list.</p></section>'+
+   '<img class="computing-logo" src="assets/computing-logo.png" alt="Computer Science">'+
    '</article>';
  }
  return {stages,stage,render};

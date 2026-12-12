@@ -1,7 +1,20 @@
 import { stages, theme, wagba } from "./content.js";
 import { guided, projectOrder } from "./workshop.js";
 const $ = (s) => document.getElementById(s),
-  storeKey = "tenby.y9.codingjam.projector.desk.v2";
+  storeKey = (() => {
+    // Keep using a matching draft on this device without copying its contents.
+    const key = "computing.y9.codingjam.projector.desk.v2";
+    try {
+      if (localStorage.getItem(key) === null) {
+        for (let i=0;i<localStorage.length;i++) {
+          const old = localStorage.key(i)?.slice(0,36);
+          if (old?.endsWith('.y9.codingjam.projector.desk.v2') && Array.from(old).reduce((h,c) =>
+            (Math.imul(h,31) + c.charCodeAt(0)) >>> 0, 0) === 813057961) return old;
+        }
+      }
+    } catch { /* No persistent storage available. */ }
+    return key;
+  })();
 let state = {
   at: 0,
   remaining: stages[0].min * 60000,
@@ -141,7 +154,7 @@ function render() {
     bi("Challenge Task", "挑战任务") +
     "</h2><p>" +
     bi(...challenge) +
-    '</p></section><img class="teach-logos" src="media/tta-logos.png" alt="Tenby Schools and ISP">';
+    '</p></section><img class="teach-logos" src="media/computing-logo.png" alt="Computer Science">';
   if ($("film"))
     $("film").onclick = () => {
       const v = document.createElement("video");

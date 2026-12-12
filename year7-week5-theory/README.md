@@ -29,7 +29,7 @@ Open `index.html?teacher=1` and use your approved Supabase teacher email/passwor
 
 Before using this lesson live, run `18-year7-week5-classroom.sql` in Supabase SQL Editor. Expect `year7_classroom_ready = true`. This extends the existing stage allowlist and preserves earlier lessons, including Year 11 shared slides. It works even if the previous step 17 has not been run; do not rerun older stage-allowlist scripts afterwards. Publish the updated folder to GitHub Pages separately.
 
-## TTA presentation and class discussion
+## CS presentation and class discussion
 After teacher sign-in, choose **Open teacher presentation**. There are 21 slides: the 18 existing activity cards and three facts about repetition, indentation and debugging. Topic, WAGBA, knowledge/skills/understanding, keywords and challenge sit alongside the instructions. Mandarin explanations appear when the lesson language is English + 中文.
 
 Previewing or changing slides does not move students. **Bring everyone to this slide** sends the chosen slide once. Close the presentation and use the usual classroom button to bring students to a normal activity card. Students have no slide selector or presentation menu. When navigation is locked, students can answer but cannot dismiss the shared slide; Unlock allows returning to the lesson. A teacher-directed normal-page move also closes the slide.

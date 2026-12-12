@@ -1,4 +1,4 @@
-/* ISP/Tenby KSU: remember, practise, explain. Evidence and feelings stay separate. */
+/* KSU: remember, practise, explain. Evidence and feelings stay separate. */
 window.RouteReflection=(()=>{
   const text=(en,zh,ko)=>({en,zh,ko});
   const startingMethods=[

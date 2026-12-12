@@ -12,7 +12,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / 'Y6_Week03/assets/scratch/Year6_T1W3_Coordinate_Quest_Starter.sb3'
 if not BASE.exists():
-    BASE = Path('/Users/tenbywork/Documents/GitHub/cswithmrdave/Y6_Week03/assets/scratch/Year6_T1W3_Coordinate_Quest_Starter.sb3')
+    raise FileNotFoundError(BASE)
 OUT = HERE / 'assets/Year6_T1W5_Choose_and_Repeat_Starter.sb3'
 svg = (HERE / 'assets/museum-stage.svg').read_bytes()
 asset = hashlib.md5(svg).hexdigest()

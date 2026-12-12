@@ -2,7 +2,20 @@ import { theme, wagba, stages, projects, ids, toolsList } from "./content.js";
 import { mount as mountPicker } from "./picker.js";
 import { guided, projectOrder, toolGuides, cardText, teamSizes, roleNames, roleInstructions,
   teamReady, freeGuide, recordedSteps, stepKey, journalText } from "./workshop.js";
-const STORE = "tenby.year9.coding-jam.projects.v1";
+const STORE = (() => {
+    // Keep using a matching draft on this device without copying its contents.
+    const key = "computing.year9.coding-jam.projects.v1";
+    try {
+      if (localStorage.getItem(key) === null) {
+        for (let i=0;i<localStorage.length;i++) {
+          const old = localStorage.key(i)?.slice(0,34);
+          if (old?.endsWith('.year9.coding-jam.projects.v1') && Array.from(old).reduce((h,c) =>
+            (Math.imul(h,31) + c.charCodeAt(0)) >>> 0, 0) === 1940354368) return old;
+        }
+      }
+    } catch { /* No persistent storage available. */ }
+    return key;
+  })();
 const $ = (id) => document.getElementById(id),
   el = $("workspace"),
   modal = $("preview");

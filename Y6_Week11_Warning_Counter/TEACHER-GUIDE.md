@@ -9,9 +9,9 @@
 
 ## Teach from the dashboard
 
-The 22 TTA teaching slides follow the core pupil sequence. Their allowances total exactly 60 minutes. The Learning Pitstop follows Main Task 2. Optional Grove branches remain in the separate student preview, not in the projected workspace.
+The 22 CS teaching slides follow the core pupil sequence. Their allowances total exactly 60 minutes. The Learning Pitstop follows Main Task 2. Optional Grove branches remain in the separate student preview, not in the projected workspace.
 
-The projected frames now use the original supplied TTA template artwork and
+The projected frames now use the original supplied CS template artwork and
 measured 1280 × 720 box positions. Do Now and Main Task retain their distinct
 left Topic, WAGBA (KSU) and Keywords boxes, the broad bottom Challenge Task box
 and original lower-right logos. Types of Learning retains the original
@@ -33,7 +33,7 @@ Protected Week 11 live storage was activated in the existing Supabase project on
 1. Select **Teacher sign-in** in the header, or use the open sign-in panel at the top of the right-hand controls.
 2. Sign in with the existing approved Year 6 Supabase account. This app does not create accounts or passwords.
 3. Choose `6T` or `6E`, then **Open / resume class**. Students use their normal lesson URL and type the matching class. No student password or separate account.
-4. **Open projector** opens the same shared TTA slide renderer with a short-lived, read-only presentation link. Only slides, deliberate models, class phase and timers are available to it.
+4. **Open projector** opens the same shared CS slide renderer with a short-lived, read-only presentation link. Only slides, deliberate models, class phase and timers are available to it.
 5. **Student responses** opens a separate private window. Keep it on the teacher display, never the projector. It lists first and later responses, drafts versus submitted work, saved answers, help flags and progress. Positions do not rearrange as updates arrive. Not attempted is not scored as incorrect.
 
 ### Three live questions

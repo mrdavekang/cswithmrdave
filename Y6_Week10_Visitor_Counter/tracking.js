@@ -7,7 +7,25 @@ window.CounterTracking=(()=>{'use strict';
  const words=(en,zh,ko)=>{const v=document.querySelector('[data-setting="lang"]')?.value;return en+(v==='zh'&&zh?' / '+zh:v==='ko'&&ko?' / '+ko:'');};
  function status(text,bad=false){const el=document.getElementById('school-save');if(el){el.textContent=text;el.dataset.problem=String(bad);}for(const id of ['sync-retry','cloud-restore']){const b=document.getElementById(id);if(b)b.hidden=id==='cloud-restore'?!conflict:!bad;}}
  function fail(err){error=err?.code==='PGRST202'?'School saving is not ready. Tell your teacher.':err?.code==='PT409'?'Another tab saved newer work. Back up, then restore the school copy.':err?.message||'Connection interrupted';if(err?.code==='PT409')conflict=true;status(words('School save paused — your device copy is kept','学校保存已暂停，设备副本仍保留','학교 저장이 잠시 멈췄어요. 기기 기록은 보관돼요.'),true);}
- function db(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('tenby-y6-week10-live',1);r.onupgradeneeded=()=>{r.result.createObjectStore('profiles',{keyPath:'id'});r.result.createObjectStore('events',{keyPath:'event_id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});return dbPromise;}
+ function db(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+    // Reuse existing notebooks on this device. New databases use a neutral name.
+    const dbName = 'computing-y6-week10-live';
+    const openLesson = name => {const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{r.result.createObjectStore('profiles',{keyPath:'id'});r.result.createObjectStore('events',{keyPath:'event_id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+    };
+    (async () => {
+      try {
+        if (typeof indexedDB.databases === 'function') {
+          const list = await indexedDB.databases();
+          if (!list.some(d => d.name === dbName)) {
+            const prior = list.find(({name}) => name && name.endsWith('-y6-week10-live') &&
+              Array.from(name).reduce((h,c) => (Math.imul(h,31) + c.charCodeAt(0)) >>> 0, 0) === 1015427119);
+            if (prior) return prior.name;
+          }
+        }
+      } catch { /* Database enumeration may be disabled. */ }
+      return dbName;
+    })().then(openLesson).catch(error => reject(error));
+  });return dbPromise;}
  async function read(store,id){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction(store),r=id===undefined?t.objectStore(store).getAll():t.objectStore(store).get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
  async function put(store,item){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction(store,'readwrite');t.objectStore(store).put(item);t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);});}
  async function alter(id,fn){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction('profiles','readwrite'),st=t.objectStore('profiles'),r=st.get(id);r.onsuccess=()=>{if(r.result)st.put(fn(r.result));};t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);});}

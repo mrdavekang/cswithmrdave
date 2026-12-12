@@ -79,7 +79,7 @@ The bottom dock stays visible when viewing the lesson or presentation:
 
 Choose a lesson page or teaching slide from the dock. Back to lesson returns to the teacher's underlying activity. Three facts cover storing values, updating versus assigning a fixed value, and reset. Their response boxes save locally and student responses appear in the report.
 
-Two teacher-reference slides include the original TTA Types of Learning and Learning Pitstop images. They are excluded from student menus and server broadcast destinations. Public slides can be shared; private references leave students where they are. GitHub Pages assets are public files, so hidden reference slides are not confidential storage.
+Two teacher-reference slides include the original CS Types of Learning and Learning Pitstop images. They are excluded from student menus and server broadcast destinations. Public slides can be shared; private references leave students where they are. GitHub Pages assets are public files, so hidden reference slides are not confidential storage.
 
 The controls operate within the lesson website; they cannot prevent a student closing the browser or switching apps.
 

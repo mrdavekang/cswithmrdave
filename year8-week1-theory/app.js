@@ -2,7 +2,7 @@
   "use strict";
 
   const LESSON = {
-    school: "Tenby International School Tropicana Aman",
+    school: "Computer Science",
     year: "Year 8",
     week: 1,
     assignment: "Week 1 Theory",

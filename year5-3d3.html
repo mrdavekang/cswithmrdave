@@ -186,16 +186,16 @@
       <div class="card">
         <h2 class="pageTitle">Tinkercad Login</h2>
         <div class="wagbaBox" style="margin-bottom:14px;"><strong>WAGBA:</strong> We are getting better at logging in independently so we can start building quickly.</div>
-        <p>Open your login codes and your class link.</p>
+        <p>Have your private login code ready and open your class link.</p>
         <div class="success">
           <strong id="classLoginTitle">Choose your class first.</strong>
           <div class="loginLinks">
-            <a id="codesLink" href="#" target="_blank" rel="noopener" onclick="markOpened('codes')">Open Login Codes</a>
+            <p id="codesLink">Use the login code your teacher gave you privately. Ask your teacher if you need a new code.</p>
             <a id="classLink" href="#" target="_blank" rel="noopener" onclick="markOpened('classlink')">Open Tinkercad Class Link</a>
           </div>
         </div>
         <div class="grid2" style="margin-top:16px;">
-          <label class="check"><input type="checkbox" id="openedCodes" onchange="saveLoginChecks()" /> I opened the login codes.</label>
+          <label class="check"><input type="checkbox" id="openedCodes" onchange="saveLoginChecks()" /> I have my private login code.</label>
           <label class="check"><input type="checkbox" id="openedClasslink" onchange="saveLoginChecks()" /> I opened the class link.</label>
         </div>
         <div style="margin-top:10px;max-width:520px;">
@@ -437,9 +437,9 @@
   const today = new Date().toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'});
   document.getElementById('dateChip').textContent='Date: '+today;
   const classData={
-    Y5E:{codes:'https://tenbyworld-my.sharepoint.com/:b:/g/personal/david_kang_tenby_edu_my/IQB96eGsOnuvTZ2uZPyPlNGxARKB9sJCLbRJKoYa_IdmbHY?e=DjlYj0', classlink:'https://www.tinkercad.com/joinclass/KDGFLBR3K'},
-    Y5N:{codes:'https://tenbyworld-my.sharepoint.com/:b:/g/personal/david_kang_tenby_edu_my/IQDU6M45ChCCT5VgZuvH29bnAXYogoG71HH_QmFAoEmGMWU?e=yKxttI', classlink:'https://www.tinkercad.com/joinclass/EPUU4NGVF'},
-    Y5T:{codes:'https://tenbyworld-my.sharepoint.com/:b:/g/personal/david_kang_tenby_edu_my/IQA0nEFkJeixQrd3JbHL-auQAXIQuK4RC-JZtkkCR_fiapw?e=WzPZ2v', classlink:'https://www.tinkercad.com/joinclass/IG9ILMAD3'}
+    Y5E:{classlink:'https://www.tinkercad.com/joinclass/KDGFLBR3K'},
+    Y5N:{classlink:'https://www.tinkercad.com/joinclass/EPUU4NGVF'},
+    Y5T:{classlink:'https://www.tinkercad.com/joinclass/IG9ILMAD3'}
   };
   const navItems=[['welcome','Start'],['quiz','Quiz'],['login','Login'],['mission','Mission'],['reflection','Reflection']];
   const quizData=[
@@ -469,7 +469,7 @@
   function renderQuiz(){const wrap=document.getElementById('quizWrap');wrap.innerHTML='';quizData.forEach((item,idx)=>{const div=document.createElement('div');div.className='quizQ';div.innerHTML=`<h4>${item.q}</h4><div class="options">${item.opts.map((opt,i)=>`<label class="opt"><input type="radio" name="q${idx}" value="${i}" onchange="set('quiz_${idx}',this.value)" /> <span>${opt}</span></label>`).join('')}</div>`;wrap.appendChild(div)})}
   function loadQuizState(){quizData.forEach((_,idx)=>{const val=get('quiz_'+idx);if(val!==''){const el=document.querySelector(`input[name="q${idx}"][value="${val}"]`);if(el)el.checked=true;}});if(get('quizMarked')==='true'){document.getElementById('quizScore').textContent=`Score: ${get('quizScore')}/10`;document.getElementById('quizNextBtn').disabled=false}}
   function submitQuiz(){let score=0;for(let i=0;i<quizData.length;i++){const val=get('quiz_'+i);if(val!==''&&Number(val)===quizData[i].ans)score++;} set('quizScore',score);set('quizMarked','true');document.getElementById('quizScore').textContent=`Score: ${score}/10`;document.getElementById('quizNextBtn').disabled=false}
-  function setupLogin(){const cls=get('studentClass');const info=classData[cls];const title=document.getElementById('classLoginTitle');const codes=document.getElementById('codesLink');const link=document.getElementById('classLink');if(info){title.textContent=cls+' login details';codes.href=info.codes;link.href=info.classlink}else{title.textContent='Choose your class first.';codes.href='#';link.href='#'} ['openedCodes','openedClasslink','loggedIn'].forEach(id=>{const el=document.getElementById(id);if(el)el.checked=get(id)==='true'});updateLoginBtn()}
+  function setupLogin(){const cls=get('studentClass');const info=classData[cls];const title=document.getElementById('classLoginTitle');const link=document.getElementById('classLink');if(info){title.textContent=cls+' login details';link.href=info.classlink}else{title.textContent='Choose your class first.';link.href='#'} ['openedCodes','openedClasslink','loggedIn'].forEach(id=>{const el=document.getElementById(id);if(el)el.checked=get(id)==='true'});updateLoginBtn()}
   function markOpened(which){if(which==='codes')set('openedCodes','true');if(which==='classlink')set('openedClasslink','true');setTimeout(setupLogin,100)}
   function saveLoginChecks(){['openedCodes','openedClasslink','loggedIn'].forEach(id=>{const el=document.getElementById(id);if(el)set(id,el.checked?'true':'')});updateLoginBtn()}
   function updateLoginBtn(){const ok=get('openedCodes')==='true'&&get('openedClasslink')==='true'&&get('loggedIn')==='true';document.getElementById('loginNextBtn').disabled=!ok}

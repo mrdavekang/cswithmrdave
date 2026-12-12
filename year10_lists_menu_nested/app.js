@@ -17,9 +17,27 @@
   function saveKey(name,className,mode){return L.id+':'+mode+':'+name.trim().toLowerCase()+':'+className.trim().toLowerCase();}
   async function database(){
     if(dbPromise)return dbPromise;
-    dbPromise=new Promise((resolve,reject)=>{const request=indexedDB.open('tenby-y10-lists-notebooks',1);
+    dbPromise=new Promise((resolve,reject)=>{
+    // Reuse existing notebooks on this device. New databases use a neutral name.
+    const dbName = 'computing-y10-lists-notebooks';
+    const openLesson = name => {const request=indexedDB.open(name,1);
       request.onupgradeneeded=()=>request.result.createObjectStore('notebooks');
-      request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+      request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
+    };
+    (async () => {
+      try {
+        if (typeof indexedDB.databases === 'function') {
+          const list = await indexedDB.databases();
+          if (!list.some(d => d.name === dbName)) {
+            const prior = list.find(({name}) => name && name.endsWith('-y10-lists-notebooks') &&
+              Array.from(name).reduce((h,c) => (Math.imul(h,31) + c.charCodeAt(0)) >>> 0, 0) === 1720355890);
+            if (prior) return prior.name;
+          }
+        }
+      } catch { /* Database enumeration may be disabled. */ }
+      return dbName;
+    })().then(openLesson).catch(error => reject(error));
+  });
     return dbPromise;
   }
   async function dbGet(key){let value=null;try{const db=await database();value=await new Promise((resolve,reject)=>{const r=db.transaction('notebooks').objectStore('notebooks').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}catch{try{value=JSON.parse(localStorage.getItem(key)||'null');}catch{}}try{const rescue=JSON.parse(localStorage.getItem(key+':rescue')||'null');if(rescue&&(!value||Date.parse(rescue.updatedAt)>Date.parse(value.updatedAt)))return {...rescue,images:value?.images||[]};}catch{}return value;}

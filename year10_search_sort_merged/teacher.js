@@ -1,6 +1,6 @@
 (()=>{'use strict';const U=SearchUI,C=SearchCore,$=id=>document.getElementById(id),esc=U.esc;
  const responseWindow=new URLSearchParams(location.search).get('view')==='responses';let remoteSignout=false,authEpoch=0;
- const client=supabase.createClient(SEARCH_CONFIG.url,SEARCH_CONFIG.key,{auth:{storage:sessionStorage,storageKey:'tenby-search-sort-teacher',persistSession:true,detectSessionInUrl:false}});
+ const client=supabase.createClient(SEARCH_CONFIG.url,SEARCH_CONFIG.key,{auth:{storage:sessionStorage,storageKey:'computing-search-sort-teacher',persistSession:true,detectSessionInUrl:false}});
  let data=null,demo=false,signed=false,busy=false,tab=responseWindow?'responses':'work',filter='all',selected=null,timer=null,boardKey=null,boardWindow=null,sound=false,audio=null,countdownAudio=null,soundConnectionOk=false,pollInFlight=false,paintedPhase='',paintedStage='',paintSignature='',armedSetupRun=null,openingFlow=false,pendingMediaEvent=null,mediaStatus='',filmChannel=null,filmChannelKey='',projectorReady=false,activeFilmClient=null;
  const responseRoster=new SearchDiscussion.Roster(),demoAnswers=new Map(),demoHistory=[];
  const workBoard=SearchTeacherWork.create({rpc,context:()=>({signed,demo,tab:responseWindow?tab:'teaching'}),pages:SEARCH_LESSON.pages});

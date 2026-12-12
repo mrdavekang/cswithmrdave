@@ -4,7 +4,7 @@
 
 The teacher approved activation and publication on 31 October 2026. The school database migration is active: six private tables have RLS enabled, anonymous teacher access is denied, and direct pupil table reads are denied. The Year 9T student entry for GitHub Pages is `/cswithmrdave/year9-app-decisions-theory/9t.html`. The regular student entry remains `9t.html` (or choose 9T on the original landing page); the private dashboard remains `teacher.html`. The original Year 9E student app, all independent lesson records and the English/Mandarin research/drawing tasks and WAGOLL packs are preserved.
 
-Teacher sign-in is still the existing approved Supabase teacher account. Preview URLs never grant access. The dashboard uses the approved independent-record API as its initial access check, so **All lesson answers & progress remains available even before the new classroom migration is activated**. The two main dashboard areas are live class/discussions and existing independent evidence. Do not project the dashboard: use its separate safe TTA projector link.
+Teacher sign-in is still the existing approved Supabase teacher account. Preview URLs never grant access. The dashboard uses the approved independent-record API as its initial access check, so **All lesson answers & progress remains available even before the new classroom migration is activated**. The two main dashboard areas are live class/discussions and existing independent evidence. Do not project the dashboard: use its separate safe CS projector link.
 
 ## Two short discussions inside the existing Main Tasks
 
@@ -156,7 +156,7 @@ Student link: https://mrdavekang.github.io/cswithmrdave/year9-app-decisions-theo
 Teacher view: https://mrdavekang.github.io/cswithmrdave/year9-app-decisions-theory/teacher.html . Students can open the lesson without signing in. Refresh previously open student tabs once to load live saving. MIT and Teams still require their own sign-in when used. QA scripts, screenshots and test records are kept outside the public folder.
 
 
-## TTA teaching slides and private speaker notes (2 November 2026)
+## CS teaching slides and private speaker notes (2 November 2026)
 
 The teacher dashboard has a **Teaching slides & speaker notes** tab. Three visual teaching slides precede Main Task 1, and four precede Main Task 2. The ordered 14-slide teaching flow also retains Read first, Types of Learning, both task instruction slides, the quiz break, Learning Pit Stop and hand-in. Each reveal pauses for a student prediction. English and English–Mandarin modes cover the explanations, questions and visual labels. Both tasks keep their existing student workspaces and paper references.
 
@@ -164,7 +164,7 @@ Open **safe teaching screen** from that tab in the same browser and share only t
 
 `teaching-notes.js` is loaded only in the teacher dashboard. Answers, timing, narration and misconception notes never render on `teaching.html`, which loads no database client or pupil records. Notes are ordinary static teaching content, not confidential access-controlled files. Class records remain protected by the existing teacher authentication and database permissions. No database migration is needed. The original safe **live discussion** projector is separate and unchanged.
 
-TTA layout follows the supplied Main Task template: Topic, WAGBA and Keywords/KSU down the left; Challenge Task below; Tenby/ISP logos lower right. The Gear Room phones are labelled teaching demonstrations/plans, not screenshots of a running MIT project. The PaintPot picture is the original existing Gallery asset.
+CS layout follows the supplied Main Task template: Topic, WAGBA and Keywords/KSU down the left; Challenge Task below; computing logo lower right. The Gear Room phones are labelled teaching demonstrations/plans, not screenshots of a running MIT project. The PaintPot picture is the original existing Gallery asset.
 
 The 4-minute and 5-minute teaching sequences fit inside the existing 20-minute and 25-minute Main Task allocations, including their existing live discussions. They add no required writing or additional student navigation.
 
@@ -182,11 +182,11 @@ At activity steps, `9t-preview.html` uses the SAME `9t-app.js` content renderer 
 The original live-discussion projector and standalone teaching slides remain available. The new main dashboard is the recommended entry. GitHub publishing requires a separate request.
 
 
-## Projector always uses TTA (2 November 2026)
+## Projector always uses CS (2 November 2026)
 
-The classroom screen now uses the same TTA frame at **all 16 lesson positions**: Topic, WAGBA, Keywords/KSU and Challenge Task remain visible, with the Tenby/ISP logos. Activity positions show the matching TTA instruction slide rather than an embedded student web page. Teaching slides retain their progressive visual reveals. Both live questions and revealed models stay inside the TTA layout, including English–Mandarin support and response timing. Longer custom teacher models scroll within their central content area, keeping the TTA frame fixed.
+The classroom screen now uses the same CS frame at **all 16 lesson positions**: Topic, WAGBA, Keywords/KSU and Challenge Task remain visible, with the computing logo. Activity positions show the matching CS instruction slide rather than an embedded student web page. Teaching slides retain their progressive visual reveals. Both live questions and revealed models stay inside the CS layout, including English–Mandarin support and response timing. Longer custom teacher models scroll within their central content area, keeping the CS frame fixed.
 
-The dashboard deliberately retains the actual student-content previews requested by the teacher. Its lesson position still drives the projector in the same browser, but the two views use different renderers. The safe screen never loads pupil responses, teacher notes or a student-workspace iframe. The earlier live projector retains a TTA startup screen and now uses the actual school/ISP logos. No database or student-work changes are required.
+The dashboard deliberately retains the actual student-content previews requested by the teacher. Its lesson position still drives the projector in the same browser, but the two views use different renderers. The safe screen never loads pupil responses, teacher notes or a student-workspace iframe. The earlier live projector retains a CS startup screen and now uses the Computer Science logo. No database or student-work changes are required.
 
 ## Per-slide projector timer (60 minutes)
 
@@ -211,8 +211,8 @@ The linear teacher dashboard and `lesson-screen.html` share a visible, pausable 
 | 55:00–58:00 | Learning Pit Stop | 3:00 |
 | 58:00–60:00 | Save & hand in | 2:00 |
 
-Press **Start timer** on the right of the teacher dashboard. Previous/Next switches to the corresponding countdown; returning preserves time already used. Language changes and reveals do not reset it. Pause stops both stage and lesson clocks; resuming or refreshing preserves elapsed time. **Reset stage** grants that stage its full budget again while keeping total lesson elapsed time. The collapsed plan includes **Restart the 60-minute lesson** for the next class; this affects timing only. Reaching zero shows overtime without advancing slides, ending discussion or submitting student work. The existing live-response timer remains separate. Projected timer labels include Mandarin in bilingual mode and sit outside the TTA frame.
+Press **Start timer** on the right of the teacher dashboard. Previous/Next switches to the corresponding countdown; returning preserves time already used. Language changes and reveals do not reset it. Pause stops both stage and lesson clocks; resuming or refreshing preserves elapsed time. **Reset stage** grants that stage its full budget again while keeping total lesson elapsed time. The collapsed plan includes **Restart the 60-minute lesson** for the next class; this affects timing only. Reaching zero shows overtime without advancing slides, ending discussion or submitting student work. The existing live-response timer remains separate. Projected timer labels include Mandarin in bilingual mode and sit outside the CS frame.
 
 
 ### Teacher slide view
-The teacher centre shows the same TTA slide as the classroom screen at all 16 positions, including task instructions. Use Previous slide, Next slide or Go to slide below. The right panel names the selected slide and its countdown. Press Start this slide once; a running timer follows navigation automatically. Pausing keeps elapsed time, and returning to a slide keeps its earlier time. Reveal and Replay change the example only. Student responses and the student lesson preview open separately.
+The teacher centre shows the same CS slide as the classroom screen at all 16 positions, including task instructions. Use Previous slide, Next slide or Go to slide below. The right panel names the selected slide and its countdown. Press Start this slide once; a running timer follows navigation automatically. Pausing keeps elapsed time, and returning to a slide keeps its earlier time. Reveal and Replay change the example only. Student responses and the student lesson preview open separately.

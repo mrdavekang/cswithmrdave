@@ -6,7 +6,7 @@ This is a separate, easier edition of the Year 9T design lesson in the same webs
 
 - `9e.html`: student lesson, two Main Tasks, English or English–Mandarin.
 - `9e-teacher.html`: private linear teacher dashboard with the actual 9E student preview, contextual speaker notes, both live discussions, separate responses window and 60-minute stage timers.
-- `9e-lesson-screen.html`: safe TTA projector; no student names or private records.
+- `9e-lesson-screen.html`: safe CS projector; no student names or private records.
 - `9e-responses.html`: existing approved teacher authentication, class filter set to 9E.
 - `9e-testing-guide.html`: separate iPad, Windows and Mac preparation/testing reference, with a Gallery loading guide and an honest fallback when testing is unavailable.
 - `9e-feature-guide.html`: extra-time building extension, Palette catalogue, Canvas/drawing recipe, Help/sound/choice recipes, and small-step AI prompts.
@@ -17,7 +17,7 @@ Main Task 1: study **one** example. Use a prepared live-testing route, original 
 
 Main Task 2: keep the student's own topic. Section B shows before an action, after it, and Clear/Reset/Back. Circle the action, add arrows/labels and one benefit. A partner follows the paper plan. Building is placed after the sketch, as an extra-time extension, in the same existing MIT project after exporting an `.aia` backup.
 
-Three KSU starting checks use concrete KS3 language. Both Main Tasks stay in one workspace. The same 60-minute allocation and TTA lesson structure are retained; device setup does not consume a new compulsory lesson stage. Teacher-led discussion can be oral if students need that support.
+Three KSU starting checks use concrete KS3 language. Both Main Tasks stay in one workspace. The same 60-minute allocation and CS lesson structure are retained; device setup does not consume a new compulsory lesson stage. Teacher-led discussion can be oral if students need that support.
 
 ## Printable resources
 
@@ -44,4 +44,4 @@ New setup/extension instructions have been reviewed against official documentati
 
 
 ### Teacher slide view
-The teacher centre shows the same TTA slide as the classroom screen at all 16 positions, including task instructions. Use Previous slide, Next slide or Go to slide below. The right panel names the selected slide and its countdown. Press Start this slide once; a running timer follows navigation automatically. Pausing keeps elapsed time, and returning to a slide keeps its earlier time. Reveal and Replay change the example only. Student responses and the student lesson preview open separately.
+The teacher centre shows the same CS slide as the classroom screen at all 16 positions, including task instructions. Use Previous slide, Next slide or Go to slide below. The right panel names the selected slide and its countdown. Press Start this slide once; a running timer follows navigation automatically. Pausing keeps elapsed time, and returning to a slide keeps its earlier time. Reveal and Replay change the example only. Student responses and the student lesson preview open separately.

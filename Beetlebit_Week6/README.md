@@ -19,5 +19,5 @@ Verified official sources on 7 October 2026:
 
 Static app: index.html, lesson.js, programming.js, app.js, styles.css and assets/. No build step. Tests/QA remain outside the public lesson destination. Syntax, behaviour and visual checks are software checks; physical motor/servo tests must occur with the actual kit in class.
 
-Default repository destination: /Users/tenbywork/Documents/GitHub/cswithmrdave/Beetlebit_Week6/
+Default repository destination: ./Beetlebit_Week6/
 Not published by this task unless explicitly requested.

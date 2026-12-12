@@ -5,7 +5,7 @@ const labels={read:'Read acknowledgement',choice:'Prediction',first:'First print
 function answerText(c,k,v){if(k==='choice')return c.options?.[Number(v)]??String(v);if(typeof v==='boolean')return v?'Yes':'No';return String(v??'');}
 function blocks(s,L,images){
  const out=[];const add=(text,kind='text')=>out.push({text:String(text),kind});
- add('Tenby International School Tropicana Aman','small');add('Year 8 · Week 7 Theory','heading');add(L.title,'title');
+ add('Computer Science','small');add('Year 8 · Week 7 Theory','heading');add(L.title,'title');
  add('Student: '+s.student.name+'    Class: '+s.student.className);add('Date: '+new Date().toLocaleDateString('en-GB'));add('Report exported: '+new Date().toLocaleString('en-GB'));
  add('Learning information','heading');add('Key Topic: '+L.topic);add('WAGBA: '+L.wagba);
  for(const [name,arr] of [['Knowledge',L.knowledge],['Skills',L.skills],['Understanding',L.understanding]]){add(name,'subheading');arr.forEach(x=>add('• '+x));}
@@ -51,7 +51,7 @@ async function pdf(s,L,images=[]){
   for(const line of lines){room(style[2]+8);setFont();if(b.kind==='code'){ctx.fillStyle='#f1f4f5';ctx.fillRect(M-8,y-style[0]-2,W-2*M+16,style[2]);ctx.fillStyle='#15252b';}ctx.fillText(line,M,y);y+=style[2];}y+=10;
  }
  const doc=new jspdf.jsPDF({unit:'pt',format:'a4',compress:true});pages.forEach((page,i)=>{const c=page.getContext('2d');c.fillStyle='#52666d';c.font='20px Raleway, Arial, sans-serif';c.fillText('Lesson evidence · '+s.student.className,M,H-53);c.textAlign='right';c.fillText(`Page ${i+1} of ${pages.length}`,W-M,H-53);c.textAlign='left';if(i)doc.addPage();doc.addImage(page.toDataURL('image/jpeg',.94),'JPEG',0,0,595.28,841.89,undefined,'FAST');});
- doc.setProperties({title:L.title+' — '+s.student.name,subject:'Year 8 Week 7 Theory evidence',author:'Tenby International School Tropicana Aman'});return doc.output('blob');
+ doc.setProperties({title:L.title+' — '+s.student.name,subject:'Year 8 Week 7 Theory evidence',author:'Computer Science'});return doc.output('blob');
 }
 function html(s,L,images=[]){return blocks(s,L,images).map(b=>{if(b.kind==='image')return `<img src="${b.data}" alt="${esc(b.caption||b.name)}">`;if(b.kind==='code')return `<pre>${esc(b.text)}</pre>`;if(b.kind==='title')return `<h1>${esc(b.text)}</h1>`;if(['heading','section'].includes(b.kind))return `<h2 class="${b.kind==='section'?'print-section':''}">${esc(b.text)}</h2>`;if(b.kind==='subheading')return `<h3>${esc(b.text)}</h3>`;return `<p>${esc(b.text)}</p>`;}).join('');}
 return {pdf,html,blocks};

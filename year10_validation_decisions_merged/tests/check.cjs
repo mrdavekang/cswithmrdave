@@ -1,9 +1,9 @@
 // Browser checks run with Node and Playwright. The lesson itself needs neither.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const {chromium}=require(process.env.PLAYWRIGHT_PATH||'/Users/tenbywork/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const root=path.resolve(__dirname,'..');
 const out=process.env.TEST_OUTPUT||path.resolve(root,'../../..','tmp/validation-app-check');
-const python=process.env.PYTHON_PATH||'/Users/tenbywork/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
+const python=process.env.PYTHON_PATH||'python3';
 fs.mkdirSync(out,{recursive:true});
 const {spawnSync}=require('node:child_process');
 (async()=>{

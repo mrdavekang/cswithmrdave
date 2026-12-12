@@ -45,7 +45,7 @@ Typing teacher at pupil entry opens CONTENT PREVIEW ONLY, not private records.
 Use the existing approved Year 7 teacher account in Class settings. Approval
 is checked on the server, not by a hidden button or the email text alone.
 Open / resume a live class, then use Open safe projector. Projector displays
-only shared TTA slides, public models and timers. Never project responses.html.
+only shared CS slides, public models and timers. Never project responses.html.
 Student responses opens a separate private window with joining-order pupil
 tiles, first/later answers, corrections, contextual support choices and history.
 The response window may ask for the same teacher sign-in if a browser prevents

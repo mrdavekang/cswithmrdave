@@ -57,7 +57,7 @@ OUTPUT totalBooks, targetGroups`;
     extension(10,'Two collection days','For each of four groups, ask for Monday’s donation and Tuesday’s donation. A group meets its target when the two-day sum is at least six.',['Read two integers inside each iteration.','Calculate books from their sum, then update the existing total and counter.','Enter the two values for each group before moving to the next group.'],[1,1,3,3,0,3,4,4],'Group totals: 2, 6, 3, 8.\nTotal books: 19\nGroups meeting target: 2','There are eight donation prompts: two for each group. Do not add a new loop type.')
   ];
   window.LESSON={
-    id:'year10-book-donation-for-loops',version:'book-donation-v2',title:'Book-Donation Drive',topic:'Book-Donation Drive · FOR loops, totals and counters',branding:'Tenby Schools · CS with Mr Dave',duration:60,
+    id:'year10-book-donation-for-loops',version:'book-donation-v2',title:'Book-Donation Drive',topic:'Book-Donation Drive · FOR loops, totals and counters',branding:'CS with Mr Dave',duration:60,
     wagba:'We are getting better at using a FOR loop to process each group once, total its books and count groups that meet a target.',
     keywords:['definite iteration','range: stop excluded','loop body: indented instructions','accumulator: adds values','counter: counts events','off-by-one error','boundary: exactly six'],
     challenge:'Can your program process four groups exactly once and distinguish the total number of books from the number of groups meeting the target?',

@@ -1,7 +1,22 @@
 "use strict";
 const query = new URLSearchParams(location.search);
 const group = (query.get("group") || "independent").slice(0,128);
-const storageKey = "tenby.jam.python.v1." + encodeURIComponent(group);
+const storageKey = (() => {
+    // Keep using a matching draft on this device without copying its contents.
+    const suffix = encodeURIComponent(group);
+    const key = "computing.jam.python.v1." + suffix;
+    try {
+      if (localStorage.getItem(key) === null) {
+        for (let i=0;i<localStorage.length;i++) {
+          const stored = localStorage.key(i);
+          const old = stored?.slice(0,20);
+          if (stored === old + suffix && old?.endsWith('.jam.python.v1.') && Array.from(old).reduce((h,c) =>
+            (Math.imul(h,31) + c.charCodeAt(0)) >>> 0, 0) === 1769101267) return stored;
+        }
+      }
+    } catch { /* No persistent storage available. */ }
+    return key;
+  })();
 const el = id => document.getElementById(id);
 const code = el("code"), output = el("output"), statusBox = el("status");
 let bilingual = query.get("lang") === "zh", starter = "", active, watchdog;

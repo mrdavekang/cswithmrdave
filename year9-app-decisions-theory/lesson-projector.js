@@ -1,4 +1,4 @@
-/* Every projected state uses the shared TTA slide frame. No student workspace iframe. */
+/* Every projected state uses the shared CS slide frame. No student workspace iframe. */
 (()=>{'use strict';const F=DesignLessonFlow,V=DesignTeachingView,E=DesignLive.esc;
 function render(state,live){const s=F.normalise(state),step=F.steps.find(x=>x.id===s.id),bi=s.lang==='bi',t=(en,zh='')=>E(en)+(bi&&zh?'<span class="teach-zh" lang="zh-Hans">'+E(zh)+'</span>':'');
  if(step.mode!=='discussion')return V.render(s);
@@ -13,7 +13,7 @@ function render(state,live){const s=F.normalise(state),step=F.steps.find(x=>x.id
  return V.frame(slide,s,body).replace('class="teach-slide ', 'class="teach-slide projector-discussion '+(show?'projector-model-slide ':'projector-question-slide '+(step.round===1?'projector-visual-question ':'')));
 }
 function mount(el){let state=F.get(),live=F.getLive();
- function paint(s=state){state=s;el.className='flow-view flow-slide-view projector-tta-view';el.innerHTML=render(s,live);tick();}
+ function paint(s=state){state=s;el.className='flow-view flow-slide-view projector-computing-view';el.innerHTML=render(s,live);tick();}
  function tick(){const node=el.querySelector('#projected-response-clock'),step=F.steps.find(x=>x.id===state.id);if(!node)return;if(live?.connected&&live.round===step.round&&['response','retry'].includes(live.phase)){const seconds=live.pausedSeconds??Math.max(0,Math.ceil((Date.parse(live.deadline)-Date.now())/1000)||0);node.textContent=DesignLive.time(seconds)+(live.pausedSeconds!=null?(state.lang==='bi'?' · 已暂停':' · paused'):'');}else node.textContent='';}
  F.on(paint);F.onLive(r=>{live=r;if(F.steps.find(x=>x.id===state.id)?.mode==='discussion')paint();});setInterval(tick,1000);paint();return {paint};
 }

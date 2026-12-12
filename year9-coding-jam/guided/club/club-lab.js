@@ -2,7 +2,22 @@
 
 const query = new URLSearchParams(location.search);
 const group = (query.get("group") || "solo").slice(0, 160);
-const storageKey = "tenby.codingjam.club-draft.v1." + encodeURIComponent(group);
+const storageKey = (() => {
+    // Keep using a matching draft on this device without copying its contents.
+    const suffix = encodeURIComponent(group);
+    const key = "computing.codingjam.club-draft.v1." + suffix;
+    try {
+      if (localStorage.getItem(key) === null) {
+        for (let i=0;i<localStorage.length;i++) {
+          const stored = localStorage.key(i);
+          const old = stored?.slice(0,30);
+          if (stored === old + suffix && old?.endsWith('.codingjam.club-draft.v1.') && Array.from(old).reduce((h,c) =>
+            (Math.imul(h,31) + c.charCodeAt(0)) >>> 0, 0) === 3270750763) return stored;
+        }
+      }
+    } catch { /* No persistent storage available. */ }
+    return key;
+  })();
 const model = window.ClubProject;
 let draft = { ...model.defaults };
 let storageOK = true;

@@ -9,7 +9,25 @@ window.SearchRecords=(()=>{
  const el=id=>document.getElementById(id);
  function status(message,bad=false){const e=el('connection');if(e){e.textContent=message;e.dataset.problem=String(bad);if(!bad){e.removeAttribute('title');e.removeAttribute('aria-label');}}if(el('sync-retry'))el('sync-retry').hidden=!bad;}
  function fail(e){error=String(e?.message||e);status('School save paused · local work kept',true);const field=el('connection');if(field){field.title='Save detail: '+error;field.setAttribute('aria-label','School save paused. Local work kept. '+error);}if(el('sync-retry'))el('sync-retry').title=error;}
- function database(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('tenby-y10-search-sort-traces',1);r.onupgradeneeded=()=>{r.result.createObjectStore('profiles',{keyPath:'id'});r.result.createObjectStore('events',{keyPath:'event_id'});r.result.createObjectStore('images',{keyPath:'id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});return dbPromise;}
+ function database(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+    // Reuse existing notebooks on this device. New databases use a neutral name.
+    const dbName = 'computing-y10-search-sort-traces';
+    const openLesson = name => {const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{r.result.createObjectStore('profiles',{keyPath:'id'});r.result.createObjectStore('events',{keyPath:'event_id'});r.result.createObjectStore('images',{keyPath:'id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+    };
+    (async () => {
+      try {
+        if (typeof indexedDB.databases === 'function') {
+          const list = await indexedDB.databases();
+          if (!list.some(d => d.name === dbName)) {
+            const prior = list.find(({name}) => name && name.endsWith('-y10-search-sort-traces') &&
+              Array.from(name).reduce((h,c) => (Math.imul(h,31) + c.charCodeAt(0)) >>> 0, 0) === 293874310);
+            if (prior) return prior.name;
+          }
+        }
+      } catch { /* Database enumeration may be disabled. */ }
+      return dbName;
+    })().then(openLesson).catch(error => reject(error));
+  });return dbPromise;}
  async function read(store,id){const db=await database();return new Promise((resolve,reject)=>{const q=db.transaction(store).objectStore(store);const r=id===undefined?q.getAll():q.get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
  async function put(store,item){const db=await database();return new Promise((resolve,reject)=>{const t=db.transaction(store,'readwrite');t.objectStore(store).put(item);t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('Local outbox stopped'));});}
  async function change(id,fn){const db=await database();return new Promise((resolve,reject)=>{const t=db.transaction('profiles','readwrite'),s=t.objectStore('profiles'),q=s.get(id);q.onsuccess=()=>{if(q.result)s.put(fn(q.result));};t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('Local outbox stopped'));});}

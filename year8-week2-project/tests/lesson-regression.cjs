@@ -341,7 +341,7 @@ async function run(){
 
   // Exact examples are parsed and exercised with API stubs, not a MakeCode compiler or hardware.
   const samples={};for(const editor of ['makepython','micropython'])for(const icon of Object.keys(L.VALUES.icon))for(const b of [false,true])samples[editor+'-'+icon+'-'+b]=L.sample(editor,icon,'MK',true,b);
-  const python=process.env.PYTHON || '/Users/tenbywork/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
+  const python=process.env.PYTHON || 'python3';
   const py=spawnSync(python,['-c',`
 import ast,json,sys,types
 samples=json.load(sys.stdin)
