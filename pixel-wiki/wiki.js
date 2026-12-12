@@ -84,6 +84,7 @@ function fillHome(){
  const count=resources.filter(r=>isSchool(r)&&eligible(r,yr)).length;
  return '<a class="year" href="#year='+yr+'&amp;collection=school" style="--tint:'+tint[i]+';--edge:'+edge[i]+'">'+icon(i+1)+'<b class="pixel">Year '+yr+'</b><small class="small">'+fmt(count)+'</small></a>';
  }).join('');
+ $('#years').insertAdjacentHTML('beforeend','<a class="year mobile-clubs" href="#clubs" style="--tint:#d9e4ff;--edge:#a2bde9">'+icon(25)+'<b class="pixel">Clubs</b><small class="small">'+fmt(resources.filter(r=>r.club).length)+'</small></a>');
  $('#clubLinks').innerHTML=clubs.map((club,i)=>'<a class="club" href="#collection=club'+i+'"><img loading="lazy" alt="" src="pixel-wiki/dave-'+[12,5,10,9][i]+'.png"><b>'+club+'</b><small class="small">'+fmt(resources.filter(r=>r.club===club).length)+'</small></a>').join('');
  showTopics();
 }
@@ -149,7 +150,7 @@ function renderList(){
  else if((!v.year||v.year==='8')&&(v.type==='Assessment'||/test|assessment/i.test(v.q)))note='For the Year 8 Python assessment or a replacement test, open the personal link from your teacher.';
  else if(v.collection==='aqa')note='OxfordAQA International GCSE Computer Science 9210 · Use the year and topic filters to find Paper 1 programming and Paper 2 theory practice.';
  else if(v.collection==='clubs')note='Explore ECA and CCA projects. Year ranges are suggested starting points for mixed-age groups.';
- else if(v.collection==='school'&&v.year)note='Showing school resources. <a class="link" href="'+urlFor({...v,collection:''})+'">Include clubs for Year '+v.year+'</a>';
+ else if(v.collection==='school'&&v.year)note='<a class="link" href="'+urlFor({...v,collection:''})+'">Include clubs for Year '+v.year+'</a>';
  $('#notes').innerHTML=note?'<p>'+note+'</p>':'';
  if(bare){
  $('#results').innerHTML='<div class="empty"><img src="pixel-wiki/dave-'+(bareSaved?4:10)+'.png" alt=""><h3 class="pixel">'+(bareSaved?'Your saved list is empty':'No matching resources')+'</h3><p>'+(bareSaved?'Use the bookmark beside a lesson to keep it here.':'Try a shorter search or change the filters.')+'</p><a class="link" href="'+(v.saved&&saved.size?'#saved':'#all')+'">'+(v.saved&&saved.size?'View all saved resources':'Explore all resources')+'</a></div>';

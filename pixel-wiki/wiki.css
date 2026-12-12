@@ -200,3 +200,14 @@ dialog .controls{margin:22px 0 5px;display:flex;align-items:center;justify-conte
 }
 @media(max-width:350px){.press .item,nav .mark{display:none}.brand{font-size:22px}.years{grid-template-columns:repeat(3,1fr)}.topics{grid-template-columns:1fr}.bar h2{font-size:25px}.bar .jump{font-size:11px}nav a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Keep the subtitle clear where the treetops reach behind it. */
+.mobile-clubs{display:none}
+@media(min-width:351px) and (max-width:790px){.mobile-clubs{display:flex}}
+@media(min-width:951px){
+ .hero-copy p{text-shadow:0 0 4px #e9faff,0 0 4px #e9faff,0 0 9px #e9faff}
+ body:not(.filtered) .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 24% 28% at max(10%,calc(50% - 530px)) 46%,#c7efffba,transparent);pointer-events:none}
+ .hero-copy{position:relative}
+}
+@media(max-width:790px){.year.mobile-clubs .item{--s:60px}}
+@media(max-width:640px){.year.mobile-clubs .item{--s:48px}}
