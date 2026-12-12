@@ -31,7 +31,7 @@
   `;
   const workerFrom = library => new Blob([library, "\n", program], {type:"text/javascript"});
   const workerAsset = typeof originalSkulpt === "string" ? Promise.resolve(workerFrom(originalSkulpt)) :
-    fetch("../vendor/skulpt.min.js", {credentials:"omit", redirect:"error", referrerPolicy:"no-referrer"})
+    fetch(new URL("../vendor/skulpt.min.js",document.currentScript.src), {credentials:"omit", redirect:"error", referrerPolicy:"no-referrer"})
       .then(r => { if (!r.ok) throw new Error("Python is not available yet."); return r.text(); })
       .then(library => workerFrom(library+"\nSk.builtinFiles="+JSON.stringify({files:{"src/builtin/sys.js":hostedSys}})+";"), () => null)
       .catch(() => null);
